@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LibraryBrowser from "../../components/LibraryBrowser.tsx";
+import { resources } from "../../data/resources";
+
+const repos = resources.filter((r) => r.type === "repo");
+---
+
+<BaseLayout
+  title="GitHub Repositories"
+  description="A curated, verified collection of GitHub repositories — official agent skills, MCP servers, component libraries, animation and framework tools. Star counts verified from the GitHub API."
+  resources={resources}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="max-w-2xl">
+      <div class="mono-label">Developer resources</div>
+      <h1 class="display mt-3 text-4xl sm:text-5xl">GitHub repositories</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        Not a link dump. Every repository is checked for activity, license and
+        real usefulness — with star counts and languages pulled from the GitHub
+        API, and install instructions on each page.
+      </p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    <LibraryBrowser client:visible resources={repos} showTypes={["repo"]} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,86 @@
+---
+/**
+ * AdSlot — monetization-ready, privacy-friendly ad placement.
+ *
+ * This component renders NOTHING by default. It exists so the site is
+ * ready for real, approved ad inventory later without any redesign.
+ *
+ * Design rules (enforced here):
+ *   - Empty by default. No placeholder filler, no fake/generated ads.
+ *   - Only renders content when explicitly configured with a real,
+ *     approved creative. Never blocks navigation, reading, copying,
+ *     downloads or the Workbench.
+ *   - Respects reduced-motion and is marked with aria-hidden when
+ *     decorative, so it never disrupts the reading experience.
+ *   - Lazy-loaded: the creative is only requested when the slot is
+ *     visible, and nothing is fetched unless configured.
+ *
+ * To enable real ads later, set a `slot` config (e.g. via an
+ * environment variable read at build) and provide approved creatives.
+ * With no config, the slot is a silent, non-rendering placeholder.
+ */
+
+interface Props {
+  /** Unique placement id, e.g. "home-mid", "article-end". */
+  slot?: string;
+  /** Optional label for accessibility. */
+  label?: string;
+  /** Optional alignment. */
+  align?: "center" | "left";
+}
+
+const { slot, label = "Sponsored", align = "center" } = Astro.props;
+
+// No ad network config is present. This stays empty until real,
+// approved inventory is wired in. Nothing is fetched or rendered.
+const enabled = false;
+const creative = null;
+---
+
+{enabled && creative ? (
+  <aside
+    class="ad-slot ad-slot--{align}"
+    data-slot={slot}
+    aria-label={label}
+  >
+    <div class="ad-slot__label mono-label">{label}</div>
+    <div class="ad-slot__body" set:html={creative} />
+  </aside>
+) : (
+  // Empty placeholder: renders nothing visible. Kept as a no-op so the
+  // layout is stable and the slot can be activated later without moving markup.
+  <div class="ad-slot ad-slot--empty" data-slot={slot} aria-hidden="true" />
+)}
+
+<style>
+  .ad-slot {
+    margin: 2rem auto;
+    max-width: 720px;
+    min-height: 0;
+  }
+  .ad-slot--center {
+    text-align: center;
+  }
+  .ad-slot--left {
+    text-align: left;
+  }
+  .ad-slot--empty {
+    /* Zero height when idle — never takes space or affects layout. */
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+  .ad-slot__label {
+    margin-bottom: 0.75rem;
+    opacity: 0.5;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ad-slot__body {
+    border: 1px solid var(--hairline, #2a2620);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    background: var(--surface, #14110d);
+  }
+</style>

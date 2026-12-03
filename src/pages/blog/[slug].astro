@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ResourceCard from "../../components/ResourceCard.astro";
+import AdSlot from "../../components/AdSlot.astro";
+import blogData from "../../data/blog.json";
+import { resources } from "../../data/resources";
+
+export function getStaticPaths() {
+  return blogData.posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+// Find related resources by matching tags to resource tags/categories.
+const related = resources
+  .filter((r) => r.tags.some((t) => post.tags.includes(t)) || post.tags.some((t) => r.category.toLowerCase().includes(t)))
+  .filter((r) => r.id !== post.slug)
+  .slice(0, 3);
+
+const routeFor = (r: (typeof resources)[number]) =>
+  `/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.description}
+  resources={resources}
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date + "T00:00:00Z",
+    dateModified: post.updated + "T00:00:00Z",
+    keywords: post.tags.join(", "),
+    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://agent-skillmark.example" },
+  })} />
+  <article class="mx-auto max-w-3xl px-4 pt-12 pb-20 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+      <a href="/" class="hover:text-text">Home</a>
+      <span> / </span>
+      <a href="/blog" class="hover:text-text">Blog</a>
+      <span> / </span>
+      <span class="text-muted">{post.slug}</span>
+    </nav>
+    <div class="flex items-center gap-3 text-xs text-faint mono">
+      <time>{post.date}</time>
+      {post.updated !== post.date && <span>· updated {post.updated}</span>}
+      <span>·</span>
+      <span>{post.tags.map((t) => `#${t}`).join(" ")}</span>
+    </div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">{post.title}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted">{post.description}</p>
+
+    <div class="mt-8 space-y-6">
+      {post.body.map((para, i) => (
+        <p class={`text-[15px] leading-[1.85] ${i === 0 ? "first:text-lg first:text-text" : "text-muted"}`} set:html={para} />
+      ))}
+    </div>
+
+    {related.length > 0 && (
+      <section class="mt-14">
+        <div class="mono-label mb-4">Keep reading</div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          {related.map((r) => (
+            <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <AdSlot slot={`blog-${post.slug}`} />
+  </article>
+</BaseLayout>

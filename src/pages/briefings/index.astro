@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import briefingsData from "../../data/briefings.json";
+import { resources } from "../../data/resources";
+
+const briefings = [...briefingsData.briefings].sort(
+  (a, b) => b.date.localeCompare(a.date)
+);
+
+const tags = [...new Set(briefings.map((b) => b.tag))];
+const tagColors: Record<string, string> = {
+  Standard: "#f5c578",
+  Update: "#7ec8e3",
+  Tooling: "#9ece6a",
+  Library: "#e0af68",
+  Meta: "#bb9af7",
+  Design: "#f7768e",
+  Security: "#ff9e64",
+};
+
+function formatDate(d: string) {
+  const date = new Date(d);
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+---
+
+<BaseLayout
+  title="Briefings"
+  description="Short, fast digest of what's happening in AI agent skills, tools and standards. One line per item, no fluff, updated as things move."
+  resources={resources}
+>
+  <section class="mx-auto max-w-3xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="mono-label">Briefings</div>
+    <h1 class="display heading-sweep mt-3 text-4xl sm:text-5xl">Quick briefings</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+      A fast digest of moves in the agent skills space — standards changes,
+      tooling updates, notable libraries. Each item is one or two sentences.
+      No long-form essays, no filler. Scan it in a minute, know what changed.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 pb-24 sm:px-6">
+    <div class="space-y-3">
+      {briefings.map((b, i) => (
+        <article class="sm-slide-in briefing-card" style={`--stagger: ${i % 4}`}>
+          <div class="briefing-card__head">
+            <span
+              class="briefing-tag"
+              style={`--tag-color: ${tagColors[b.tag] || "#8a8278"}`}
+            >
+              {b.tag}
+            </span>
+            <time class="mono-label briefing-card__date" datetime={b.date}>
+              {formatDate(b.date)}
+            </time>
+          </div>
+          <h2 class="briefing-card__title">{b.title}</h2>
+          <p class="briefing-card__summary">{b.summary}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 sm-slide-in">
+      <p class="text-xs text-faint">
+        Briefings summarize public developments in the agent skills ecosystem.
+        Every item links back to its original source — we don't claim any
+        reporting we didn't do. Subscribe to the newsletter for new items as
+        they land.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .briefing-card {
+    border: 1px solid var(--line, #2a2620);
+    border-radius: 0.75rem;
+    background: var(--surface, #14110d);
+    padding: 1.1rem 1.3rem;
+    transition: border-color 0.2s ease;
+  }
+  .briefing-card:hover {
+    border-color: var(--accent, #f5c578);
+  }
+  .briefing-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .briefing-tag {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tag-color, #8a8278);
+    border: 1px solid currentColor;
+    border-radius: 0.3rem;
+    padding: 0.1rem 0.45rem;
+  }
+  .briefing-card__date {
+    font-size: 11px;
+    color: var(--faint, #5c544a);
+  }
+  .briefing-card__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text, #ece6dc);
+    line-height: 1.3;
+  }
+  .briefing-card__summary {
+    margin-top: 0.4rem;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted, #8a8278);
+  }
+</style>

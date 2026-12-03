@@ -1,0 +1,138 @@
+# Agent Skillmark
+
+A curated, verified library of AI agent skills, prompts, commands and video
+prompts — built to be fast, honest, and copy-paste ready. No account, no
+tracking, no noise.
+
+## What's in the library
+
+- **Skills** — production-grade engineering skills for AI coding agents (TDD,
+  code review, debugging, performance, accessibility, and more)
+- **Prompts** — ready-to-use prompt templates with editable variables
+- **Commands** — unified install-command index across all resources
+- **Video prompts** — copy-paste prompts tuned for Higgsfield, Runway and
+  general video generation tools, with inline edit and copy
+- **Briefings** — short, fast news digest of the agent skills ecosystem
+- **Collections** — hand-picked sets with real selection criteria
+- **Blog** — practical list-style posts on skills, prompts and MCP servers
+
+## Tech stack
+
+- **Astro 5** — static site generator
+- **React 19** — interactive islands (search, bookmarks, workbench, intro)
+- **Three.js / React Three Fiber** — cinematic intro particle system
+- **Tailwind CSS 4** — utility-first styling with CSS custom properties
+- **FlexSearch** — client-side search, no server needed
+
+## Getting started
+
+```bash
+# Install dependencies
+npm install
+
+# Start dev server (http://localhost:4321)
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview the production build
+npm run preview
+
+# Serve the built dist/ with a minimal static server
+npm start
+```
+
+Requires Node.js 20+.
+
+## Project structure
+
+```
+src/
+├── components/        # Reusable components (Astro + React)
+│   ├── ParticleIntro.tsx   # Cinematic intro overlay
+│   ├── Workbench.tsx       # Interactive prompt workbench
+│   ├── SearchBar.tsx       # Client-side search
+│   ├── LibraryBrowser.tsx  # Resource grid with filters
+│   ├── ResourceDetail.astro # Skill/resource detail page
+│   └── ...
+├── data/              # All content data (source of truth)
+│   ├── resources.json      # 64 resources + collections + guides
+│   ├── resources.ts        # TypeScript re-export
+│   ├── briefings.json      # News digest items
+│   ├── blog.json           # Blog posts
+│   ├── platforms.ts        # Platform pages
+│   └── topics.ts           # Topic pages
+├── pages/             # Routes (file-based routing)
+│   ├── index.astro         # Home
+│   ├── skills/             # Skill listing + detail pages
+│   ├── commands/           # Unified install index
+│   ├── briefings/          # News digest
+│   ├── video-prompts/      # Video prompt library
+│   ├── collections/        # Curated collections
+│   ├── blog/               # Blog
+│   └── ...
+├── layouts/
+│   └── BaseLayout.astro    # Shared layout (head, nav, footer, scripts)
+├── lib/
+│   └── utils.ts            # Shared utilities
+└── styles/
+    └── global.css          # Global styles, CSS variables, animations
+```
+
+## Data model
+
+`src/data/resources.json` is the **source of truth** for all resources.
+Each entry has:
+
+```json
+{
+  "id": "skill-frontend-design",
+  "slug": "frontend-design",
+  "type": "skill",
+  "title": "frontend-design",
+  "category": "Design",
+  "description": "...",
+  "sourceUrl": "https://github.com/...",
+  "installCommand": "npx skills add ...",
+  "author": "anthropics",
+  "authorUrl": "https://github.com/anthropics",
+  "license": "MIT",
+  "platform": "Claude Code",
+  "verification": "official",
+  "tags": ["frontend", "design"]
+}
+```
+
+To add a new resource, add an entry to `resources.json` and it appears
+automatically across skills, commands, collections and the search index.
+
+## Adding new content
+
+### Adding a skill
+1. Add an entry to `src/data/resources.json`
+2. Set `type: "skill"`, `slug`, `title`, `sourceUrl`, `installCommand`
+3. The skill page, install command index, search, and collection pages
+   all update automatically
+
+### Adding a video prompt
+1. Add an entry to the `VIDEO_PROMPTS` array in
+   `src/pages/video-prompts/index.astro`
+2. Set `slug`, `title`, `description`, and `prompt`
+
+### Adding a briefing
+1. Add an entry to `src/data/briefings.json`
+2. Set `title`, `summary`, `date`, `tag`, `sourceUrl`
+
+## Licensing & attribution
+
+Third-party skills and resources are hosted under their original MIT
+licenses. Copyright notices are preserved and attributed to their authors.
+Every resource page links to the source repository and its LICENSE file.
+
+This project's own code is released under the MIT License.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for
+guidelines.

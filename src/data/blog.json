@@ -1,0 +1,80 @@
+{
+  "posts": [
+    {
+      "slug": "best-ai-skills-i-found-this-month",
+      "title": "The AI skills I actually used this month (and why they earned a spot)",
+      "description": "A working list of AI agent skills I kept reaching for — design, motion, code review and document skills — with the ones that held up in real projects and the ones I'd skip.",
+      "date": "2026-11-28",
+      "updated": "2026-11-30",
+      "tags": [
+        "skills",
+        "list",
+        "design",
+        "frontend"
+      ],
+      "body": [
+        "I spend a lot of time testing AI agent skills across Claude Code, Cursor and Codex, and most of them fall into the same trap: they look useful in a README and then vanish the moment you try to use them in a real file. This month I kept a short list of the ones that actually earned their place — the ones I came back to more than once, not the ones I installed once and forgot.",
+        "The list below is in rough order of how often I reached for them. Every skill is linked to its original source, and every one is verified against that source before it appears in the Agent Skillmark library.",
+        "1. **Impeccable** — the anti-generic design skill. If you've ever had an AI generate a UI that looks like every other AI UI, this is the one that audits and polishes until the tells are gone. It enforces spacing, radii and typography guardrails and catches 62 common AI anti-patterns. I use it after the first render, before I trust anything.",
+        "2. **frontend-design** — Anthropic's own frontend design skill. Less opinionated than Impeccable and a better starting point when you need general design direction before any code exists. The two pair well: frontend-design for direction, Impeccable for the polish pass.",
+        "3. **improve-animations** — for motion that doesn't feel generic. It pushes GSAP-based motion with real easing and timing reasoning instead of the default transitions most agents reach for. Useful when a landing page needs to feel alive without falling into kinetic-text clichés.",
+        "4. **ui-ux-pro-max** — the broadest design-intelligence skill in the set. Styles, palettes, typography, UX rules and stack-aware guidance. Heavier than the others, so I reach for it when I want a full design context rather than a single fix.",
+        "5. **skill-creator** — Anthropic's skill for writing your own agent skills. If you've ever wanted to author a SKILL.md that actually works, this checks your skill against effectiveness criteria before you ship it. I used it to validate a custom skill and it caught real structural problems.",
+        "6. **mcp-builder** — the authoritative guide for building MCP servers. Tool design, schemas, server conventions. Only relevant if you're building an MCP server, but if you are, it's the only one I'd start with.",
+        "7. **code-review-and-quality** — a five-axis review skill that checks correctness, readability, architecture, security and performance before any change merges. I've tried lighter review skills, but this structure is the one that actually catches real problems instead of surface nits.",
+        "8. **spec-driven-development** — writes a spec before any code so the agent and the human agree on what's being built. Sounds simple, but it eliminates the whole 'built the wrong thing' class of problems. One command to install, works across several agents.",
+        "The ones I'd skip this month: anything promising 'one-click beautiful UI' without constraints — those generate the generic output they claim to fix. The skills above work because they add constraints and audits, not because they generate more.",
+        "All of these are in the Agent Skillmark library with copy-paste install and GitHub star counts on each entry. If you want a full set rather than picking one at a time, the platforms index is the best place to start — every skill there is tagged with the agents it works with."
+      ]
+    },
+    {
+      "slug": "prompts-that-actually-work-for-ui-review",
+      "title": "Prompts that actually work for UI review (not generic redesigns)",
+      "description": "A short list of UI review prompts I tested across Claude, ChatGPT and Gemini — the ones that produce a prioritized fix list instead of a redesign, and how to tune them.",
+      "date": "2026-11-25",
+      "updated": "2026-11-30",
+      "tags": [
+        "prompts",
+        "list",
+        "ui",
+        "review"
+      ],
+      "body": [
+        "Most 'review my UI' prompts produce one of two useless outputs: a generic redesign that ignores what you built, or a list of obvious complaints with no priority. After testing a batch of UI review prompts across Claude, ChatGPT and Gemini, a few patterns consistently produced something I could actually act on.",
+        "The prompts below all share one thing: they force the model to review against evidence and deliver a prioritized, minimal fix list — not a redesign. That constraint is what separates a useful review from a generic one.",
+        "1. **UI Review & Polish** — reviews an existing interface against real evidence and returns a prioritized minimal fix list. I like this one because it explicitly asks for the smallest set of changes that improves the interface, which stops the model from rewriting everything.",
+        "2. **Motion Audit** — audits an interface's motion and produces a prioritized plan: timing, easing, reduced-motion behavior and the one effect worth adding. Useful when the problem is 'it feels off' but you can't say exactly why — the motion is usually the culprit.",
+        "3. **Code Review** — severity-ranked code review with concrete fixes: defects, tests, performance and clarity in one ordered list. Not UI-specific, but the prioritization format is exactly what you want when a review would otherwise be a wall of text.",
+        "4. **Responsive Fix** — fixes a specific component across breakpoints with real layout reasoning instead of scaling a desktop layout down. This is the one I reach for when mobile breakpoints break a layout that looked fine on desktop.",
+        "5. **Research Brief** — turns a vague topic into a structured research brief: scope, the questions that matter, where to look. Not a UI prompt, but a good one to run before you start building, so you're not reviewing a UI built on assumptions.",
+        "The pattern that makes these work: each one asks for an ordered, prioritized output with a specific job, and each one resists the urge to redesign. Generic 'make my UI better' prompts don't do that, and they're the ones worth avoiding.",
+        "These are all in the Agent Skillmark prompt library, ready to copy-paste. The Workbench on each prompt page lets you fill in variables and preview the result before you commit to it."
+      ]
+    },
+    {
+      "slug": "mcp-servers-worth-installing",
+      "title": "MCP servers worth installing (and the ones to skip)",
+      "description": "A practical list of MCP servers I tested in real agent workflows — the fetch, filesystem, git, browser and docs servers that earn their place, and the ones that don't.",
+      "date": "2026-11-22",
+      "updated": "2026-11-30",
+      "tags": [
+        "mcp",
+        "list",
+        "agents",
+        "tools"
+      ],
+      "body": [
+        "MCP servers are easy to over-install. Each one adds a new capability to your agent, but every one also adds surface area, latency and a new thing to configure. After running a set of them in real agent workflows, a small number clearly earned their place.",
+        "The servers below are the ones I kept installed. Each is the official reference implementation from the MCP ecosystem, which matters — unofficial MCP servers are where most of the trust and maintenance problems live.",
+        "1. **Fetch** — the official MCP server for safely retrieving web content and converting it to clean text. If your agent needs to browse the web, this is the standard way to do it. The sandboxing is the reason to use the official version over a hand-rolled fetch.",
+        "2. **Filesystem** — exposes local filesystem access with sandboxed roots you choose. Read, write and search files on your machine. The sandboxing is the whole point here — you decide what the agent can reach, not the other way around.",
+        "3. **Git** — status, diffs, commits and branch handling so agents work with version control directly. Useful when an agent is making changes you want to review in a diff, not a pile of untracked edits.",
+        "4. **Memory** — a persistent knowledge graph for facts and relationships the agent stores and recalls across sessions. Worth it if you work with the same agent across long sessions and want it to remember context.",
+        "5. **Context7** — retrieves up-to-date documentation for any library at runtime. This one is the most underrated: agents work against stale training knowledge by default, and Context7 answers 'how do I use this today' with current docs.",
+        "6. **Playwright** — Microsoft's official browser control server: navigate, click, screenshot and assert. The one to use when you need real browser testing, not just fetch.",
+        "The ones I'd skip: anything that duplicates another server's function, anything with no official reference implementation, and anything that requires broad filesystem or network access without sandboxing. Fewer, well-scoped servers make for a better agent than a dozen loosely-scoped ones.",
+        "All of these are verified in the Agent Skillmark MCP library with their source repos linked. The MCP index is the fastest way to find the one that fits your workflow."
+      ]
+    }
+  ]
+}

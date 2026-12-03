@@ -1,0 +1,132 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import BackToTop from "../components/BackToTop.astro";
+import type { Resource } from "../data/resources";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  resources?: Resource[];
+  noindex?: boolean;
+}
+
+const { title, description, canonical, resources, noindex } = Astro.props;
+
+const site = "Agent Skillmark";
+const fullTitle = title === site ? `${site} — Curated AI skills, prompts & tools` : `${title} — ${site}`;
+const url = canonical ?? Astro.url.toString();
+const robots = noindex ? "noindex, nofollow" : "index, follow";
+---
+
+<!doctype html>
+<html lang="en" data-theme="ink">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content="/og.svg" />
+    <meta property="og:image:alt" content="Agent Skillmark — a curated, verified library of AI skills, prompts and tools." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og.svg" />
+    <meta name="theme-color" content="#0c0a08" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)" />
+    <meta name="robots" content={robots} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Agent Skillmark RSS" href="/rss.xml" />
+
+    <script is:inline>
+      // Set the saved theme before first paint — no flash.
+      (function () {
+        try {
+          var t = localStorage.getItem("skillmark:theme");
+          if (t === "paper") document.documentElement.dataset.theme = "paper";
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: site,
+      description,
+      url: "https://agent-skillmark.example",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: "https://agent-skillmark.example/search?q={search_term_string}",
+        "query-input": "required name=search_term_string",
+      },
+    })} />
+  </head>
+  <body>
+    <script is:inline>
+      // Progressive enhancement marker: enables reveal animations only when JS runs.
+      document.documentElement.classList.add("js");
+      // Intro gating: the cinematic intro plays on every entry to the site,
+      // and only skips when navigating WITHIN the site (back/forward, internal
+      // links) — checked via referrer, never a permanent session suppression.
+      try {
+        const ref = document.referrer;
+        const internal =
+          typeof ref === "string" && ref.length > 0 && ref.startsWith(location.origin);
+        if (internal) document.documentElement.dataset.intro = "off";
+      } catch (e) {
+        /* storage may be unavailable — intro still plays, safety-net exits apply */
+      }
+    </script>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:text-[#15120e]"
+    >
+      Skip to content
+    </a>
+    <Nav resources={resources} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <BackToTop />
+
+    <script>
+      // Reveal-on-scroll for all reveal variants.
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: "0px 0px -10% 0px" }
+      );
+      for (const el of document.querySelectorAll<HTMLElement>(
+        ".reveal, .clip-reveal, .genie, .sm-cascade, .sm-scale-up, .sm-slide-in, .sm-glow"
+      )) {
+        io.observe(el);
+      }
+
+      // Track visits locally so "since your last visit" has real data.
+      try {
+        const last = localStorage.getItem("skillmark:lastVisit");
+        if (last) {
+          window.dispatchEvent(
+            new CustomEvent("skillmark:visited", { detail: { at: Date.now(), previous: Number(last) } })
+          );
+        }
+        localStorage.setItem("skillmark:lastVisit", String(Date.now()));
+      } catch (e) {}
+    </script>
+  </body>
+</html>

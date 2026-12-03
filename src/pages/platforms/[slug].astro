@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LibraryBrowser from "../../components/LibraryBrowser.tsx";
+import { resources } from "../../data/resources";
+import { PLATFORMS } from "../../data/platforms";
+
+export function getStaticPaths() {
+  return PLATFORMS.map((meta) => {
+    const matches = resources.filter((r) =>
+      r.compatibility.some((c) => c.toLowerCase() === meta.name.toLowerCase())
+    );
+    return { params: { slug: meta.slug }, props: { meta, matches } };
+  });
+}
+
+const { slug, meta, matches } = Astro.props;
+const count = matches.length;
+const allPlatforms = PLATFORMS.filter((p) => p.slug !== slug);
+---
+
+<BaseLayout
+  title={`${meta.name} skills & prompts`}
+  description={`Verified ${meta.name} skills, prompts and tools — copy-paste install, one-command setup, and prompts tuned for ${meta.name}. Browse the best ${meta.name.toLowerCase()} resources for AI agents.`}
+  resources={resources}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+      <a href="/" class="hover:text-text">Home</a>
+      <span> / </span>
+      <a href="/platforms" class="hover:text-text">Platforms</a>
+      <span> / </span>
+      <span class="text-muted">{meta.name}</span>
+    </nav>
+    <div class="mono-label">{count} verified resource{count !== 1 ? "s" : ""}</div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">{meta.name} skills &amp; prompts</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{meta.blurb}</p>
+    <div class="mt-6 flex flex-wrap gap-2">
+      {allPlatforms.map((p) => (
+        <a
+          href={`/platforms/${p.slug}`}
+          class="rounded-full border border-line px-3 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+        >
+          {p.name}
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    {count > 0 ? (
+      <LibraryBrowser client:visible resources={matches} />
+    ) : (
+      <div class="empty">No resources verified for {meta.name} yet. Check back soon, or browse all resources.</div>
+    )}
+  </section>
+</BaseLayout>

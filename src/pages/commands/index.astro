@@ -1,0 +1,226 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { resources } from "../../data/resources";
+
+// Only resources with a real install command.
+const withCommands = resources.filter(
+  (r) => r.installCommand && r.installCommand.trim().length > 0
+);
+
+// Unique platforms present in the installable set.
+const platforms = [...new Set(withCommands.flatMap((r) => r.compatibility || []))].sort();
+
+// Group by platform for quick scanning.
+const byPlatform = new Map<string, typeof withCommands>();
+for (const r of withCommands) {
+  for (const p of r.compatibility || []) {
+    if (!byPlatform.has(p)) byPlatform.set(p, []);
+    byPlatform.get(p)!.push(r);
+  }
+}
+
+const total = withCommands.length;
+---
+
+<BaseLayout
+  title="Commands"
+  description="Every install command for AI agent skills, prompts and tools — one page, filterable by platform, one-click copy. Faster than opening each skill individually."
+  resources={resources}
+>
+  <section class="mx-auto max-w-5xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="mono-label">Commands</div>
+    <h1 class="display heading-sweep mt-3 text-4xl sm:text-5xl">Every install command</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+      Every skill, prompt and tool with a one-command install, collected on a
+      single page. Filter by platform, copy what you need, move on. No page
+      jumping, no hunting through individual entries.
+    </p>
+
+    <!-- Platform filter chips -->
+    <div class="mt-6 flex flex-wrap gap-2" id="cmd-filters">
+      <button type="button" class="cmd-chip cmd-chip--active" data-platform="all">
+        All <span class="cmd-chip__count">{total}</span>
+      </button>
+      {platforms.map((p) => (
+        <button type="button" class="cmd-chip" data-platform={p}>
+          {p} <span class="cmd-chip__count">{byPlatform.get(p)!.length}</span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
+    <div class="space-y-3" id="cmd-list">
+      {withCommands.map((r) => (
+        <div class="reveal cmd-row" data-platforms={(r.compatibility || []).join(",")}>
+          <div class="cmd-row__info">
+            <a
+              href={r.type === "tool" ? r.sourceUrl : `/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`}
+              class="cmd-row__title"
+              target={r.type === "tool" ? "_blank" : undefined}
+              rel={r.type === "tool" ? "noopener noreferrer" : undefined}
+            >
+              {r.title}
+            </a>
+            <span class="mono-label cmd-row__type">{r.type}</span>
+          </div>
+          <div class="cmd-row__code">
+            <code class="cmd-row__cmd">{r.installCommand}</code>
+            <button
+              type="button"
+              class="cmd-row__copy"
+              data-copy={r.installCommand}
+              aria-label="Copy install"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cmd-chip {
+    background: var(--surface, #14110d);
+    border: 1px solid var(--line, #2a2620);
+    color: var(--muted, #8a8278);
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .cmd-chip--active {
+    background: var(--accent, #f5c578);
+    color: #15120e;
+    border-color: var(--accent, #f5c578);
+    font-weight: 600;
+  }
+  .cmd-chip__count {
+    font-size: 11px;
+    opacity: 0.7;
+  }
+  .cmd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 1px solid var(--line, #2a2620);
+    border-radius: 0.75rem;
+    background: var(--surface, #14110d);
+    padding: 0.85rem 1.1rem;
+    transition: border-color 0.2s ease;
+  }
+  .cmd-row:hover {
+    border-color: var(--accent, #f5c578);
+  }
+  .cmd-row__info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+  .cmd-row__title {
+    font-size: 14px;
+    color: var(--text, #ece6dc);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cmd-row__title:hover {
+    color: var(--accent, #f5c578);
+  }
+  .cmd-row__type {
+    flex-shrink: 0;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--faint, #5c544a);
+  }
+  .cmd-row__code {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+  }
+  .cmd-row__cmd {
+    font-family: var(--font-mono, monospace);
+    font-size: 12px;
+    color: var(--text, #ece6dc);
+    background: var(--bg, #0c0a08);
+    border: 1px solid var(--line, #2a2620);
+    border-radius: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    max-width: 24rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cmd-row__copy {
+    background: var(--surface-2, #1c1813);
+    border: 1px solid var(--line, #2a2620);
+    color: var(--muted, #8a8278);
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    flex-shrink: 0;
+  }
+  .cmd-row__copy:hover {
+    color: var(--accent, #f5c578);
+    border-color: var(--accent, #f5c578);
+  }
+  @media (max-width: 640px) {
+    .cmd-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+    .cmd-row__code {
+      justify-content: space-between;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll(".cmd-chip");
+    var rows = document.querySelectorAll(".cmd-row");
+
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var platform = chip.getAttribute("data-platform");
+        chips.forEach(function (c) { c.classList.remove("cmd-chip--active"); });
+        chip.classList.add("cmd-chip--active");
+
+        rows.forEach(function (row) {
+          var rowPlatforms = (row.getAttribute("data-platforms") || "").split(",");
+          var show = platform === "all" || rowPlatforms.indexOf(platform) !== -1;
+          row.style.display = show ? "" : "none";
+        });
+      });
+    });
+
+    document.querySelectorAll(".cmd-row__copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cmd = btn.getAttribute("data-copy") || "";
+        if (!cmd) return;
+        navigator.clipboard.writeText(cmd).then(function () {
+          var orig = btn.textContent;
+          btn.textContent = "Copied ✓";
+          setTimeout(function () { btn.textContent = orig; }, 1500);
+        });
+      });
+    });
+  })();
+</script>

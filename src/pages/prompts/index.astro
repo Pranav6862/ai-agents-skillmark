@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LibraryBrowser from "../../components/LibraryBrowser.tsx";
+import { resources } from "../../data/resources";
+
+const prompts = resources.filter((r) => r.type === "prompt");
+---
+
+<BaseLayout
+  title="AI Prompts"
+  description="Working prompt templates for UI design, code review, debugging, research and more. Fill the variables in the Workbench, preview, copy or download — no signup."
+  resources={resources}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="max-w-2xl">
+      <div class="mono-label">Library</div>
+      <h1 class="display mt-3 text-4xl sm:text-5xl">Prompts that work</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        One job per line, real constraints, a structure the model can follow.
+        Every prompt ships with an interactive Workbench — fill the variables,
+        preview the output, then copy it or export Markdown and SKILL.md. All
+        local, all free.
+      </p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    <LibraryBrowser client:visible resources={prompts} showTypes={["prompt"]} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,457 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ResourceCard from "./ResourceCard.astro";
+import Workbench from "./Workbench.tsx";
+import BookmarkButton from "./BookmarkButton.tsx";
+import AdSlot from "./AdSlot.astro";
+import {
+  formatStars,
+  slugify,
+  toYamlString,
+  typeLabel,
+  verificationLabel,
+} from "../lib/utils";
+import { resources } from "../data/resources";
+import type { Resource } from "../data/resources";
+
+interface Props {
+  resource: Resource;
+  breadcrumbLabel: string;
+  formats?: string[];
+  children?: any;
+}
+const { resource: r, breadcrumbLabel, formats = ["ready", "skillmd", "install", "md"], children } = Astro.props;
+
+const related = resources
+  .filter((x) => x.related.includes(r.id) || r.related.includes(x.id))
+  .slice(0, 3);
+
+const routeMap: Record<string, string> = {
+  skill: `/skills/${r.slug}`,
+  prompt: `/prompts/${r.slug}`,
+  repo: `/repos/${r.slug}`,
+  mcp: `/mcp/${r.slug}`,
+  guide: `/guides/${r.slug}`,
+  tool: r.sourceUrl,
+};
+
+const isSkill = r.type === "skill";
+
+// Build a link to the upstream LICENSE file for MIT/Apache-licensed resources.
+function licenseUrl(sourceUrl: string): string {
+  if (!sourceUrl) return "";
+  const gh = sourceUrl.match(/github\.com\/([^/]+)\/([^/]+)/);
+  if (gh) {
+    return "https://github.com/" + gh[1] + "/" + gh[2] + "/blob/main/LICENSE";
+  }
+  return sourceUrl;
+}
+
+const licenseHref = licenseUrl(r.sourceUrl);
+
+// Build the complete SKILL.md server-side so the sticky copy bar can copy it
+// in one click without needing to scroll to the Workbench.
+const skillMd =
+  r.workbench && isSkill
+    ? `---\nname: ${slugify(r.slug)}\ndescription: ${toYamlString(r.description)}\n---\n\n${r.workbench.body}\n`
+    : "";
+---
+
+<BaseLayout
+  title={r.title}
+  description={r.description}
+  canonical={r.type === "tool" ? undefined : routeMap[r.type]}
+  resources={resources}
+>
+  <div class="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+      <a href="/" class="hover:text-text">Home</a>
+      <span> / </span>
+      <a href={routeMap[r.type] ? routeMap[r.type].split("/").slice(0, 2).join("/") : "/"} class="hover:text-text">
+        {breadcrumbLabel}
+      </a>
+      <span> / </span>
+      <span class="text-muted">{r.title}</span>
+    </nav>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="mono-label">{typeLabel(r.type)}</span>
+      <span class="mono-label text-faint">·</span>
+      <span class="mono-label text-faint">{r.category}</span>
+    </div>
+
+    <h1 class="display mt-3 text-4xl sm:text-5xl">{r.title}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted">{r.description}</p>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <a
+        href={r.sourceUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95"
+      >
+        Open original source
+        <span aria-hidden="true">↗</span>
+      </a>
+      <BookmarkButton client:visible slug={r.slug} title={r.title} />
+    </div>
+
+    <!-- Install section: CLI one-liner + manual setup, our own pattern -->
+    {r.installCommand && (
+      <section class="mt-8 scroll-mt-24 sm-scale-up" id="install">
+        <div class="mono-label mb-3">Installation</div>
+        <h2 class="display text-2xl sm:text-3xl">Get this skill</h2>
+
+        <div class="mt-5 inline-flex rounded-full border border-line bg-surface p-1">
+          <button
+            type="button"
+            class="install-tab install-tab--active"
+            data-install-tab="cli"
+          >
+            CLI
+          </button>
+          <button
+            type="button"
+            class="install-tab"
+            data-install-tab="manual"
+          >
+            Manual
+          </button>
+        </div>
+
+        <div class="install-panel" data-install-panel="cli">
+          <p class="mt-4 text-sm text-muted">
+            One command installs the skill into your agent's skills directory.
+            Works across any agent that reads SKILL.md files.
+          </p>
+          <div class="install-code-wrap">
+            <button
+              type="button"
+              class="install-copy"
+              data-copy-install={r.installCommand}
+              aria-label="Copy install"
+            >
+              Copy
+            </button>
+            <pre class="install-code"><code>{r.installCommand}</code></pre>
+          </div>
+        </div>
+
+        <div class="install-panel hidden" data-install-panel="manual">
+          <p class="mt-4 text-sm text-muted">
+            Prefer to set it up yourself? Copy the SKILL.md into your agent's
+            skills folder — the exact path depends on which agent you use.
+          </p>
+          <ol class="install-steps">
+            <li>Open the original source linked above.</li>
+            <li>
+              Copy the <code class="install-inline-code">SKILL.md</code> content
+              from the skill directory.
+            </li>
+            <li>
+              Create a folder named after the skill inside your agent's skills
+              directory (e.g. <code class="install-inline-code">~/.claude/skills/{r.slug}/</code>).
+            </li>
+            <li>Paste the <code class="install-inline-code">SKILL.md</code> into that folder.</li>
+            <li>Restart or refresh your agent — it picks up the new skill.</li>
+          </ol>
+        </div>
+      </section>
+    )}
+
+    <!-- Sticky copy bar: always-visible, one-click copy for skills -->
+    {isSkill && skillMd && (
+      <>
+        <div
+          id="skillmark-copy-data"
+          type="application/json"
+          style="display:none"
+          aria-hidden="true"
+        >{JSON.stringify({ skillMd, install: r.installCommand || "" })}</div>
+        <div
+          class="copy-sticky"
+          role="region"
+          aria-label="Copy skill"
+        >
+          <div class="copy-sticky__inner">
+            <div class="copy-sticky__label">
+              <span class="mono-label">Copy skill</span>
+            </div>
+            <div class="copy-sticky__actions">
+              <button
+                type="button"
+                class="copy-sticky__btn copy-sticky__btn--primary"
+                data-copy="skillmd"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                </svg>
+                <span class="copy-sticky__btn-text">Copy skill</span>
+              </button>
+              {r.installCommand && (
+                <button
+                  type="button"
+                  class="copy-sticky__btn"
+                  data-copy="install"
+                >
+                  <span class="copy-sticky__btn-text">Copy install</span>
+                </button>
+              )}
+              <span class="copy-sticky__count" id="copy-sticky-count"></span>
+            </div>
+          </div>
+        </div>
+      </>
+    )}
+
+    <!-- Meta grid -->
+    <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-4 border-y border-line py-6 sm:grid-cols-3">
+      <div>
+        <dt class="mono-label">Verification</dt>
+        <dd class="mt-1 text-sm text-text">{verificationLabel(r.verification)}</dd>
+      </div>
+      <div>
+        <dt class="mono-label">Author</dt>
+        <dd class="mt-1 text-sm text-text">{r.author}</dd>
+      </div>
+      <div>
+        <dt class="mono-label">License / Pricing</dt>
+        <dd class="mt-1 text-sm text-text">
+          {licenseHref ? (
+            <a href={licenseHref} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
+              {r.license ?? r.pricing}
+            </a>
+          ) : (
+            r.license ?? r.pricing
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt class="mono-label">Compatibility</dt>
+        <dd class="mt-1 text-sm text-text">{r.compatibility.join(", ") || "—"}</dd>
+      </div>
+      <div>
+        <dt class="mono-label">Added</dt>
+        <dd class="mt-1 text-sm text-text">{r.added}</dd>
+      </div>
+      {r.stars ? (
+        <div>
+          <dt class="mono-label">GitHub stars</dt>
+          <dd class="mt-1 text-sm text-text">★ {formatStars(r.stars)}</dd>
+        </div>
+      ) : null}
+      {r.language ? (
+        <div>
+          <dt class="mono-label">Language</dt>
+          <dd class="mt-1 text-sm text-text">{r.language}</dd>
+        </div>
+      ) : null}
+    </dl>
+
+    <!-- For skills: Workbench (copy-first) appears right after metadata -->
+    {isSkill && r.workbench && (
+      <section class="mt-10 scroll-mt-24">
+        <Workbench
+          client:visible
+          slug={r.slug}
+          body={r.workbench.body}
+          variables={r.workbench.variables}
+          skillName={r.title}
+          skillDescription={r.description}
+          installGuide={r.installGuide}
+          installCommand={r.installCommand}
+          formats={["skillmd", "ready", "install", "md"]}
+        />
+      </section>
+    )}
+
+    <div class="mt-8">{children}</div>
+
+    <!-- For non-skills: Workbench appears after children -->
+    {!isSkill && r.workbench && (
+      <section class="mt-12 scroll-mt-24">
+        <div class="mb-5">
+          <div class="mono-label mb-1.5">Interactive</div>
+          <h2 class="display text-2xl sm:text-3xl">Workbench</h2>
+          <p class="mt-2 max-w-2xl text-sm text-muted">
+            Fill the variables, preview the result, then copy it or export a
+            standards-compliant SKILL.md. Everything runs in your browser — nothing
+            is uploaded or stored.
+          </p>
+        </div>
+        <Workbench
+          client:visible
+          slug={r.slug}
+          body={r.workbench.body}
+          variables={r.workbench.variables}
+          skillName={r.title}
+          skillDescription={r.description}
+          installGuide={r.installGuide}
+          installCommand={r.installCommand}
+          formats={r.type === "prompt" ? formats : ["ready", "install"]}
+        />
+      </section>
+    )}
+
+    <!-- Install guide (for resources without a workbench) -->
+    {r.installGuide && !r.workbench && (
+      <section class="mt-12 scroll-mt-24">
+        <div class="mb-4">
+          <div class="mono-label mb-1.5">Setup</div>
+          <h2 class="display text-2xl sm:text-3xl">Installation</h2>
+        </div>
+        <pre class="overflow-auto rounded-2xl border border-line bg-surface p-5 font-mono text-[12.5px] leading-relaxed text-text"><code>{r.installGuide}</code></pre>
+      </section>
+    )}
+
+    <!-- Sticky copy bar: one-click copy, always visible -->
+    <script>
+      (function () {
+        var dataEl = document.getElementById("skillmark-copy-data");
+        if (!dataEl) return;
+        var data;
+        try {
+          data = JSON.parse(dataEl.textContent);
+        } catch (e) {
+          return;
+        }
+        var countEl = document.getElementById("copy-sticky-count");
+        if (countEl && data.skillMd) {
+          countEl.textContent = data.skillMd.length + " chars";
+        }
+        var btns = document.querySelectorAll(".copy-sticky__btn[data-copy]");
+        btns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var which = btn.getAttribute("data-copy");
+            var text = which === "install" ? data.install : data.skillMd;
+            if (!text) return;
+            var done = function () {
+              var label = btn.querySelector(".copy-sticky__btn-text");
+              var orig = label ? label.textContent : "";
+              if (label) label.textContent = "Copied ✓";
+              btn.classList.add("is-copied");
+              setTimeout(function () {
+                if (label) label.textContent = orig;
+                btn.classList.remove("is-copied");
+              }, 1500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done).catch(function () {
+                fallbackCopy(text, done);
+              });
+            } else {
+              fallbackCopy(text, done);
+            }
+          });
+        });
+      });
+
+      function fallbackCopy(text, done) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          done && done();
+        } catch (e) {}
+        ta.remove();
+      }
+    </script>
+
+    <!-- Track for "since your last visit" (local only) -->
+    <script>
+      (function () {
+        try {
+          const KEY = "skillmark:recent";
+          const slug = location.pathname.split("/").filter(Boolean).pop() ?? "";
+          if (!slug) return;
+          const item = { slug, title: document.title.split(" — ")[0], type: "resource", url: location.pathname, at: Date.now() };
+          const list = JSON.parse(localStorage.getItem(KEY) || "[]").filter((x) => x.slug !== slug);
+          list.unshift(item);
+          localStorage.setItem(KEY, JSON.stringify(list.slice(0, 10)));
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Related -->
+    {related.length > 0 && (
+      <section class="mt-16">
+        <div class="flex items-end justify-between">
+          <div>
+            <div class="mono-label mb-1.5">Keep exploring</div>
+            <h2 class="display text-2xl sm:text-3xl">Related</h2>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          {related.map((x) => (
+            <div>
+              <ResourceCard
+                resource={x}
+                href={x.type === "tool" ? x.sourceUrl : `/${x.type === "skill" ? "skills" : x.type === "prompt" ? "prompts" : x.type === "repo" ? "repos" : x.type === "mcp" ? "mcp" : "guides"}/${x.slug}`}
+                external={x.type === "tool"}
+                compact
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {/* Monetization-ready slot: empty by default, never blocks reading/copying */}
+    <AdSlot slot={`detail-${r.type}-${r.slug}`} />
+  </div>
+
+  <!-- Install tab toggle + copy -->
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll("[data-install-tab]");
+      var panels = document.querySelectorAll("[data-install-panel]");
+      if (!tabs.length) return;
+
+      function activate(target) {
+        tabs.forEach(function (t) {
+          t.classList.toggle("install-tab--active", t === target);
+        });
+        panels.forEach(function (p) {
+          p.classList.toggle("hidden", p.getAttribute("data-install-panel") !== target.getAttribute("data-install-tab"));
+        });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () { activate(t); });
+      });
+
+      var copyBtn = document.querySelector("[data-copy-install]");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var cmd = copyBtn.getAttribute("data-copy-install") || "";
+          if (!cmd) return;
+          navigator.clipboard.writeText(cmd).then(function () {
+            var orig = copyBtn.textContent;
+            copyBtn.textContent = "Copied ✓";
+            setTimeout(function () { copyBtn.textContent = orig; }, 1500);
+          });
+        });
+      }
+    })();
+  </script>
+
+  <!-- Per-resource structured data -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": r.type === "repo" ? "SoftwareSourceCode" : r.type === "mcp" ? "SoftwareApplication" : r.type === "tool" ? "SoftwareApplication" : "TechArticle",
+    name: r.title,
+    description: r.description,
+    url: r.type === "tool" ? r.sourceUrl : routeMap[r.type],
+    author: { "@type": "Organization", name: r.author, url: r.authorUrl },
+    license: r.license,
+    inLanguage: "en",
+    datePublished: r.added,
+    dateModified: r.updated || r.added,
+    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://agent-skillmark.example" },
+  })} />
+</BaseLayout>

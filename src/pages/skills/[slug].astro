@@ -1,0 +1,14 @@
+---
+import ResourceDetail from "../../components/ResourceDetail.astro";
+import { resources } from "../../data/resources";
+
+export function getStaticPaths() {
+  return resources
+    .filter((r) => r.type === "skill")
+    .map((r) => ({ params: { slug: r.slug }, props: { resource: r } }));
+}
+
+const { resource } = Astro.props;
+---
+
+<ResourceDetail resource={resource} breadcrumbLabel="Skills" />

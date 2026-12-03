@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BookmarksList from "../../components/BookmarksList.tsx";
+import { resources } from "../../data/resources";
+---
+
+<BaseLayout
+  title="Bookmarks"
+  description="Your locally saved Agent Skillmark bookmarks — stored only in this browser, no account required."
+  resources={resources}
+  noindex={true}
+>
+  <section class="mx-auto max-w-4xl px-4 pt-14 pb-20 sm:px-6">
+    <div class="mono-label">Local · Private</div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">Bookmarks</h1>
+    <p class="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+      Everything you save on Agent Skillmark stays in this browser — no account, no
+      server. Bookmark a resource from any card, then find it here whenever you
+      come back.
+    </p>
+    <div class="mt-8">
+      <BookmarksList client:visible resources={resources} />
+    </div>
+  </section>
+</BaseLayout>

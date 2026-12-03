@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LibraryBrowser from "../../components/LibraryBrowser.tsx";
+import { resources } from "../../data/resources";
+---
+
+<BaseLayout
+  title="Search"
+  description="Search Agent Skillmark's curated library of AI skills, prompts, UI/UX resources, GitHub repositories and MCP servers."
+  resources={resources}
+  noindex={true}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="max-w-2xl">
+      <div class="mono-label">Search results</div>
+      <h1 class="display mt-3 text-4xl sm:text-5xl">Find your resource</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        Filter across skills, prompts, repositories, MCP servers and guides — or
+        search by name, author, tag or category.
+      </p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    <LibraryBrowser client:visible resources={resources} />
+  </section>
+</BaseLayout>

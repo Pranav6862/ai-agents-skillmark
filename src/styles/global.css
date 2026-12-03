@@ -1,0 +1,720 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Agent Skillmark design system
+   Two themes: "ink" (default, warm near-black) and "paper".
+   One restrained accent — copper/amber. No AI gradients.
+   ============================================================ */
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface2: var(--c-surface2);
+  --color-line: var(--c-line);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-accent: var(--c-accent);
+  --color-accent2: var(--c-accent2);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
+}
+
+:root {
+  --c-bg: #0c0a08;
+  --c-surface: #15120e;
+  --c-surface2: #1d1914;
+  --c-line: #2c261e;
+  --c-text: #f0ebe1;
+  --c-muted: #a49a8b;
+  --c-faint: #6b6154;
+  --c-accent: #e8a04e;
+  --c-accent2: #d87f3f;
+  --c-glow: rgba(232, 160, 78, 0.16);
+}
+
+html[data-theme="paper"] {
+  --c-bg: #f3efe7;
+  --c-surface: #fbf8f2;
+  --c-surface2: #f6f1e8;
+  --c-line: #e0d8c9;
+  --c-text: #191309;
+  --c-muted: #6d6355;
+  --c-faint: #a29786;
+  --c-accent: #b8823e;
+  --c-accent2: #9a6a2f;
+  --c-glow: rgba(184, 130, 62, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: #15120e;
+}
+
+/* Scrollbar — subtle, on-brand */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--c-bg); }
+::-webkit-scrollbar-thumb { background: var(--c-line); border-radius: 999px; border: 3px solid var(--c-bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--c-muted); }
+
+/* ---------- Motion ----------
+   Progressive enhancement: without JS, everything is fully visible.
+   The `js` class (added by an inline script) enables the reveal animations.
+   ---------------------------------------- */
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fadeUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Staggered grid reveal: each item in a .sm-cascade parent animates
+   in sequence with a short cascade, so grids feel composed rather than
+   popping all at once. Delay is set inline per item via --stagger. */
+.js .sm-cascade > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--stagger, 0) * 60ms);
+  will-change: opacity, transform;
+}
+.js .sm-cascade.in > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Directional reveal variants — varied motion so sections don't all feel
+   identical. Each is a distinct reveal, not a single generic fade. */
+.js .sm-slide-in {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+.js .sm-slide-in.in { opacity: 1; transform: none; }
+
+.js .sm-scale-up {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+.js .sm-scale-up.in { opacity: 1; transform: none; }
+
+/* Heading shimmer sweep: a subtle light sweep crosses the display heading
+   on reveal — a distinct touch that doesn't read as a template fade. */
+.js .sm-glow {
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js .sm-glow.in { opacity: 1; transform: none; }
+.js .sm-glow.in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(245, 197, 120, 0.18), transparent);
+  background-size: 200% 100%;
+  animation: smGlowSweep 1.2s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes smGlowSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Magnetic hover on interactive cards: a subtle lift that responds to
+   pointer position. Respects reduced-motion via the global guard. */
+@media (hover: hover) and (pointer: fine) {
+  .sm-lift {
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+                box-shadow 0.25s ease;
+  }
+  .sm-lift:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes cursorPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.35); opacity: 0.5; }
+}
+
+/* Liquid cursor reveal — a soft radial mask follows the pointer */
+.cursor-reveal {
+  position: relative;
+}
+
+/* Clip-path reveal used on section images */
+.clip-reveal {
+  clip-path: none;
+}
+.js .clip-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .clip-reveal.in {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Genie scroll stretch */
+.genie {
+  transform: none;
+}
+.js .genie {
+  transform: scaleY(0.94);
+  transform-origin: top;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .genie.in {
+  transform: scaleY(1);
+}
+
+/* Marquee for ticker */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+
+/* ---------- Type ---------- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.hairline {
+  border-top: 1px solid var(--c-line);
+}
+
+/* ---------- Intro overlay ---------- */
+
+/*
+  Fail-safe exit: even if the JS driving the intro never runs or stalls
+  (rAF throttling in sandboxed/background iframes, WebGL failures),
+  a pure-CSS animation guarantees the overlay fades away on its own.
+  Delayed to match the JS safety net (~10s).
+*/
+@keyframes introExit {
+  0% {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-1.5%);
+    pointer-events: none;
+  }
+}
+
+#intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--c-bg);
+  animation: introExit 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 10s forwards;
+}
+
+#intro-overlay canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Whole intro is not click-to-dismiss — the control is the only way in. */
+
+/*
+  "Enter the library" control — igloo.inc-inspired: quiet, cinematic,
+  a refined text+arrow with an animated rule beneath. Appears only after
+  the full intro completes, then settles with a soft focus.
+*/
+@keyframes enterBtnIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes enterRule {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes enterArrow {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.enter-btn-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.75rem, 6vh, 4rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.enter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55em;
+  cursor: pointer;
+  pointer-events: auto;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: #f5e8d4;
+}
+
+/* Particle convergence — dots flow inward from the edges toward the button,
+   then the button emerges from within them. */
+.enter-btn-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(232, 160, 78, 0.7) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(245, 232, 212, 0.5) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(232, 160, 78, 0.4) 1px, transparent 1.5px);
+  background-size: 18px 18px, 26px 26px, 36px 36px;
+  background-position: 0 0, 9px 9px, 18px 18px;
+  opacity: 0;
+  animation: enterConverge 500ms cubic-bezier(0.4, 0.1, 0.2, 1) 0ms both;
+}
+
+@keyframes enterConverge {
+  0% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  70% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.enter-btn__text {
+  position: relative;
+  display: inline-block;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding-bottom: 5px;
+}
+
+/* Animated rule that draws in beneath the text */
+.enter-btn__text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c-accent) 80%, transparent),
+    color-mix(in srgb, var(--c-accent) 20%, transparent)
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: enterRule 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms both;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.enter-btn__arrow {
+  display: inline-block;
+  color: var(--c-accent);
+  font-size: 1rem;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.enter-btn:hover .enter-btn__text::after {
+  transform: scaleX(1);
+}
+
+.enter-btn:hover .enter-btn__arrow {
+  transform: translateX(5px);
+}
+
+.enter-btn:active {
+  transform: translateX(-50%) scale(0.985);
+  transition: transform 0.2s ease;
+}
+
+.enter-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 8px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-btn-wrap,
+  .enter-btn-wrap::before,
+  .enter-btn,
+  .enter-btn__text::after,
+  .enter-btn__arrow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .clip-reveal, .genie { transition: none; opacity: 1; transform: none; clip-path: none; }
+  .fade-up { animation: none; }
+  .marquee-track { animation: none; }
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Reduced motion: hide heavy animation layers */
+@media (prefers-reduced-motion: reduce) {
+  #intro-overlay { display: none; }
+}
+
+/* ============================================================
+   Rendered markdown (Workbench "Read" view)
+   Styled to match the Agent Skillmark design system — warm, restrained.
+   ============================================================ */
+.wb-prose {
+  color: var(--c-text);
+}
+.wb-prose > *:first-child { margin-top: 0; }
+.wb-prose > *:last-child { margin-bottom: 0; }
+.wb-prose h1,
+.wb-prose h2,
+.wb-prose h3,
+.wb-prose h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c-text);
+  scroll-margin-top: 6rem;
+}
+.wb-prose h1 {
+  font-size: 1.5rem;
+  margin: 1.6rem 0 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--c-line);
+}
+.wb-prose h2 {
+  font-size: 1.2rem;
+  margin: 1.4rem 0 0.6rem;
+}
+.wb-prose h3 {
+  font-size: 1.02rem;
+  margin: 1.1rem 0 0.4rem;
+}
+.wb-prose h4 {
+  font-size: 0.92rem;
+  margin: 1rem 0 0.3rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.wb-prose p {
+  margin: 0.65rem 0;
+  line-height: 1.65;
+}
+.wb-prose ul,
+.wb-prose ol {
+  margin: 0.65rem 0;
+  padding-left: 1.4rem;
+}
+.wb-prose li {
+  margin: 0.3rem 0;
+  line-height: 1.6;
+}
+.wb-prose ul li::marker {
+  color: var(--c-accent);
+}
+.wb-prose ol li::marker {
+  color: var(--c-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.wb-prose a {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-thickness 0.15s;
+}
+.wb-prose a:hover {
+  text-decoration-thickness: 2px;
+}
+.wb-prose strong {
+  font-weight: 650;
+  color: var(--c-text);
+}
+.wb-prose em {
+  font-style: italic;
+}
+.wb-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--c-surface2);
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  padding: 0.1rem 0.34rem;
+  color: var(--c-accent);
+  word-break: break-word;
+}
+.wb-prose pre {
+  margin: 0.8rem 0;
+  padding: 0.9rem 1rem;
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.wb-prose pre code {
+  font-size: 0.8rem;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--c-text);
+  white-space: pre;
+}
+.wb-prose blockquote {
+  margin: 0.8rem 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 2px solid var(--c-accent);
+  color: var(--c-muted);
+  font-style: italic;
+}
+.wb-prose blockquote p {
+  margin: 0.3rem 0;
+}
+.wb-prose hr {
+  border: none;
+  border-top: 1px solid var(--c-line);
+  margin: 1.4rem 0;
+}
+.wb-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+  font-size: 0.85rem;
+  display: block;
+  overflow-x: auto;
+}
+.wb-prose th,
+.wb-prose td {
+  border: 1px solid var(--c-line);
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.wb-prose th {
+  background: var(--c-surface2);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+.wb-prose tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--c-surface2) 40%, transparent);
+}
+.wb-prose img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 0.8rem 0;
+}
+
+/* ============================================================
+   Sticky copy bar — always-visible one-click copy on skill pages
+   Pins to the top of the viewport as you scroll. No hunting.
+   ============================================================ */
+.copy-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 1rem -1rem 0;
+  padding: 0.65rem 1rem;
+  background: color-mix(in srgb, var(--c-surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--c-line);
+  border-radius: 0;
+}
+.copy-sticky__inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.copy-sticky__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.copy-sticky__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.copy-sticky__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface2);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s, background-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.copy-sticky__btn:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+  transform: translateY(-1px);
+}
+.copy-sticky__btn:active {
+  transform: translateY(0) scale(0.97);
+}
+.copy-sticky__btn--primary {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: #15120e;
+}
+.copy-sticky__btn--primary:hover {
+  background: var(--c-accent2);
+  border-color: var(--c-accent2);
+  color: #15120e;
+}
+.copy-sticky__btn.is-copied {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: #15120e;
+}
+.copy-sticky__count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--c-faint);
+  margin-left: 0.25rem;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .copy-sticky {
+    margin: 0.75rem -0.75rem 0;
+    padding: 0.6rem 0.75rem;
+  }
+  .copy-sticky__inner {
+    flex-wrap: wrap;
+  }
+  .copy-sticky__btn {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.75rem;
+  }
+  .copy-sticky__count {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy-sticky__btn {
+    transition: none;
+  }
+}
