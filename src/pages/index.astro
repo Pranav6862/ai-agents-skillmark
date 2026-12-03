@@ -14,15 +14,15 @@ const repos = resources.filter((r) => r.type === "repo").slice(0, 3);
 const featuredCollections = collections.slice(0, 3);
 
 const routeFor = (r: (typeof resources)[number]) =>
-  r.type === "tool" ? r.sourceUrl : `/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
+  r.type === "tool" ? r.sourceUrl : `${import.meta.env.BASE_URL}/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
 
 const chips = [
-  { href: "/ui-ux", label: "UI/UX" },
-  { href: "/skills", label: "Claude Skills" },
-  { href: "/prompts", label: "Prompts" },
-  { href: "/repos", label: "GitHub" },
-  { href: "/mcp", label: "MCP" },
-  { href: "/skills/frontend-design", label: "Frontend design" },
+  { href: import.meta.env.BASE_URL + "/ui-ux", label: "UI/UX" },
+  { href: import.meta.env.BASE_URL + "/skills", label: "Claude Skills" },
+  { href: import.meta.env.BASE_URL + "/prompts", label: "Prompts" },
+  { href: import.meta.env.BASE_URL + "/repos", label: "GitHub" },
+  { href: import.meta.env.BASE_URL + "/mcp", label: "MCP" },
+  { href: import.meta.env.BASE_URL + "/skills/frontend-design", label: "Frontend design" },
 ];
 ---
 
@@ -70,7 +70,7 @@ const chips = [
         <div class="mono-label mb-2">Popular right now</div>
         <h2 class="display text-3xl sm:text-4xl">What people are reaching for</h2>
       </div>
-      <a href="/skills" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+      <a href="/ai-agents-skillmark/skills" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
         All skills →
       </a>
     </div>
@@ -91,7 +91,7 @@ const chips = [
           <div class="mono-label mb-2">New on the shelf</div>
           <h2 class="display text-3xl sm:text-4xl">Recently added</h2>
         </div>
-        <a href="/skills" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+        <a href="/ai-agents-skillmark/skills" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
           All new →
         </a>
       </div>
@@ -121,7 +121,7 @@ const chips = [
           guardrails, and the audit workflows design engineers actually use.
         </p>
         <a
-          href="/ui-ux"
+          href="/ai-agents-skillmark/ui-ux"
           class="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95"
         >
           Browse UI/UX resources
@@ -145,7 +145,7 @@ const chips = [
         <div class="mono-label mb-2">Prompt Workbench</div>
         <h2 class="display text-3xl sm:text-4xl">Prompts that actually work</h2>
       </div>
-      <a href="/prompts" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+      <a href="/ai-agents-skillmark/prompts" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
         All prompts →
       </a>
     </div>
@@ -169,7 +169,7 @@ const chips = [
         <div class="mono-label mb-2">GitHub, verified</div>
         <h2 class="display text-3xl sm:text-4xl">Open-source worth your stars</h2>
       </div>
-      <a href="/repos" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+      <a href="/ai-agents-skillmark/repos" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
         All repos →
       </a>
     </div>
@@ -193,14 +193,14 @@ const chips = [
         <div class="mono-label mb-2">Curated collections</div>
         <h2 class="display text-3xl sm:text-4xl">Browse collections</h2>
       </div>
-      <a href="/collections" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+      <a href="/ai-agents-skillmark/collections" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
         All collections →
       </a>
     </div>
     <div class="mt-8 grid gap-4 md:grid-cols-3">
       {featuredCollections.map((c) => (
         <a
-          href={`/collections/${c.slug}`}
+          href={`${import.meta.env.BASE_URL}collections/${c.slug}`}
           class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60"
         >
           <div class="mono-label">Collection · {c.resourceIds.length} entries</div>

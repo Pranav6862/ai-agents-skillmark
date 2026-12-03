@@ -23,31 +23,31 @@ Agent Skillmark organizes AI agent capabilities into six resource types:
 
 ## Browse by platform
 
-- [Claude Code skills](https://agent-skillmark.example/platforms/claude-code)
-- [Cursor skills](https://agent-skillmark.example/platforms/cursor)
-- [Codex skills](https://agent-skillmark.example/platforms/codex)
-- [Gemini CLI skills](https://agent-skillmark.example/platforms/gemini-cli)
-- [GitHub Copilot skills](https://agent-skillmark.example/platforms/github-copilot)
+- [Claude Code skills](https://pranav6862.github.io/ai-agents-skillmark/platforms/claude-code)
+- [Cursor skills](https://pranav6862.github.io/ai-agents-skillmark/platforms/cursor)
+- [Codex skills](https://pranav6862.github.io/ai-agents-skillmark/platforms/codex)
+- [Gemini CLI skills](https://pranav6862.github.io/ai-agents-skillmark/platforms/gemini-cli)
+- [GitHub Copilot skills](https://pranav6862.github.io/ai-agents-skillmark/platforms/github-copilot)
 
 ## Browse by type
 
-- [Skills](https://agent-skillmark.example/skills)
-- [Prompts](https://agent-skillmark.example/prompts)
-- [Repositories](https://agent-skillmark.example/repos)
-- [MCP servers](https://agent-skillmark.example/mcp)
-- [Tools](https://agent-skillmark.example/tools)
-- [Guides](https://agent-skillmark.example/guides)
+- [Skills](https://pranav6862.github.io/ai-agents-skillmark/skills)
+- [Prompts](https://pranav6862.github.io/ai-agents-skillmark/prompts)
+- [Repositories](https://pranav6862.github.io/ai-agents-skillmark/repos)
+- [MCP servers](https://pranav6862.github.io/ai-agents-skillmark/mcp)
+- [Tools](https://pranav6862.github.io/ai-agents-skillmark/tools)
+- [Guides](https://pranav6862.github.io/ai-agents-skillmark/guides)
 
 ## Collections
 
-- [Design skills for Claude Code](https://agent-skillmark.example/collections/design-skills-claude-code)
-- [UI/UX skills](https://agent-skillmark.example/ui-ux)
-- [All collections](https://agent-skillmark.example/collections)
+- [Design skills for Claude Code](https://pranav6862.github.io/ai-agents-skillmark/collections/design-skills-claude-code)
+- [UI/UX skills](https://pranav6862.github.io/ai-agents-skillmark/ui-ux)
+- [All collections](https://pranav6862.github.io/ai-agents-skillmark/collections)
 
 ## Feeds
 
-- [RSS feed](https://agent-skillmark.example/rss.xml)
-- [Sitemap](https://agent-skillmark.example/sitemap.xml)
+- [RSS feed](https://pranav6862.github.io/ai-agents-skillmark/rss.xml)
+- [Sitemap](https://pranav6862.github.io/ai-agents-skillmark/sitemap.xml)
 
 ## Verification
 

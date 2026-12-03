@@ -4,7 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://agent-skillmark.example',
+  site: 'https://pranav6862.github.io',
+  // Project repo on GitHub Pages is served from a subpath: /ai-agents-skillmark
+  base: '/ai-agents-skillmark',
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
