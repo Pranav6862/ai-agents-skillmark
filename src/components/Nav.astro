@@ -11,19 +11,23 @@ const { resources } = Astro.props;
 const BASE = import.meta.env.BASE_URL;
 const path = Astro.url.pathname;
 
-// Grouped nav — fewer items in the primary row, categories in a dropdown
+// Primary nav — compact, horizontal
 const primaryLinks = [
   { href: BASE + "/skills", label: "Skills" },
   { href: BASE + "/ui-ux", label: "UI/UX" },
-  { href: BASE + "/prompts", label: "Prompts" },
   { href: BASE + "/repos", label: "Repos" },
   { href: BASE + "/mcp", label: "MCP" },
   { href: BASE + "/collections", label: "Collections" },
 ];
 
+// Prompts dropdown — only categories that exist in the app
+const promptLinks = [
+  { href: BASE + "/prompts", label: "All Prompts" },
+  { href: BASE + "/video-prompts", label: "Video Prompts" },
+];
+
 const secondaryLinks = [
   { href: BASE + "/platforms", label: "Platforms" },
-  { href: BASE + "/video-prompts", label: "Video prompts" },
   { href: BASE + "/commands", label: "Commands" },
   { href: BASE + "/briefings", label: "Briefings" },
   { href: BASE + "/blog", label: "Blog" },
@@ -35,6 +39,9 @@ function isActive(href: string): boolean {
   const link = href.replace(/\/$/, "");
   return clean === link || clean.startsWith(link + "/");
 }
+
+// Check if any prompt sub-link is active
+const promptActive = promptLinks.some((l) => isActive(l.href));
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
@@ -47,7 +54,7 @@ function isActive(href: string): boolean {
       <span class="display text-lg tracking-wide">Agent Skillmark</span>
     </a>
 
-    <!-- Primary nav — fewer links, no wrapping -->
+    <!-- Primary nav — desktop -->
     <nav class="ml-2 hidden items-center gap-0.5 lg:flex" aria-label="Primary">
       {primaryLinks.map((l) => (
         <a
@@ -62,6 +69,50 @@ function isActive(href: string): boolean {
           {l.label}
         </a>
       ))}
+
+      <!-- Prompts dropdown -->
+      <div class="relative ml-1">
+        <a
+          href={BASE + "/prompts"}
+          aria-current={promptActive ? "page" : undefined}
+          aria-expanded="false"
+          aria-haspopup="true"
+          id="nav-prompts-btn"
+          aria-controls="nav-prompts-menu"
+          class={`flex items-center gap-1 rounded-full px-3 py-1.5 text-sm transition-colors ${
+            promptActive
+              ? "bg-surface text-text"
+              : "text-muted hover:text-text"
+          }`}
+          onclick="event.preventDefault(); this.nextElementSibling.classList.toggle('hidden'); this.setAttribute('aria-expanded', this.nextElementSibling.classList.contains('hidden') ? 'false' : 'true')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
+        >
+          Prompts
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="transition-transform">
+            <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <div
+          id="nav-prompts-menu"
+          role="menu"
+          class="absolute left-0 top-full z-50 mt-1 hidden w-48 overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg"
+        >
+          {promptLinks.map((l) => (
+            <a
+              href={l.href}
+              role="menuitem"
+              aria-current={isActive(l.href) ? "page" : undefined}
+              class={`block px-3 py-1.5 text-sm transition-colors hover:bg-surface2 ${
+                isActive(l.href)
+                  ? "font-medium text-accent"
+                  : "text-muted"
+              }`}
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </div>
 
       <!-- More dropdown -->
       <div class="relative ml-1 hidden lg:block">
@@ -133,6 +184,42 @@ function isActive(href: string): boolean {
           {l.label}
         </a>
       ))}
+
+      <!-- Mobile Prompts expander -->
+      <div class="w-full">
+        <button
+          type="button"
+          aria-expanded={promptActive ? "true" : "false"}
+          aria-controls="mobile-prompts-menu"
+          class={`flex w-full items-center justify-between rounded-full px-3 py-1.5 text-xs transition-colors ${
+            promptActive
+              ? "bg-surface font-medium text-text"
+              : "border border-line text-muted"
+          }`}
+          onclick="this.nextElementSibling.classList.toggle('hidden'); this.setAttribute('aria-expanded', this.nextElementSibling.classList.contains('hidden') ? 'false' : 'true')"
+        >
+          Prompts
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="transition-transform">
+            <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div id="mobile-prompts-menu" class="hidden flex-wrap gap-1 pt-1.5">
+          {promptLinks.map((l) => (
+            <a
+              href={l.href}
+              aria-current={isActive(l.href) ? "page" : undefined}
+              class={`rounded-full px-3 py-1.5 text-xs transition-colors ${
+                isActive(l.href)
+                  ? "bg-surface font-medium text-accent"
+                  : "border border-line text-muted"
+              }`}
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
       {secondaryLinks.map((l) => (
         <a
           href={l.href}
