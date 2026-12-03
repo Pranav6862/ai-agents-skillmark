@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ResourceCard from "../../components/ResourceCard.astro";
+import AdSlot from "../../components/AdSlot.astro";
+import { resources, guides } from "../../data/resources";
+
+export function getStaticPaths() {
+  return Object.entries(guides).map(([slug, g]) => {
+    const meta = resources.find((r) => r.slug === slug);
+    return { params: { slug }, props: { guide: g, meta } };
+  });
+}
+
+const { guide, meta } = Astro.props;
+
+const related = resources
+  .filter((r) => r.related.includes(meta?.id ?? "") && r.id !== meta?.id)
+  .slice(0, 3);
+
+const routeFor = (r: (typeof resources)[number]) =>
+  `/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
+---
+
+<BaseLayout title={guide.title} description={`${guide.title} — a practical, verified guide from Agent Skillmark's curated library.`} resources={resources}>
+  <article class="mx-auto max-w-3xl px-4 pt-12 pb-20 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+      <a href="/" class="hover:text-text">Home</a>
+      <span> / </span>
+      <a href="/collections" class="hover:text-text">Guides</a>
+      <span> / </span>
+      <span class="text-muted">{guide.title}</span>
+    </nav>
+
+    <div class="mono-label">Guide</div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">{guide.title}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted">{meta?.description ?? ""}</p>
+
+    <div class="mt-8 space-y-6">
+      {guide.body.map((para, i) => (
+        <p class={`text-[15px] leading-[1.85] ${i === 0 ? "first:text-lg first:text-text" : "text-muted"}`}>{para}</p>
+      ))}
+    </div>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: guide.title,
+      description: meta?.description,
+      author: { "@type": "Organization", name: "Agent Skillmark" },
+      datePublished: meta?.added,
+    })} />
+
+    {related.length > 0 && (
+      <section class="mt-14">
+        <div class="mono-label mb-4">Keep reading</div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          {related.map((r) => (
+            <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact />
+          ))}
+        </div>
+      </section>
+    )}
+
+    {/* Monetization-ready slot: empty by default */}
+    <AdSlot slot={`guide-${meta?.slug ?? "unknown"}`} />
+  </article>
+</BaseLayout>

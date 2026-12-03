@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { resources } from "../../data/resources";
+
+const CONTACT = "curator@agent-skillmark.example";
+---
+
+<BaseLayout
+  title="Report a skill"
+  description="Found a broken, outdated or suspicious skill in the library? Report it. Every report is reviewed by a human curator before any action is taken."
+  resources={resources}
+>
+  <article class="mx-auto max-w-2xl px-4 pt-12 pb-20 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+      <a href="/" class="hover:text-text">Home</a>
+      <span> / </span>
+      <span class="text-muted">Report</span>
+    </nav>
+    <div class="mono-label">Report</div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">Report a skill</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted">
+      If a resource in the library is broken, outdated, misattributed or looks
+      suspicious, report it. Every report is reviewed by a human curator —
+      nothing is removed or changed automatically, and you don't need an
+      account.
+    </p>
+
+    <div class="mt-8 space-y-6">
+      <div class="card">
+        <div class="mono-label mb-2">What to report</div>
+        <ul class="list-disc space-y-1 pl-5 text-muted">
+          <li><strong>Broken link</strong> — the source URL returns an error or the repo is gone.</li>
+          <li><strong>Outdated</strong> — metadata, stars or description no longer match the source.</li>
+          <li><strong>Misattribution</strong> — the author or license is wrong.</li>
+          <li><strong>Suspicious</strong> — the skill looks malicious, unsafe or untrustworthy.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="mono-label mb-2">What happens next</div>
+        <ol class="list-decimal space-y-1 pl-5 text-muted">
+          <li>Your report is reviewed by the curator against the source.</li>
+          <li>If confirmed, the resource is verified, corrected, or archived.</li>
+          <li>You won't get a reply unless you ask — reports are handled quietly to keep the library clean.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="mono-label mb-2">Send a report</div>
+        <p class="text-muted">
+          Email the resource's slug or URL and what's wrong. The more specific
+          you are, the faster it can be checked.
+        </p>
+        <a
+          href={`mailto:${CONTACT}?subject=${encodeURIComponent("Skillmark skill report")}&body=${encodeURIComponent("Resource slug or URL:\n\nWhat's wrong:\n\nEvidence (if any):\n")}`}
+          class="btn primary mt-4 inline-block"
+        >
+          {CONTACT}
+        </a>
+      </div>
+
+      <p class="text-sm text-faint">
+        For urgent security concerns, include "SECURITY" in the subject line.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .card {
+    border: 1px solid var(--line, #2a2620);
+    border-radius: 0.75rem;
+    background: var(--surface, #14110d);
+    padding: 1.25rem 1.4rem;
+  }
+  .btn {
+    background: var(--accent, #f5c578);
+    color: #15120e;
+    border: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn:hover { background: #ffd49a; }
+</style>

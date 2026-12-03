@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# No need to index search or error pages
+Disallow: /search
+Disallow: /404
+
+Sitemap: https://agent-skillmark.example/sitemap.xml

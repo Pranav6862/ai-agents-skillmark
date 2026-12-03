@@ -1,0 +1,209 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { resources } from "../data/resources";
+---
+
+<BaseLayout
+  title="Not found"
+  description="That page is not part of the library."
+  resources={resources}
+  noindex={true}
+>
+  <section class="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
+    <!-- Interactive canvas: only this page loads it. Vanilla, no deps. -->
+    <canvas
+      id="lost-canvas"
+      class="lost-canvas"
+      role="img"
+      aria-label="A little floating character wandering among drifting skill marks, illustrating that this page is lost."
+    ></canvas>
+
+    <h1 class="display mt-4 text-3xl">This shelf is empty.</h1>
+    <p class="mt-4 text-muted">
+      The page you're looking for isn't part of the library. Try the search, or
+      start from the collections.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#15120e]"
+      >
+        Back to home
+      </a>
+      <a
+        href="/search"
+        class="rounded-full border border-line px-5 py-2.5 text-sm text-text transition-colors hover:border-accent hover:text-accent"
+      >
+        Browse the library
+      </a>
+    </div>
+  </section>
+
+  <style>
+    .lost-canvas {
+      width: 100%;
+      max-width: 340px;
+      height: 220px;
+      display: block;
+      touch-action: none;
+    }
+  </style>
+
+  <script>
+    // Self-contained, dependency-free interactive 404 scene.
+    // Gated to this page only — no impact on any other route.
+    (function () {
+      const canvas = document.getElementById("lost-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      // Device-pixel-ratio aware sizing.
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const W = () => canvas.getBoundingClientRect().width;
+      const H = () => canvas.getBoundingClientRect().height;
+
+      // Mouse / pointer position (normalized 0..1), with gentle easing.
+      const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+      function setPointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.tx = (clientX - rect.left) / rect.width;
+        pointer.ty = (clientY - rect.top) / rect.height;
+      }
+      canvas.addEventListener("mousemove", (e) => setPointer(e.clientX, e.clientY));
+      canvas.addEventListener("mouseleave", () => {
+        pointer.tx = 0.5;
+        pointer.ty = 0.5;
+      });
+      canvas.addEventListener(
+        "touchmove",
+        (e) => {
+          if (e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true }
+      );
+
+      // Drifting background "skill marks" — small rounded glyphs.
+      const marks = Array.from({ length: 14 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 2 + Math.random() * 4,
+        s: 0.0002 + Math.random() * 0.0005,
+        a: 0.12 + Math.random() * 0.35,
+      }));
+
+      // The character: a soft amber orb with eyes that wanders and tracks the pointer.
+      const character = {
+        x: 0.5,
+        y: 0.55,
+        vx: 0,
+        vy: 0,
+        blink: 0,
+        blinkTimer: 2,
+      };
+
+      function drawMarks(t) {
+        for (const m of marks) {
+          m.y -= m.s;
+          if (m.y < -0.05) {
+            m.y = 1.05;
+            m.x = Math.random();
+          }
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(245, 197, 120, ${m.a})`;
+          ctx.arc(m.x * W(), m.y * H(), m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawCharacter(t) {
+        // Ease toward the pointer.
+        character.vx += (pointer.x - character.x) * 0.04;
+        character.vy += (pointer.y - character.y) * 0.04;
+        character.vx *= 0.9;
+        character.vy *= 0.9;
+        character.x += character.vx;
+        character.y += character.vy;
+
+        // Gentle bob.
+        const bob = Math.sin(t * 0.003) * 4;
+        const cx = character.x * W();
+        const cy = character.y * H() + bob;
+
+        // Soft glow halo.
+        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 40);
+        grad.addColorStop(0, "rgba(245, 197, 120, 0.35)");
+        grad.addColorStop(1, "rgba(245, 197, 120, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 40, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Body.
+        ctx.fillStyle = "#f5c578";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eyes — look toward the pointer, blink occasionally.
+        character.blinkTimer -= 1 / 60;
+        if (character.blinkTimer <= 0) {
+          character.blink = 1;
+          character.blinkTimer = 2.5 + Math.random() * 2;
+        }
+        if (character.blink > 0) character.blink -= 0.12;
+
+        const lookX = (pointer.x - character.x) * 2.5;
+        const lookY = (pointer.y - character.y) * 2.5;
+        const eyeOpen = Math.max(0.12, character.blink);
+        const eyeR = 2.4;
+        for (const ex of [-6, 6]) {
+          ctx.fillStyle = "#15120e";
+          ctx.beginPath();
+          ctx.ellipse(
+            cx + ex,
+            cy - 1,
+            eyeR,
+            eyeR * eyeOpen,
+            lookY > 0 ? 0 : Math.PI,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+          // Pupil highlight follows pointer.
+          ctx.fillStyle = "rgba(255,255,255,0.6)";
+          ctx.beginPath();
+          ctx.arc(cx + ex + lookX * 0.4, cy - 1 + lookY * 0.4, 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function frame(t) {
+        ctx.clearRect(0, 0, W(), H());
+        drawMarks(t);
+        drawCharacter(t);
+        requestAnimationFrame(frame);
+      }
+
+      if (reduceMotion) {
+        // Static, calm frame — no animation loop.
+        ctx.clearRect(0, 0, W(), H());
+        drawMarks(0);
+        drawCharacter(0);
+      } else {
+        requestAnimationFrame(frame);
+      }
+    })();
+  </script>
+</BaseLayout>

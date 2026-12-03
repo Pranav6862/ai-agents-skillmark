@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { collections, resources } from "../../data/resources";
+---
+
+<BaseLayout
+  title="Collections"
+  description="Curated collections of AI skills, prompts, UI/UX resources and GitHub repositories — picked, compared and verified so you can start in the right place."
+  resources={resources}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="max-w-2xl">
+      <div class="mono-label">Curated</div>
+      <h1 class="display mt-3 text-4xl sm:text-5xl">Collections</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        Hand-picked sets with a real selection criterion — not listicle filler.
+        Each collection states what it includes, why, and when it was last
+        reviewed.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    <div class="grid gap-4 md:grid-cols-2">
+      {collections.map((c) => (
+        <a
+          href={`/collections/${c.slug}`}
+          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
+        >
+          <div class="flex items-center justify-between">
+            <span class="mono-label">Collection</span>
+            <span class="mono-label text-faint">{c.resourceIds.length} entries · {c.updated}</span>
+          </div>
+          <h2 class="display mt-3 text-2xl">{c.title}</h2>
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-muted">{c.description}</p>
+          <span class="mt-5 text-sm text-accent">Explore <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

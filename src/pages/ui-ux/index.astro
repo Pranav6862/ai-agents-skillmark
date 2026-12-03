@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LibraryBrowser from "../../components/LibraryBrowser.tsx";
+import { resources } from "../../data/resources";
+
+const uiux = resources.filter((r) => r.category === "Design");
+---
+
+<BaseLayout
+  title="UI/UX Resources"
+  description="The best AI skills, prompts, tools and references for UI and UX design — frontend craft, anti-generic design, motion, design systems and accessibility. Curated and verified."
+  resources={resources}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="max-w-2xl">
+      <div class="mono-label">Design</div>
+      <h1 class="display mt-3 text-4xl sm:text-5xl">UI/UX resources</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        UI/UX is where AI-built products earn or lose credibility. This section
+        keeps the verified set: skills for direction, craft and audits; prompts
+        that force the model to reason before it renders; and the design
+        engineering references behind the work.
+      </p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    <LibraryBrowser client:visible resources={uiux} showTypes={["skill", "prompt", "repo", "tool"]} />
+  </section>
+</BaseLayout>

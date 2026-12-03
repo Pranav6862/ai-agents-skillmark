@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { resources } from "../../data/resources";
+
+const CONTACT = "curator@agent-skillmark.example";
+---
+
+<BaseLayout
+  title="Submit a skill"
+  description="Found a great AI agent skill, prompt or tool that should be in the library? Submit it for curator review. Discoveries never auto-publish — every submission is verified before it appears."
+  resources={resources}
+>
+  <article class="mx-auto max-w-2xl px-4 pt-12 pb-20 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+      <a href="/" class="hover:text-text">Home</a>
+      <span> / </span>
+      <span class="text-muted">Submit</span>
+    </nav>
+    <div class="mono-label">Submit</div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">Submit a skill</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted">
+      Found a verified AI agent skill, prompt, tool or MCP server that belongs
+      in the library? Send it in for curator review. <strong>Nothing
+      auto-publishes</strong> — every submission is checked against its source,
+      reviewed for quality and relevance, and only added after approval.
+    </p>
+
+    <div class="mt-8 space-y-6">
+      <div class="card">
+        <div class="mono-label mb-2">What to include</div>
+        <ul class="list-disc space-y-1 pl-5 text-muted">
+          <li>The source URL (GitHub repo, official page, or directory listing)</li>
+          <li>What it does, in one line</li>
+          <li>The platforms it works on (Claude Code, Cursor, Codex, etc.)</li>
+          <li>Why you think it's useful — what problem it solves</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="mono-label mb-2">How submissions are handled</div>
+        <ol class="list-decimal space-y-1 pl-5 text-muted">
+          <li>Your submission lands in the private curator inbox as <em>pending</em>.</li>
+          <li>The curator verifies the source exists and checks metadata, license and maintenance.</li>
+          <li>It's reviewed for quality, relevance and originality — not popularity.</li>
+          <li>Approved resources are published; rejected ones are discarded. Nothing is auto-published.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="mono-label mb-2">Send your submission</div>
+        <p class="text-muted">
+          Email the details to the curator address. Include the source link and
+          a one-line description — that's enough to start the review.
+        </p>
+        <a
+          href={`mailto:${CONTACT}?subject=${encodeURIComponent("Skillmark skill submission")}&body=${encodeURIComponent("Source URL:\n\nWhat it does:\n\nPlatforms:\n\nWhy it's useful:\n")}`}
+          class="btn primary mt-4 inline-block"
+        >
+          {CONTACT}
+        </a>
+      </div>
+
+      <p class="text-sm text-faint">
+        Prefer to browse first? See what's already in the library, or run the
+        discovery workflow locally via the curator CLI.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .card {
+    border: 1px solid var(--line, #2a2620);
+    border-radius: 0.75rem;
+    background: var(--surface, #14110d);
+    padding: 1.25rem 1.4rem;
+  }
+  .btn {
+    background: var(--accent, #f5c578);
+    color: #15120e;
+    border: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn:hover { background: #ffd49a; }
+</style>

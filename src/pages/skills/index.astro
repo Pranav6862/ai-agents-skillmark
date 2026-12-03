@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LibraryBrowser from "../../components/LibraryBrowser.tsx";
+import { resources } from "../../data/resources";
+
+const skills = resources.filter((r) => r.type === "skill");
+---
+
+<BaseLayout
+  title="AI Skills"
+  description="A curated, verified library of AI agent skills — UI/UX, frontend design, coding workflows, document skills and more. Copy, install or open the original source. No account required."
+  resources={resources}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="max-w-2xl">
+      <div class="mono-label">Library</div>
+      <h1 class="display mt-3 text-4xl sm:text-5xl">AI skills</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        Reusable agent skills — folders of instructions an AI loads when a task
+        matches. Every entry here is linked to its original source and labeled
+        with an honest verification status. Use the Workbench to fill variables,
+        preview, copy, or export a SKILL.md.
+      </p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    <LibraryBrowser client:visible resources={skills} showTypes={["skill"]} />
+  </section>
+</BaseLayout>

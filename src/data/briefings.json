@@ -1,0 +1,53 @@
+{
+  "briefings": [
+    {
+      "slug": "agent-skills-linux-foundation",
+      "title": "Agent Skills moves to the Linux Foundation",
+      "tag": "Standard",
+      "date": "2026-10-22",
+      "summary": "Anthropic handed the Agent Skills spec to the Agentic AI Foundation at the Linux Foundation. The standard is now neutrally maintained. One migration note: skills that hard-code Claude Code-only behavior break outside it."
+    },
+    {
+      "slug": "claude-code-mcp-skills",
+      "title": "Claude Code can load skills from MCP servers",
+      "tag": "Update",
+      "date": "2026-11-30",
+      "summary": "Claude Code 2.1.332 reads SKILL.md files served by MCP servers. Skills appear in-session, not in CI or headless mode. You can still control which servers are trusted."
+    },
+    {
+      "slug": "skills-cli-cross-agent",
+      "title": "The skills CLI now covers 70+ agents",
+      "tag": "Tooling",
+      "date": "2026-11-28",
+      "summary": "The open `npx skills` package manager installs into Claude Code, Cursor, Codex, Copilot, Cline, Gemini CLI and dozens more from a single command. One install path, every agent that reads SKILL.md."
+    },
+    {
+      "slug": "addyosmani-26-skills",
+      "title": "A 26-skill production engineering repo lands",
+      "tag": "Library",
+      "date": "2026-11-25",
+      "summary": "A growing repo packages lifecycle skills — spec, plan, build, test, review, ship — that install across multiple agents. The review skill's five-axis structure is the standout for pre-merge quality gates."
+    },
+    {
+      "slug": "find-skills-meta-skill",
+      "title": "A meta-skill teaches agents to find skills on their own",
+      "tag": "Meta",
+      "date": "2026-11-20",
+      "summary": "A discovery skill instructs agents to search the open skills ecosystem by keyword and install what they find mid-task. The agent extends itself instead of stopping to ask you to browse a directory."
+    },
+    {
+      "slug": "impeccable-anti-slop",
+      "title": "Anti-slop design skills are maturing",
+      "tag": "Design",
+      "date": "2026-11-18",
+      "summary": "Design skills that audit AI-generated UI for template tells — generic palettes, over-rounded corners, stock card grids — are getting sharper. The newest versions enforce design-system adherence, not just a polish pass."
+    },
+    {
+      "slug": "mcp-server-audit-scorecard",
+      "title": "A large MCP server audit finds many without checkable sources",
+      "tag": "Security",
+      "date": "2026-08-07",
+      "summary": "An audit of 129 MCP servers found 104 that expose a verifiable source and 25 that publish none. The takeaway: check that a server links to its code before you trust it in your agent."
+    }
+  ]
+}

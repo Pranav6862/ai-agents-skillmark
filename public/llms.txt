@@ -1,0 +1,54 @@
+# Agent Skillmark
+
+> Agent Skillmark is a curated, verified directory of AI agent skills, prompts, tools, MCP servers and guides. Each entry links to its original source, shows GitHub stars and verification status, and offers one-click copy-paste install. No account, no tracking.
+
+## What's here
+
+Agent Skillmark organizes AI agent capabilities into six resource types:
+
+- **Skills** — SKILL.md files you install into an AI agent (Claude Code, Cursor, Codex, and more) with copy-paste install commands.
+- **Prompts** — ready-to-use prompts for UI review, code review, design systems, motion audits and more.
+- **Repos** — the underlying open-source repositories behind popular skills and tools.
+- **MCP Servers** — Model Context Protocol servers that extend what agents can do (fetch, filesystem, git, browser, docs).
+- **Tools** — standalone developer tools and utilities.
+- **Guides** — practical, Skillmark-authored walkthroughs on installing skills, using MCP, and building design systems with AI.
+
+## Highlights
+
+- 20 verified skills across design, frontend engineering, animation and document workflows.
+- One-command install: `npx skills add owner/repo@skill-name`
+- Per-skill pages with GitHub star counts, license, compatibility and verification metadata.
+- Platform-specific indexes for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and more.
+- Privacy-first: all copy-paste and Workbench processing runs locally in your browser. Nothing is uploaded or logged.
+
+## Browse by platform
+
+- [Claude Code skills](https://agent-skillmark.example/platforms/claude-code)
+- [Cursor skills](https://agent-skillmark.example/platforms/cursor)
+- [Codex skills](https://agent-skillmark.example/platforms/codex)
+- [Gemini CLI skills](https://agent-skillmark.example/platforms/gemini-cli)
+- [GitHub Copilot skills](https://agent-skillmark.example/platforms/github-copilot)
+
+## Browse by type
+
+- [Skills](https://agent-skillmark.example/skills)
+- [Prompts](https://agent-skillmark.example/prompts)
+- [Repositories](https://agent-skillmark.example/repos)
+- [MCP servers](https://agent-skillmark.example/mcp)
+- [Tools](https://agent-skillmark.example/tools)
+- [Guides](https://agent-skillmark.example/guides)
+
+## Collections
+
+- [Design skills for Claude Code](https://agent-skillmark.example/collections/design-skills-claude-code)
+- [UI/UX skills](https://agent-skillmark.example/ui-ux)
+- [All collections](https://agent-skillmark.example/collections)
+
+## Feeds
+
+- [RSS feed](https://agent-skillmark.example/rss.xml)
+- [Sitemap](https://agent-skillmark.example/sitemap.xml)
+
+## Verification
+
+Every resource is verified against its source. Skillmark displays the verification date, verification method, and a changelog for each entry. Discoveries never auto-publish — they go through a private curator review before appearing in the library.

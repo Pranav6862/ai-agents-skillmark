@@ -1,0 +1,248 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ParticleIntro from "../components/ParticleIntro.tsx";
+import SearchBar from "../components/SearchBar.tsx";
+import RecentlyViewed from "../components/RecentlyViewed.tsx";
+import ResourceCard from "../components/ResourceCard.astro";
+import Newsletter from "../components/Newsletter.astro";
+import { resources, collections } from "../data/resources";
+
+const trending = resources.filter((r) => r.trending).slice(0, 4);
+const fresh = resources.filter((r) => r.new || r.added >= "2026-11-28").slice(0, 4);
+const prompts = resources.filter((r) => r.type === "prompt").slice(0, 3);
+const repos = resources.filter((r) => r.type === "repo").slice(0, 3);
+const featuredCollections = collections.slice(0, 3);
+
+const routeFor = (r: (typeof resources)[number]) =>
+  r.type === "tool" ? r.sourceUrl : `/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
+
+const chips = [
+  { href: "/ui-ux", label: "UI/UX" },
+  { href: "/skills", label: "Claude Skills" },
+  { href: "/prompts", label: "Prompts" },
+  { href: "/repos", label: "GitHub" },
+  { href: "/mcp", label: "MCP" },
+  { href: "/skills/frontend-design", label: "Frontend design" },
+];
+---
+
+<BaseLayout
+  title="Agent Skillmark"
+  description="A curated, verified library of AI skills, prompts, UI/UX knowledge, GitHub repositories and MCP servers. No account, no tracking — find something useful, copy it, and go."
+  resources={resources}
+>
+  <ParticleIntro client:load />
+
+  <!-- Hero -->
+  <section class="relative mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
+    <div class="max-w-3xl">
+      <div class="mono-label fade-up">Curated · Verified · Account-free</div>
+      <h1 class="display fade-up mt-5 text-[3.1rem] leading-[1.02] sm:text-6xl" style="animation-delay:60ms">
+        Find the right AI skill for the work you're actually doing.
+      </h1>
+      <p class="fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted" style="animation-delay:120ms">
+        A carefully maintained library of skills, prompts, UI/UX resources and
+        open-source tools — every entry checked against its original source, so you
+        can copy, install or open it and leave. No signup.
+      </p>
+      <div class="fade-up mt-8 max-w-xl" style="animation-delay:180ms">
+        <SearchBar client:load resources={resources} placeholder="Search UI skills, prompts, GitHub repos…" />
+      </div>
+      <div class="fade-up mt-5 flex flex-wrap gap-2" style="animation-delay:240ms">
+        {chips.map((c) => (
+          <a
+            href={c.href}
+            class="rounded-full border border-line px-3.5 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+          >
+            {c.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="hairline mx-auto max-w-6xl" />
+
+  <!-- Trending -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <div class="mono-label mb-2">Popular right now</div>
+        <h2 class="display text-3xl sm:text-4xl">What people are reaching for</h2>
+      </div>
+      <a href="/skills" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+        All skills →
+      </a>
+    </div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {trending.map((r) => (
+        <div class="reveal">
+          <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Fresh -->
+  {fresh.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <div class="mono-label mb-2">New on the shelf</div>
+          <h2 class="display text-3xl sm:text-4xl">Recently added</h2>
+        </div>
+        <a href="/skills" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+          All new →
+        </a>
+      </div>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {fresh.map((r) => (
+          <div class="reveal">
+            <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact badge="NEW" />
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- UI/UX spotlight -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <div class="reveal">
+        <div class="mono-label mb-2">Our strongest category</div>
+        <h2 class="display text-3xl sm:text-4xl">
+          UI/UX skills that beat the generic look.
+        </h2>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-muted">
+          Most AI-built interfaces look the same because nothing constrains the
+          model. The skills and prompts here fix that: direction first, craft
+          second, and an honest audit of whatever comes out. Curated from verified
+          sources — the official Anthropic skill, the community's anti-generic
+          guardrails, and the audit workflows design engineers actually use.
+        </p>
+        <a
+          href="/ui-ux"
+          class="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95"
+        >
+          Browse UI/UX resources
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="reveal grid gap-4 sm:grid-cols-2">
+        {resources.filter((r) => r.category === "Design").slice(0, 4).map((r) => (
+          <div>
+            <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Prompts -->
+  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <div class="mono-label mb-2">Prompt Workbench</div>
+        <h2 class="display text-3xl sm:text-4xl">Prompts that actually work</h2>
+      </div>
+      <a href="/prompts" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+        All prompts →
+      </a>
+    </div>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+      Every prompt ships with a live Workbench: fill the variables, preview the
+      result, copy it, or export a standards-compliant SKILL.md.
+    </p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {prompts.map((r) => (
+        <div class="reveal">
+          <ResourceCard resource={r} href={routeFor(r)} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Repos -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <div class="mono-label mb-2">GitHub, verified</div>
+        <h2 class="display text-3xl sm:text-4xl">Open-source worth your stars</h2>
+      </div>
+      <a href="/repos" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+        All repos →
+      </a>
+    </div>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+      Not a random link dump — repositories checked for activity, license and
+      usefulness, with star counts pulled live from the GitHub API.
+    </p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {repos.map((r) => (
+        <div class="reveal">
+          <ResourceCard resource={r} href={routeFor(r)} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <div class="mono-label mb-2">Curated collections</div>
+        <h2 class="display text-3xl sm:text-4xl">Browse collections</h2>
+      </div>
+      <a href="/collections" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+        All collections →
+      </a>
+    </div>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {featuredCollections.map((c) => (
+        <a
+          href={`/collections/${c.slug}`}
+          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60"
+        >
+          <div class="mono-label">Collection · {c.resourceIds.length} entries</div>
+          <h3 class="display mt-2 text-xl">{c.title}</h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{c.description}</p>
+          <span class="mt-4 text-sm text-accent">Explore <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Retention -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <RecentlyViewed client:visible />
+  </section>
+
+  <!-- Trust band -->
+  <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+    <div class="reveal grid gap-4 rounded-2xl border border-line bg-surface p-8 sm:grid-cols-3 sm:p-10">
+      <div>
+        <div class="mono-label mb-2">No friction</div>
+        <p class="text-sm leading-relaxed text-muted">
+          No signup, no account, no prompt submissions. Copy what you need and
+          leave.
+        </p>
+      </div>
+      <div>
+        <div class="mono-label mb-2">Verified sources</div>
+        <p class="text-sm leading-relaxed text-muted">
+          Every entry is linked to its original source and labeled with an honest
+          verification status.
+        </p>
+      </div>
+      <div>
+        <div class="mono-label mb-2">Private by design</div>
+        <p class="text-sm leading-relaxed text-muted">
+          The Workbench runs locally in your browser. Bookmarks and history stay
+          on your device.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Newsletter />
+</BaseLayout>

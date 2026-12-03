@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { resources } from "../data/resources";
+
+const policies = [
+  {
+    title: "No account, no tracking",
+    body: "The public site needs nothing from you. Bookmarks, search history and theme preferences live in your browser's local storage — they never leave your device, and there is no server-side user profile.",
+  },
+  {
+    title: "Workbench runs locally",
+    body: "Prompt variables, previews and downloads are processed entirely in your browser. Nothing you type into the Workbench is uploaded, logged or sent anywhere.",
+  },
+  {
+    title: "Verified, honest sourcing",
+    body: "Every entry links to its original source. Verification labels describe real checks — official status, source verification, testing or community recommendation. We never invent stars, reviews, dates or popularity. Star counts shown were fetched from the GitHub API on 2026-11-30.",
+  },
+  {
+    title: "Skills are never executed",
+    body: "Agent Skillmark displays and links to skills, prompts and repositories. It never runs downloaded skill content or repository code, and treats all external content as untrusted data.",
+  },
+  {
+    title: "Licensing & attribution",
+    body: "Third-party skills and resources on this site are hosted under their original MIT licenses. Original copyright notices and license texts are preserved and attributed to their authors. Every resource page links to the source repository and its LICENSE file so the full terms are always reachable.",
+  },
+  {
+    title: "Privacy-respecting analytics",
+    body: "No tracking is enabled by default. If analytics are added later, they will be disclosed here, aggregate-only and opt-out friendly.",
+  },
+  {
+    title: "How resources get added",
+    body: "The library is curated, not scraped. New candidates are discovered from GitHub, official documentation and community discussion, then reviewed, verified and published by a human editor. Nothing is auto-published. If you want something added, send the source link via the contact address below.",
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="About Agent Skillmark: the curation model, verification policy, privacy guarantees and how new resources are reviewed and published."
+  resources={resources}
+>
+  <article class="mx-auto max-w-3xl px-4 pt-14 pb-20 sm:px-6">
+    <div class="mono-label">About</div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">A curated library, not a link dump</h1>
+    <p class="mt-5 text-lg leading-relaxed text-muted">
+      Agent Skillmark exists to answer one question fast: what is useful for what I'm
+      trying to do, and how do I use it? Every entry is checked against its
+      original source, described honestly, and linked at the source. Copy,
+      install, or open it — and leave. No account required.
+    </p>
+
+    <div class="mt-10 space-y-8">
+      {policies.map((p) => (
+        <section>
+          <h2 class="display text-xl">{p.title}</h2>
+          <p class="mt-2.5 text-[15px] leading-[1.85] text-muted">{p.body}</p>
+        </section>
+      ))}
+    </div>
+
+    <div class="mt-12 rounded-2xl border border-line bg-surface p-6">
+      <div class="mono-label mb-2">Contact</div>
+      <p class="text-sm text-muted">
+        Resource suggestions, corrections and removal requests:
+        <a class="text-accent hover:underline" href="mailto:hello@skillmark.example">hello@skillmark.example</a>
+      </p>
+      <p class="mt-3 text-xs text-faint">
+        This page describes our practices, not legal advice.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

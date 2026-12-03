@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { resources } from "../../data/resources";
+
+const PLATFORMS = [
+  { slug: "claude-code", name: "Claude Code", blurb: "Anthropic's agentic coding tool. The largest verified skill set on Agent Skillmark." },
+  { slug: "cursor", name: "Cursor", blurb: "AI-first code editor. Skills and prompts tuned for Cursor's tab workflow." },
+  { slug: "codex", name: "Codex", blurb: "OpenAI Codex CLI and Codex-based agents." },
+  { slug: "gemini-cli", name: "Gemini CLI", blurb: "Google's Gemini CLI for agentic coding." },
+  { slug: "github-copilot", name: "GitHub Copilot", blurb: "Copilot and Copilot CLI compatible skills and prompts." },
+  { slug: "claude-ai", name: "Claude.ai", blurb: "Claude.ai chat and Claude Desktop prompts and skills." },
+  { slug: "chatgpt", name: "ChatGPT", blurb: "Ready-to-paste prompts for ChatGPT workflows." },
+  { slug: "gemini", name: "Gemini", blurb: "Prompts and skills for Google Gemini." },
+  { slug: "claude-desktop", name: "Claude Desktop", blurb: "MCP servers and skills for Claude Desktop." },
+  { slug: "claude-api", name: "Claude API", blurb: "Skills and resources for building on the Claude API." },
+  { slug: "opencode", name: "OpenCode", blurb: "Skills and prompts for OpenCode." },
+  { slug: "copilot", name: "Copilot", blurb: "Copilot-based workflows." },
+];
+---
+
+<BaseLayout
+  title="Skills by AI Platform"
+  description="Browse verified AI agent skills, prompts and tools by platform — Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, ChatGPT and more. Copy-paste install, GitHub star counts, and one-command setup."
+  resources={resources}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="mono-label">Platforms</div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">Skills by AI platform</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+      Every skill and prompt on Agent Skillmark is tagged with the platforms it
+      works on. Pick your agent and jump straight to the verified resources that
+      fit — with copy-paste install and GitHub star counts on every entry.
+    </p>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {PLATFORMS.map((p) => (
+        <a
+          href={`/platforms/${p.slug}`}
+          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
+        >
+          <div class="display text-xl">{p.name}</div>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{p.blurb}</p>
+          <span class="mt-4 text-sm text-accent">Browse {p.name} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

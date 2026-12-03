@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ResourceCard from "../../components/ResourceCard.astro";
+import { collections, resources } from "../../data/resources";
+
+export function getStaticPaths() {
+  return collections.map((c) => ({ params: { slug: c.slug }, props: { collection: c } }));
+}
+
+const { collection: c } = Astro.props;
+
+const entries = c.resourceIds
+  .map((id) => resources.find((r) => r.id === id))
+  .filter(Boolean) as (typeof resources)[number][];
+
+const routeFor = (r: (typeof resources)[number]) =>
+  r.type === "tool" ? r.sourceUrl : `/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
+---
+
+<BaseLayout
+  title={c.title}
+  description={c.description}
+  resources={resources}
+>
+  <article class="mx-auto max-w-5xl px-4 pt-12 pb-20 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+      <a href="/" class="hover:text-text">Home</a>
+      <span> / </span>
+      <a href="/collections" class="hover:text-text">Collections</a>
+      <span> / </span>
+      <span class="text-muted">{c.title}</span>
+    </nav>
+
+    <div class="mono-label">Collection · Last reviewed {c.updated}</div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">{c.title}</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{c.description}</p>
+    <p class="mt-6 max-w-2xl text-[15px] leading-[1.85] text-text">{c.intro}</p>
+
+    <div class="mt-10 rounded-2xl border border-line bg-surface p-6">
+      <div class="mono-label mb-3">Selection criteria</div>
+      <ul class="space-y-2">
+        {c.criteria.map((item) => (
+          <li class="flex gap-2.5 text-sm text-muted">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {entries.map((r) => (
+        <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact />
+      ))}
+    </div>
+  </article>
+</BaseLayout>

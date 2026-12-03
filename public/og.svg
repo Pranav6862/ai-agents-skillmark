@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#15120e"/>
+      <stop offset="100%" stop-color="#0c0a08"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#e8a04e" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#e8a04e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <!-- Brand mark -->
+  <text x="600" y="330" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="120" font-weight="300" letter-spacing="12" fill="#f5e8d4" opacity="0.95">SKILLMARK</text>
+  <!-- Accent line -->
+  <line x1="450" y1="380" x2="750" y2="380" stroke="#e8a04e" stroke-width="1.5" opacity="0.6"/>
+  <!-- Subtitle -->
+  <text x="600" y="440" text-anchor="middle" font-family="'SF Mono', 'Menlo', monospace" font-size="28" letter-spacing="2" fill="#c4b8a4">Curated AI skills, prompts &amp; tools</text>
+  <!-- Tagline -->
+  <text x="600" y="510" text-anchor="middle" font-family="'SF Mono', 'Menlo', monospace" font-size="20" letter-spacing="3" fill="#8a7b68" opacity="0.7">Verified · Copy-paste ready · No tracking</text>
+</svg>

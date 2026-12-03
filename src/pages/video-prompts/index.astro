@@ -1,0 +1,361 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { resources } from "../../data/resources";
+
+const VIDEO_PROMPTS = [
+  {
+    slug: "product-launch-trailer",
+    title: "Product launch trailer",
+    description: "A punchy 30-second product launch trailer with kinetic type, product shots and a clear call to action.",
+    prompt: `Create a 30-second product launch trailer for a developer tool. Open on a dark, clean studio background with the product name appearing in large kinetic type. Cut to three quick product shots: a code editor, a dashboard, and a terminal running a build. Use a punchy electronic soundtrack with rhythmic cuts. End on the product name and a call-to-action. Keep the pace energetic but not frantic. Aspect ratio 16:9, 30 seconds, no voiceover.`,
+  },
+  {
+    slug: "explainer-motion-graphics",
+    title: "Explainer motion graphics",
+    description: "A clean explainer video using motion graphics to break down a concept step by step.",
+    prompt: `Create a 60-second explainer video using motion graphics to explain how an AI agent skill works. Use a flat, modern illustration style with a limited palette of three colors. Break the concept into four clear steps, each introduced by a numbered title card. Animate simple shapes, icons and text labels to show each step. Use a calm, confident voiceover tone. Aspect ratio 16:9, 60 seconds.`,
+  },
+  {
+    slug: "social-vertical-clip",
+    title: "Social vertical clip",
+    description: "A fast-cut vertical video optimized for social feeds, with on-screen text hooks.",
+    prompt: `Create a 15-second vertical video (9:16) for a social media feed. Open with a bold on-screen text hook that grabs attention in the first second. Use fast, punchy cuts between three short visual beats: a product close-up, a UI interaction, and a satisfying result. Add dynamic on-screen text that reinforces each beat. Energetic music, no voiceover. Optimized for mobile viewing, 15 seconds.`,
+  },
+  {
+    slug: "tutorial-screencast-style",
+    title: "Tutorial screencast-style",
+    description: "A screencast-style tutorial video with cursor highlights, callouts and step annotations.",
+    prompt: `Create a 45-second screencast-style tutorial video showing how to install an AI agent skill. Use a clean desktop environment with a code editor and terminal visible. Highlight the active cursor and add animated callout boxes and step numbers that appear as each action happens. Show the install command being typed and the successful result. Add a calm, clear voiceover explaining each step. Aspect ratio 16:9, 45 seconds.`,
+  },
+  {
+    slug: "brand-intro-stitch",
+    title: "Brand intro sting",
+    description: "A short brand intro sting with logo reveal, motion and a signature sound.",
+    prompt: `Create a 10-second brand intro sting. Open on a black screen with a subtle particle or light effect building up. Reveal the brand logo with a smooth, satisfying animation — scale, glow and settle. Use a single, distinctive sound design moment that matches the logo reveal. Clean, premium, minimal. Aspect ratio 16:9, 10 seconds, no voiceover.`,
+  },
+  {
+    slug: "higgsfield-cinematic-shot",
+    title: "Higgsfield cinematic shot",
+    description: "A cinematic camera move tuned for Higgsfield AI — slow dolly, dramatic lighting, film-grade depth of field.",
+    prompt: `Generate a cinematic video shot optimized for Higgsfield AI. Start with a slow dolly-in toward a product on a dark surface, lit by a single warm rim light from the left. Shallow depth of field with the background falling into soft bokeh. Subtle film grain and a teal-and-amber color grade. The motion should be a continuous, unbroken push-in. No cuts, no text overlays. Aspect ratio 16:9, 8 seconds, cinematic film look.`,
+  },
+  {
+    slug: "higgsfield-product-rotation",
+    title: "Higgsfield product rotation",
+    description: "A seamless 360-degree product showcase with controlled lighting and reflections, built for Higgsfield.",
+    prompt: `Generate a 360-degree product rotation video optimized for Higgsfield AI. The product sits on a reflective dark surface in a studio with soft key light from the front and a colored accent light from behind. Rotate smoothly around the product at a constant pace, keeping the lighting consistent throughout the full rotation. Capture the reflections on the surface. No cuts, no voiceover. Aspect ratio 16:9, 10 seconds, premium product-shot aesthetic.`,
+  },
+  {
+    slug: "higgsfield-emotional-portrait",
+    title: "Higgsfield emotional portrait",
+    description: "A slow, expressive character moment with cinematic lighting — Higgsfield's strength in emotional detail.",
+    prompt: `Generate an emotional cinematic portrait optimized for Higgsfield AI. A person looking thoughtful, lit by soft window light from one side with the other side falling into shadow. Slow, subtle motion — a slight head turn and a shift in the eyes. Film-grade color, gentle film grain, shallow depth of field on the face. Hold the emotion without cutting. Aspect ratio 16:9, 8 seconds, dramatic and intimate.`,
+  },
+  {
+    slug: "runway-style-transform",
+    title: "Runway-style transformation",
+    description: "A smooth object transformation sequence with morphing motion — tuned for Runway and similar video gen tools.",
+    prompt: `Generate a smooth transformation video where a simple geometric shape morphs into a refined 3D product object. Start with a flat wireframe shape, then dissolve and rebuild it into a polished rendered object with real material, lighting and depth. The transition should flow continuously with no hard cuts. Use a clean studio environment with soft shadows. Aspect ratio 16:9, 10 seconds, no text.`,
+  },
+  {
+    slug: "ambient-establishing-shot",
+    title: "Ambient establishing shot",
+    description: "A slow ambient shot that sets a scene and mood — versatile for any video gen tool.",
+    prompt: `Generate an ambient establishing shot. A wide view of a quiet workspace at golden hour, with soft light streaming through a window across a desk with a laptop and notebook. Slow push-in motion, gentle and unhurried. Dust particles visible in the light beam. Warm, natural color grade with no saturation overload. Aspect ratio 16:9, 12 seconds, no cuts, no text, no voiceover.`,
+  },
+  {
+    slug: "kinetic-typography-clip",
+    title: "Kinetic typography clip",
+    description: "Text-driven motion with words animating in rhythm to a beat — works across video gen tools.",
+    prompt: `Generate a kinetic typography video. Words appear one at a time, animating in with scale and position that match the rhythm of a steady instrumental beat. Each word lands with a subtle impact, then holds. Use a bold, clean typeface on a solid dark background with a single accent color. The motion should feel intentional and rhythmic, not random. Aspect ratio 16:9, 15 seconds, no voiceover.`,
+  },
+];
+---
+
+<BaseLayout
+  title="Video prompts"
+  description="Ready-to-use prompts for video-generation AIs — Higgsfield, Runway and general video gen. Product trailers, explainers, social clips, tutorials, brand stings and more. Copy-paste ready, tuned for specific jobs."
+  resources={resources}
+>
+  <section class="mx-auto max-w-4xl px-4 pt-14 pb-10 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+      <a href="/" class="hover:text-text">Home</a>
+      <span> / </span>
+      <span class="text-muted">Video prompts</span>
+    </nav>
+    <div class="mono-label">Prompts</div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">Video prompts</h1>
+    <div class="mt-4 flex items-center gap-3">
+      <p class="max-w-2xl text-lg leading-relaxed text-muted">
+        Ready-to-use prompts for video-generation AIs. Includes prompts tuned
+        specifically for Higgsfield and Runway, plus general prompts that work
+        across any video gen tool. Copy one, paste it into your video AI, and
+        adjust the details. No generic filler — every prompt is built for a
+        specific type of shot.
+      </p>
+      <span class="shrink-0 rounded-full border border-line bg-surface px-3 py-1 mono-label text-xs text-faint">
+        {VIDEO_PROMPTS.length} prompts
+      </span>
+    </div>
+  </section>
+  <section class="mx-auto max-w-4xl px-4 pb-24 sm:px-6">
+    <div class="space-y-4">
+      {VIDEO_PROMPTS.map((vp, i) => (
+        <div class="reveal group relative rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg hover:shadow-black/5 sm:p-6" id={vp.slug}>
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="mono-label text-faint">{String(i + 1).padStart(2, "0")}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="M2 9h20M7 4v16M17 4v16"></path>
+                </svg>
+                <span class="mono-label">Video prompt</span>
+              </div>
+              <h2 class="display mt-1.5 text-xl">{vp.title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{vp.description}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                class="vp-btn shrink-0 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs transition-all hover:border-accent hover:text-accent"
+                onclick={`toggleEdit('${vp.slug}', this)`}
+              >
+                Edit
+              </button>
+              <button
+                class="vp-btn shrink-0 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs transition-all hover:border-accent hover:text-accent"
+                onclick={`copyPrompt('${vp.slug}', this)`}
+              >
+                <span class="vp-copy__label">
+                  <span class="vp-copy__icon" style="display:none">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="vp-copy__check-svg">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span class="vp-copy__text">Copy</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="vp-body-wrap mt-4">
+            <pre class="vp-body mono" id={`prompt-${vp.slug}`}>{vp.prompt}</pre>
+            <textarea
+              class="vp-edit mono"
+              id={`edit-${vp.slug}`}
+              rows="5"
+              style="display:none"
+            >{vp.prompt}</textarea>
+            <div class="vp-edit-actions" id={`edit-actions-${vp.slug}`}>
+              <button class="vp-edit-copy" onclick={`saveEdit('${vp.slug}', this)`}>Copy</button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .vp-body {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line);
+    border-radius: 0.5rem;
+    padding: 0.9rem 1.1rem;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    transition: border-color 0.2s ease;
+  }
+
+  .vp-body-wrap {
+    position: relative;
+  }
+
+  .group:hover .vp-body {
+    border-left-color: var(--accent);
+  }
+
+  .vp-edit {
+    display: block;
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--accent);
+    border-radius: 0.5rem;
+    padding: 0.9rem 1.1rem;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    color: var(--text);
+    font-family: var(--font-mono, monospace);
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .vp-edit:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft, rgba(232, 160, 78, 0.12));
+  }
+
+  .vp-edit-actions {
+    display: none;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  .vp-edit-actions.is-visible {
+    display: flex;
+  }
+
+  .vp-edit-copy {
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+    font-weight: 600;
+  }
+
+  .vp-edit-copy:hover {
+    filter: brightness(1.1);
+  }
+
+  .vp-edit-copy.is-copied {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vp-edit-copy { transition: none; }
+  }
+
+  .vp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 3.5rem;
+    justify-content: center;
+  }
+
+  .vp-copy__icon {
+    display: inline-flex;
+    align-items: center;
+    width: 14px;
+    height: 14px;
+  }
+
+  .vp-copy__check-svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .vp-btn.is-copied {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft, rgba(232, 160, 78, 0.08));
+  }
+
+  .vp-btn.is-copied .vp-copy__icon {
+    display: inline-flex;
+    animation: vp-check-pop 0.25s ease-out;
+  }
+
+  .vp-btn.is-copied .vp-copy__text {
+    animation: vp-text-swap 0.15s ease-out;
+  }
+
+  @keyframes vp-check-pop {
+    0% { opacity: 0; transform: scale(0.4); }
+    60% { opacity: 1; transform: scale(1.15); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes vp-text-swap {
+    0% { opacity: 0; transform: translateY(3px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vp-btn.is-copied .vp-copy__icon { animation: none; }
+    .vp-btn.is-copied .vp-copy__text { animation: none; }
+  }
+</style>
+
+<script is:inline>
+  function copyPrompt(slug, btn) {
+    const el = document.getElementById("prompt-" + slug);
+    if (!el) return;
+    const text = el.textContent || "";
+    navigator.clipboard.writeText(text).then(() => {
+      const icon = btn.querySelector(".vp-copy__icon");
+      const textEl = btn.querySelector(".vp-copy__text");
+      btn.classList.add("is-copied");
+      // restart animations
+      icon.style.display = "inline-flex";
+      icon.style.animation = "none";
+      icon.offsetHeight; // reflow
+      icon.style.animation = "";
+      if (textEl) {
+        textEl.style.animation = "none";
+        textEl.offsetHeight;
+        textEl.textContent = "Copied";
+        textEl.style.animation = "vp-text-swap 0.15s ease-out";
+      }
+      setTimeout(() => {
+        btn.classList.remove("is-copied");
+        icon.style.display = "none";
+        if (textEl) {
+          textEl.style.animation = "none";
+          textEl.textContent = "Copy";
+        }
+      }, 1600);
+    });
+  }
+
+  function toggleEdit(slug, btn) {
+    const pre = document.getElementById("prompt-" + slug);
+    const ta = document.getElementById("edit-" + slug);
+    const actions = document.getElementById("edit-actions-" + slug);
+    if (pre.style.display === "none") {
+      // already editing — close editor, restore original
+      ta.style.display = "none";
+      actions.classList.remove("is-visible");
+      pre.style.display = "block";
+      ta.value = pre.dataset.original || ta.value;
+    } else {
+      // open editor — stash original text
+      pre.dataset.original = pre.textContent || "";
+      pre.style.display = "none";
+      ta.style.display = "block";
+      actions.classList.add("is-visible");
+      ta.value = pre.dataset.original;
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+    }
+  }
+
+  function saveEdit(slug, btn) {
+    const pre = document.getElementById("prompt-" + slug);
+    const ta = document.getElementById("edit-" + slug);
+    const actions = document.getElementById("edit-actions-" + slug);
+    // copy the edited text
+    navigator.clipboard.writeText(ta.value);
+    // restore prompt to original
+    pre.style.display = "none";
+    ta.style.display = "none";
+    actions.classList.remove("is-visible");
+    pre.style.display = "block";
+    // show copy feedback on button
+    btn.textContent = "Copied";
+    btn.classList.add("is-copied");
+    setTimeout(() => {
+      btn.textContent = "Copy";
+      btn.classList.remove("is-copied");
+    }, 1600);
+  }
+</script>

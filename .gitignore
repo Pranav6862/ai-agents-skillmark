@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Checkpoints & internal backups (not for public)
+checkpoint-2/
+*.checkpoint2
+
+# Internal notes
+FUTURE_NOTES.md
+
+# Rust/WASM build artifacts
+wasm-particles/target/
+
+# Private curator tool (local-only, not for production)
+curator/
+
+# Logs
+*.log
+npm-debug.log*
+.ssh/
