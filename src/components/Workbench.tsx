@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { marked } from "marked";
 import {
   detectVariables,
@@ -66,6 +66,12 @@ export default function Workbench({
     setValues({ ...allVars });
   }
 
+  // Track the copy-feedback timeout so it can be cleared on unmount.
+  const copyTimerRef = useRef<number>(0);
+  useEffect(() => {
+    return () => window.clearTimeout(copyTimerRef.current);
+  }, []);
+
   const filled = useMemo(() => fillPrompt(editable, values), [editable, values]);
 
   const offerSkill = formats.includes("skillmd");
@@ -116,7 +122,8 @@ export default function Workbench({
     }
     if (which === "install") setInstallCopied(true);
     else setCopied(true);
-    setTimeout(() => {
+    window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
       if (which === "install") setInstallCopied(false);
       else setCopied(false);
     }, 1600);

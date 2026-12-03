@@ -22,6 +22,54 @@ interface Hit {
   score: number;
 }
 
+// Module-level FlexSearch index cache. Rebuilding the index on every page
+// navigation is expensive (FlexSearch Document creation + forEach add).
+// The browser caches the JS module across same-tab navigations, so this
+// cache persists across Astro page loads within the same tab — the index
+// is built once and reused.
+let _indexCache: { key: string; doc: FlexSearch.Document } | null = null;
+
+function buildIndex(resources: Resource[]): FlexSearch.Document {
+  const key = `${resources.length}:${resources[0]?.id ?? ""}:${resources[resources.length - 1]?.id ?? ""}`;
+  if (_indexCache && _indexCache.key === key) return _indexCache.doc;
+  const doc = new FlexSearch.Document({
+    tokenize: "forward",
+    cache: 64,
+    document: {
+      id: "id",
+      index: [
+        { field: "title", tokenize: "forward" },
+        { field: "description", tokenize: "forward" },
+        { field: "tags", tokenize: "forward" },
+        { field: "category", tokenize: "forward" },
+        { field: "author", tokenize: "forward" },
+      ],
+    },
+  });
+  const BASE = import.meta.env.BASE_URL;
+  // Ensure BASE ends with a trailing slash so route paths don't merge.
+  const ROUTE_BASE = BASE.endsWith("/") ? BASE : BASE + "/";
+  resources.forEach((r) =>
+    doc.add({
+      id: r.id,
+      title: r.title,
+      description: r.description,
+      tags: r.tags.join(" "),
+      category: r.category,
+      author: r.author,
+      type: r.type,
+      url:
+        r.type === "tool"
+          ? r.sourceUrl
+          : `${ROUTE_BASE}${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`,
+      stars: r.stars,
+      verification: r.verification,
+    })
+  );
+  _indexCache = { key, doc };
+  return doc;
+}
+
 export default function SearchBar({
   resources,
   placeholder = "Search skills, prompts, repos…",
@@ -33,43 +81,7 @@ export default function SearchBar({
   const [focused, setFocused] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
 
-  const index = useMemo(() => {
-    const doc = new FlexSearch.Document({
-      tokenize: "forward",
-      cache: 64,
-      document: {
-        id: "id",
-        index: [
-          { field: "title", tokenize: "forward" },
-          { field: "description", tokenize: "forward" },
-          { field: "tags", tokenize: "forward" },
-          { field: "category", tokenize: "forward" },
-          { field: "author", tokenize: "forward" },
-        ],
-      },
-    });
-    const BASE = import.meta.env.BASE_URL;
-    // Ensure BASE ends with a trailing slash so route paths don't merge.
-    const ROUTE_BASE = BASE.endsWith("/") ? BASE : BASE + "/";
-    resources.forEach((r) =>
-      doc.add({
-        id: r.id,
-        title: r.title,
-        description: r.description,
-        tags: r.tags.join(" "),
-        category: r.category,
-        author: r.author,
-        type: r.type,
-        url:
-          r.type === "tool"
-            ? r.sourceUrl
-            : `${ROUTE_BASE}${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`,
-        stars: r.stars,
-        verification: r.verification,
-      })
-    );
-    return doc;
-  }, [resources]);
+  const index = useMemo(() => buildIndex(resources), [resources]);
 
   const hits = useMemo<Hit[]>(() => {
     const q = query.trim();

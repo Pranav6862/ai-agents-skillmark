@@ -137,12 +137,21 @@ const robots = noindex ? "noindex, nofollow" : "index, follow";
       observeReveals();
 
       // Watch for elements added after initial load (React hydration,
-      // client-rendered content) and observe them too.
+      // client-rendered content) and observe them too. Debounced to batch
+      // bursts of mutations (e.g. React hydration adding many nodes at once)
+      // into a single pass instead of running querySelectorAll per mutation.
+      let moTimer = 0;
+      const pendingAdded: Element[] = [];
       const mo = new MutationObserver((mutations) => {
         for (const m of mutations) {
           m.addedNodes.forEach((node) => {
             if (node.nodeType !== 1) return;
-            const el = node as HTMLElement;
+            pendingAdded.push(node as Element);
+          });
+        }
+        window.clearTimeout(moTimer);
+        moTimer = window.setTimeout(() => {
+          for (const el of pendingAdded) {
             if (el.matches && el.matches(REVEAL_SELECTOR)) {
               if (!el.classList.contains("in") && !el.dataset.revealObserved) {
                 el.dataset.revealObserved = "1";
@@ -150,10 +159,16 @@ const robots = noindex ? "noindex, nofollow" : "index, follow";
               }
             }
             observeReveals(el);
-          });
-        }
+          }
+          pendingAdded.length = 0;
+        }, 100);
       });
       mo.observe(document.body, { childList: true, subtree: true });
+
+      window.addEventListener("pagehide", () => {
+        mo.disconnect();
+        window.clearTimeout(moTimer);
+      });
 
       // Track visits locally so "since your last visit" has real data.
       try {
