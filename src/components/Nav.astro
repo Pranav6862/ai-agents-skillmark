@@ -62,7 +62,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-current={isActive(l.href) ? "page" : undefined}
           class={`rounded-full border px-3 py-2 text-sm transition-colors ${
             isActive(l.href)
-              ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
+              ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
               : "border-transparent text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
           }`}
         >
@@ -80,7 +80,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           data-dropdown-trigger="prompts"
           class={`flex items-center gap-1 rounded-full border px-3 py-2 text-sm transition-colors ${
             promptActive
-              ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
+              ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
               : "border-transparent text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
           }`}
           onclick="event.preventDefault(); window.__toggleDropdown('prompts')"
@@ -181,7 +181,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-current={isActive(l.href) ? "page" : undefined}
           class={`rounded-full border px-3 py-2 text-xs transition-colors ${
             isActive(l.href)
-              ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
+              ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
               : "border-line text-muted dark:text-neutral-400"
           }`}
         >
@@ -197,7 +197,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-controls="mobile-prompts-menu"
           class={`flex w-full items-center justify-between rounded-full border px-3 py-2 text-xs transition-colors ${
             promptActive
-              ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
+              ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
               : "border-line text-muted dark:text-neutral-400"
           }`}
           onclick="this.nextElementSibling.classList.toggle('hidden'); this.setAttribute('aria-expanded', this.nextElementSibling.classList.contains('hidden') ? 'false' : 'true')"
@@ -230,7 +230,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-current={isActive(l.href) ? "page" : undefined}
           class={`rounded-full border px-3 py-2 text-xs transition-colors ${
             isActive(l.href)
-              ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
+              ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
               : "border-line text-muted dark:text-neutral-400"
           }`}
         >
