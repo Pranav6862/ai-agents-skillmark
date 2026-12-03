@@ -255,6 +255,15 @@ body {
   a pure-CSS animation guarantees the overlay fades away on its own.
   Delayed to match the JS safety net (~10s).
 */
+
+/* Gate: when the inline script has already marked the intro as shown
+  for this session (refresh, internal nav, logo click → homepage),
+  hide the overlay immediately via CSS — before React hydrates.
+  Prevents a black-screen flash during SSR-to-hydration transition. */
+html[data-intro="off"] #intro-overlay {
+  display: none !important;
+}
+
 @keyframes introExit {
   0% {
     opacity: 1;
