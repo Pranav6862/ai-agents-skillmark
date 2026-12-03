@@ -5,19 +5,21 @@ import type { Resource } from "../data/resources";
 const KEY = "skillmark:bookmarks";
 
 const BASE = import.meta.env.BASE_URL;
+// Ensure BASE ends with a trailing slash so route paths don't merge.
+const ROUTE_BASE = BASE.endsWith("/") ? BASE : BASE + "/";
 
 function routeFor(r: Resource): string {
   switch (r.type) {
     case "skill":
-      return `${BASE}skills/${r.slug}`;
+      return `${ROUTE_BASE}skills/${r.slug}`;
     case "prompt":
-      return `${BASE}prompts/${r.slug}`;
+      return `${ROUTE_BASE}prompts/${r.slug}`;
     case "repo":
-      return `${BASE}repos/${r.slug}`;
+      return `${ROUTE_BASE}repos/${r.slug}`;
     case "mcp":
-      return `${BASE}mcp/${r.slug}`;
+      return `${ROUTE_BASE}mcp/${r.slug}`;
     case "guide":
-      return `${BASE}guides/${r.slug}`;
+      return `${ROUTE_BASE}guides/${r.slug}`;
     default:
       return r.sourceUrl;
   }

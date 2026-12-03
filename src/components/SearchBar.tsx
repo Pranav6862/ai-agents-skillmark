@@ -49,6 +49,8 @@ export default function SearchBar({
       },
     });
     const BASE = import.meta.env.BASE_URL;
+    // Ensure BASE ends with a trailing slash so route paths don't merge.
+    const ROUTE_BASE = BASE.endsWith("/") ? BASE : BASE + "/";
     resources.forEach((r) =>
       doc.add({
         id: r.id,
@@ -61,7 +63,7 @@ export default function SearchBar({
         url:
           r.type === "tool"
             ? r.sourceUrl
-            : `${BASE}${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`,
+            : `${ROUTE_BASE}${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`,
         stars: r.stars,
         verification: r.verification,
       })

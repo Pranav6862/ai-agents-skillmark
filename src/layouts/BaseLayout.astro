@@ -22,7 +22,7 @@ const robots = noindex ? "noindex, nofollow" : "index, follow";
 ---
 
 <!doctype html>
-<html lang="en" data-theme="ink">
+<html lang="en" data-theme="paper">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,11 +48,15 @@ const robots = noindex ? "noindex, nofollow" : "index, follow";
 
     <script is:inline>
       // Set the saved theme before first paint — no flash.
+      // Default to light (paper) when nothing is saved.
       (function () {
         try {
           var t = localStorage.getItem("skillmark:theme");
-          if (t === "paper") document.documentElement.dataset.theme = "paper";
-        } catch (e) {}
+          if (t === "ink") document.documentElement.dataset.theme = "ink";
+          else document.documentElement.dataset.theme = "paper";
+        } catch (e) {
+          document.documentElement.dataset.theme = "paper";
+        }
       })();
     </script>
 
@@ -73,14 +77,17 @@ const robots = noindex ? "noindex, nofollow" : "index, follow";
     <script is:inline>
       // Progressive enhancement marker: enables reveal animations only when JS runs.
       document.documentElement.classList.add("js");
-      // Intro gating: the cinematic intro plays on every entry to the site,
-      // and only skips when navigating WITHIN the site (back/forward, internal
-      // links) — checked via referrer, never a permanent session suppression.
+      // Intro gating: the cinematic intro plays once per tab session, then
+      // skips on refresh and internal navigation. sessionStorage is more
+      // reliable than referrer-checking (which can be stripped by privacy
+      // settings or empty on direct refresh). New tab = new session = intro plays.
       try {
-        const ref = document.referrer;
-        const internal =
-          typeof ref === "string" && ref.length > 0 && ref.startsWith(location.origin);
-        if (internal) document.documentElement.dataset.intro = "off";
+        const shown = sessionStorage.getItem("skillmark:intro-shown");
+        if (shown) {
+          document.documentElement.dataset.intro = "off";
+        } else {
+          sessionStorage.setItem("skillmark:intro-shown", "1");
+        }
       } catch (e) {
         /* storage may be unavailable — intro still plays, safety-net exits apply */
       }
