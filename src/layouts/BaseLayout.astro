@@ -100,6 +100,12 @@ const robots = noindex ? "noindex, nofollow" : "index, follow";
 
     <script>
       // Reveal-on-scroll for all reveal variants.
+      // A single IntersectionObserver + MutationObserver catches both
+      // server-rendered elements and dynamically added ones (React hydration,
+      // client-rendered cards from localStorage, etc.).
+      const REVEAL_SELECTOR =
+        ".reveal, .clip-reveal, .genie, .sm-cascade, .sm-scale-up, .sm-slide-in, .sm-glow";
+
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
@@ -111,11 +117,36 @@ const robots = noindex ? "noindex, nofollow" : "index, follow";
         },
         { rootMargin: "0px 0px -10% 0px" }
       );
-      for (const el of document.querySelectorAll<HTMLElement>(
-        ".reveal, .clip-reveal, .genie, .sm-cascade, .sm-scale-up, .sm-slide-in, .sm-glow"
-      )) {
-        io.observe(el);
+
+      function observeReveals(root: Document | Element = document) {
+        const els = root.querySelectorAll<HTMLElement>(REVEAL_SELECTOR);
+        for (const el of els) {
+          if (el.classList.contains("in") || el.dataset.revealObserved) continue;
+          el.dataset.revealObserved = "1";
+          io.observe(el);
+        }
       }
+
+      observeReveals();
+
+      // Watch for elements added after initial load (React hydration,
+      // client-rendered content) and observe them too.
+      const mo = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          m.addedNodes.forEach((node) => {
+            if (node.nodeType !== 1) return;
+            const el = node as HTMLElement;
+            if (el.matches && el.matches(REVEAL_SELECTOR)) {
+              if (!el.classList.contains("in") && !el.dataset.revealObserved) {
+                el.dataset.revealObserved = "1";
+                io.observe(el);
+              }
+            }
+            observeReveals(el);
+          });
+        }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
 
       // Track visits locally so "since your last visit" has real data.
       try {
