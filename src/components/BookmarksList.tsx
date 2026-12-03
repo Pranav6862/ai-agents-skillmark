@@ -71,14 +71,15 @@ export default function BookmarksList({ resources }: { resources: Resource[] }) 
   }
 
   return (
-    <div className="space-y-3">
-      {items.map((r) => (
+    <div className="space-y-3 sm-cascade">
+      {items.map((r, i) => (
         <a
           key={r.id}
           href={routeFor(r)}
           target={r.type === "tool" ? "_blank" : undefined}
           rel={r.type === "tool" ? "noopener noreferrer" : undefined}
           className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/60 sm:flex-row sm:items-center sm:justify-between"
+          style={{ ["--stagger" as string]: String(i % 6) }}
         >
           <div className="min-w-0">
             <div className="flex items-center gap-2">

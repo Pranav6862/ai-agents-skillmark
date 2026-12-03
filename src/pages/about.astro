@@ -51,14 +51,14 @@ const policies = [
 
     <div class="mt-10 space-y-8">
       {policies.map((p) => (
-        <section>
+        <section class="reveal">
           <h2 class="display text-xl">{p.title}</h2>
           <p class="mt-2.5 text-[15px] leading-[1.85] text-muted">{p.body}</p>
         </section>
       ))}
     </div>
 
-    <div class="mt-12 rounded-2xl border border-line bg-surface p-6">
+    <div class="reveal mt-12 rounded-2xl border border-line bg-surface p-6">
       <div class="mono-label mb-2">Contact</div>
       <p class="text-sm text-muted">
         Resource suggestions, corrections and removal requests:
