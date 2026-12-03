@@ -88,7 +88,7 @@ const skillMd =
         href={r.sourceUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95"
+        class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95"
       >
         Open original source
         <span aria-hidden="true">↗</span>
@@ -272,7 +272,7 @@ const skillMd =
     {!isSkill && r.workbench && (
       <section class="mt-12 scroll-mt-24">
         <div class="mb-5">
-          <div class="mono-label mb-1.5">Interactive</div>
+          <div class="mono-label mb-2">Interactive</div>
           <h2 class="display text-2xl sm:text-3xl">Workbench</h2>
           <p class="mt-2 max-w-2xl text-sm text-muted">
             Fill the variables, preview the result, then copy it or export a
@@ -298,7 +298,7 @@ const skillMd =
     {r.installGuide && !r.workbench && (
       <section class="mt-12 scroll-mt-24">
         <div class="mb-4">
-          <div class="mono-label mb-1.5">Setup</div>
+          <div class="mono-label mb-2">Setup</div>
           <h2 class="display text-2xl sm:text-3xl">Installation</h2>
         </div>
         <pre class="overflow-auto rounded-2xl border border-line bg-surface p-5 font-mono text-[12.5px] leading-relaxed text-text"><code>{r.installGuide}</code></pre>
@@ -382,7 +382,7 @@ const skillMd =
       <section class="mt-16">
         <div class="flex items-end justify-between">
           <div>
-            <div class="mono-label mb-1.5">Keep exploring</div>
+            <div class="mono-label mb-2">Keep exploring</div>
             <h2 class="display text-2xl sm:text-3xl">Related</h2>
           </div>
         </div>

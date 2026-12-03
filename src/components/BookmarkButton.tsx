@@ -53,7 +53,7 @@ export default function BookmarkButton({ slug, title, className = "" }: Props) {
       aria-pressed={saved}
       aria-label={saved ? `Remove ${title} from saved resources` : `Save ${title} to your saved resources`}
       title={saved ? "Saved — click to remove" : "Save to your saved resources"}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors ${
+      className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs transition-colors ${
         saved
           ? "border-accent text-accent"
           : `border-line text-muted hover:border-accent hover:text-accent ${className}`

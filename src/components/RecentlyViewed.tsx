@@ -39,7 +39,7 @@ export default function RecentlyViewed() {
     <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
       <div className="flex items-center justify-between">
         <div>
-          <div className="mono-label mb-1.5">Since your last visit</div>
+          <div className="mono-label mb-2">Since your last visit</div>
           <h2 className="display text-2xl">Pick up where you left off</h2>
         </div>
         <a
