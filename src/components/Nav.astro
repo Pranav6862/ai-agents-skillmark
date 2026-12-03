@@ -71,21 +71,20 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
       ))}
 
       <!-- Prompts dropdown -->
-      <div class="relative ml-1">
+      <div class="relative ml-1" data-dropdown-wrapper="prompts">
         <a
           href={BASE + "/prompts"}
           aria-current={promptActive ? "page" : undefined}
           aria-expanded="false"
           aria-haspopup="true"
-          id="nav-prompts-btn"
-          aria-controls="nav-prompts-menu"
+          data-dropdown-trigger="prompts"
           class={`flex items-center gap-1 rounded-full px-3 py-1.5 text-sm transition-colors ${
             promptActive
               ? "bg-surface text-text"
               : "text-muted hover:text-text"
           }`}
-          onclick="event.preventDefault(); this.nextElementSibling.classList.toggle('hidden'); this.setAttribute('aria-expanded', this.nextElementSibling.classList.contains('hidden') ? 'false' : 'true')"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
+          onclick="event.preventDefault(); window.__toggleDropdown('prompts')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__toggleDropdown('prompts')}"
         >
           Prompts
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="transition-transform">
@@ -93,9 +92,9 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           </svg>
         </a>
         <div
-          id="nav-prompts-menu"
+          data-dropdown-menu="prompts"
           role="menu"
-          class="absolute left-0 top-full z-50 mt-1 hidden w-48 overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg"
+          class="absolute left-0 top-full z-50 mt-1 hidden w-48 min-w-[180px] whitespace-nowrap overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg"
         >
           {promptLinks.map((l) => (
             <a
@@ -115,21 +114,26 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
       </div>
 
       <!-- More dropdown -->
-      <div class="relative ml-1 hidden lg:block">
+      <div class="relative ml-1 hidden lg:block" data-dropdown-wrapper="more">
         <button
           type="button"
-          class="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-text"
           aria-expanded="false"
           aria-haspopup="true"
           aria-label="More navigation"
-          onclick="this.nextElementSibling.classList.toggle('hidden');this.setAttribute('aria-expanded', this.nextElementSibling.classList.contains('hidden') ? 'false' : 'true')"
+          data-dropdown-trigger="more"
+          class="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-text"
+          onclick="window.__toggleDropdown('more')"
         >
           More
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
-        <div class="absolute left-0 top-full z-50 mt-1 hidden w-44 overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg">
+        <div
+          data-dropdown-menu="more"
+          role="menu"
+          class="absolute left-0 top-full z-50 mt-1 hidden w-48 min-w-[180px] whitespace-nowrap overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg"
+        >
           {secondaryLinks.map((l) => (
             <a
               href={l.href}
@@ -236,3 +240,123 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
     </nav>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    "use strict";
+
+    // Shared active-dropdown state: null | "prompts" | "more"
+    var activeDropdown = null;
+    var closeTimer = null;
+
+    function clearTimer() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    }
+
+    function getMenu(name) {
+      return document.querySelector('[data-dropdown-menu="' + name + '"]');
+    }
+
+    function getTrigger(name) {
+      return document.querySelector('[data-dropdown-trigger="' + name + '"]');
+    }
+
+    function closeAll() {
+      clearTimer();
+      var menus = document.querySelectorAll("[data-dropdown-menu]");
+      for (var i = 0; i < menus.length; i++) {
+        menus[i].classList.add("hidden");
+      }
+      var triggers = document.querySelectorAll("[data-dropdown-trigger]");
+      for (var j = 0; j < triggers.length; j++) {
+        triggers[j].setAttribute("aria-expanded", "false");
+      }
+      activeDropdown = null;
+    }
+
+    function openDropdown(name) {
+      closeAll();
+      var menu = getMenu(name);
+      var trigger = getTrigger(name);
+      if (menu) menu.classList.remove("hidden");
+      if (trigger) trigger.setAttribute("aria-expanded", "true");
+      activeDropdown = name;
+    }
+
+    function toggleDropdown(name) {
+      if (activeDropdown === name) {
+        closeAll();
+      } else {
+        openDropdown(name);
+      }
+    }
+
+    function isOverDropdown() {
+      var wrappers = document.querySelectorAll("[data-dropdown-wrapper]");
+      for (var i = 0; i < wrappers.length; i++) {
+        // matchMedia is not needed; :hover works for mouse
+        try {
+          if (wrappers[i].matches(":hover")) return true;
+        } catch (e) {
+          // fallback: check bounding rect (for environments without :hover)
+        }
+      }
+      return false;
+    }
+
+    function scheduleClose() {
+      clearTimer();
+      closeTimer = setTimeout(function () {
+        if (!isOverDropdown()) closeAll();
+      }, 200);
+    }
+
+    // Expose for inline onclick handlers on triggers
+    window.__toggleDropdown = toggleDropdown;
+
+    // Click outside — close the active dropdown
+    document.addEventListener("click", function (e) {
+      // If the click is inside any dropdown wrapper, let it pass through
+      var wrappers = document.querySelectorAll("[data-dropdown-wrapper]");
+      for (var i = 0; i < wrappers.length; i++) {
+        if (wrappers[i].contains(e.target)) return;
+      }
+      // If the click is on a menuitem, close and let navigation happen
+      if (e.target.closest("[role=menuitem]")) {
+        closeAll();
+        return;
+      }
+      if (activeDropdown) closeAll();
+    });
+
+    // Escape — close the active dropdown and return focus to its trigger
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && activeDropdown) {
+        var name = activeDropdown;
+        closeAll();
+        var trigger = getTrigger(name);
+        if (trigger) trigger.focus();
+      }
+    });
+
+    // Hover management — open on enter, schedule close on leave
+    var wrappers = document.querySelectorAll("[data-dropdown-wrapper]");
+    for (var i = 0; i < wrappers.length; i++) {
+      (function (wrapper) {
+        var name = wrapper.getAttribute("data-dropdown-wrapper");
+        wrapper.addEventListener("mouseenter", function () {
+          clearTimer();
+          if (activeDropdown !== name) {
+            openDropdown(name);
+          }
+        });
+        wrapper.addEventListener("mouseleave", function () {
+          scheduleClose();
+        });
+      })(wrappers[i]);
+    }
+  })();
+</script>
