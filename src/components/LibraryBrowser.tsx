@@ -7,18 +7,20 @@ interface LibraryBrowserProps {
   showTypes?: string[];
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 function routeFor(r: Resource): string {
   switch (r.type) {
     case "skill":
-      return `/skills/${r.slug}`;
+      return `${BASE}skills/${r.slug}`;
     case "prompt":
-      return `/prompts/${r.slug}`;
+      return `${BASE}prompts/${r.slug}`;
     case "repo":
-      return `/repos/${r.slug}`;
+      return `${BASE}repos/${r.slug}`;
     case "mcp":
-      return `/mcp/${r.slug}`;
+      return `${BASE}mcp/${r.slug}`;
     case "guide":
-      return `/guides/${r.slug}`;
+      return `${BASE}guides/${r.slug}`;
     default:
       return r.sourceUrl; // tools link to their source
   }

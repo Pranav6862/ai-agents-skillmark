@@ -4,18 +4,20 @@ import type { Resource } from "../data/resources";
 
 const KEY = "skillmark:bookmarks";
 
+const BASE = import.meta.env.BASE_URL;
+
 function routeFor(r: Resource): string {
   switch (r.type) {
     case "skill":
-      return `/skills/${r.slug}`;
+      return `${BASE}skills/${r.slug}`;
     case "prompt":
-      return `/prompts/${r.slug}`;
+      return `${BASE}prompts/${r.slug}`;
     case "repo":
-      return `/repos/${r.slug}`;
+      return `${BASE}repos/${r.slug}`;
     case "mcp":
-      return `/mcp/${r.slug}`;
+      return `${BASE}mcp/${r.slug}`;
     case "guide":
-      return `/guides/${r.slug}`;
+      return `${BASE}guides/${r.slug}`;
     default:
       return r.sourceUrl;
   }
@@ -59,7 +61,7 @@ export default function BookmarksList({ resources }: { resources: Resource[] }) 
           Tap the “Save” button on any resource card — it stays on this device.
         </p>
         <a
-          href="/skills"
+          href={`${import.meta.env.BASE_URL}skills`}
           className="mt-5 inline-flex rounded-full border border-line px-4 py-2 text-sm text-text transition-colors hover:border-accent hover:text-accent"
         >
           Browse the library
