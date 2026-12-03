@@ -417,14 +417,32 @@ const skillMd =
 
       var copyBtn = document.querySelector("[data-copy-install]");
       if (copyBtn) {
+        function fallbackCopy(text, done) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          ta.remove();
+          done && done();
+        }
         copyBtn.addEventListener("click", function () {
           var cmd = copyBtn.getAttribute("data-copy-install") || "";
           if (!cmd) return;
-          navigator.clipboard.writeText(cmd).then(function () {
+          var done = function () {
             var orig = copyBtn.textContent;
             copyBtn.textContent = "Copied ✓";
             setTimeout(function () { copyBtn.textContent = orig; }, 1500);
-          });
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmd).then(done).catch(function () {
+              fallbackCopy(cmd, done);
+            });
+          } else {
+            fallbackCopy(cmd, done);
+          }
         });
       }
     })();

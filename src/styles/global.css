@@ -830,3 +830,43 @@ html[data-theme="ink"] .copy-sticky {
   border: 1px solid var(--c-line);
   color: var(--c-text);
 }
+
+/* ============================================================
+   Search dropdown — results overlay below the search input
+   ============================================================ */
+[data-searchbar] {
+  position: relative;
+}
+[data-search-results]:not(.hidden) {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 0.75rem;
+  background: var(--c-surface);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.5);
+}
+[data-search-results]:not(.hidden) button[data-hit] {
+  width: 100%;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--c-line);
+  background: transparent;
+}
+[data-search-results]:not(.hidden) button[data-hit]:last-of-type {
+  border-bottom: none;
+}
+[data-search-results]:not(.hidden) [data-see-all] {
+  width: 100%;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-search-results]:not(.hidden) button[data-hit] {
+    transition: none;
+  }
+}

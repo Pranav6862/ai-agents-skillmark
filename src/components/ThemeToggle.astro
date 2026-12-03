@@ -6,9 +6,14 @@
  * runtime from the global Nav on every page. Theme logic runs in a tiny
  * inline script; the button is server-rendered with the correct initial
  * icon based on the pre-paint theme script in BaseLayout.
+ *
+ * The server cannot know the user's saved theme (it's stored in
+ * localStorage and applied by an inline script before first paint), so
+ * we always render the light icon server-side and let the inline script
+ * correct it immediately on load.
  */
 
-const isDark = Astro.locals.theme === "ink";
+const isDark = false; // Always false server-side; corrected by inline script on load
 ---
 
 <button
@@ -58,6 +63,10 @@ const isDark = Astro.locals.theme === "ink";
           : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linecap="round" stroke-linejoin="round" /></svg>';
       }
     }
+
+    // Correct the icon immediately on load to match the actual theme
+    // (server renders the light icon; the pre-paint script may have set dark).
+    apply(currentTheme());
 
     btn.addEventListener("click", function () {
       apply(currentTheme() === "ink" ? "paper" : "ink");

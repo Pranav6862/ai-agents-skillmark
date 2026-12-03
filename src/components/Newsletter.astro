@@ -45,7 +45,7 @@ const {
     <div class="w-full lg:max-w-md">
       <form
         class="flex gap-2"
-        onsubmit="return handleNewsletter(event, '{to}', '{subject}')"
+        id="newsletter-form"
       >
         <label for="nl-email" class="sr-only">Email address</label>
         <input
@@ -74,19 +74,32 @@ const {
   </div>
 </section>
 
-<script>
-  function handleNewsletter(e, to, subject) {
-    e.preventDefault();
-    const input = document.getElementById("nl-email") as HTMLInputElement;
-    const note = document.getElementById("nl-note") as HTMLParagraphElement;
-    const email = input.value.trim();
-    if (!email) return false;
-    // Privacy-friendly mailto fallback — no third-party service, no tracker.
-    const body = `Subscribe me to the Agent Skillmark newsletter.\nEmail: ${email}`;
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = "Check your email client — confirm the subscription to start receiving updates.";
-    note.style.color = "var(--c-accent, #e8a04e)";
-    input.value = "";
-    return false;
-  }
+<script is:inline>
+  (function () {
+    function handleNewsletter(e, to, subject) {
+      e.preventDefault();
+      var input = document.getElementById("nl-email");
+      var note = document.getElementById("nl-note");
+      var email = input.value.trim();
+      if (!email) return false;
+      // Privacy-friendly mailto fallback — no third-party service, no tracker.
+      var body = "Subscribe me to the Agent Skillmark newsletter.\nEmail: " + email;
+      window.location.href =
+        "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      if (note) {
+        note.textContent = "Check your email client — confirm the subscription to start receiving updates.";
+        note.style.color = "var(--c-accent, #e8a04e)";
+      }
+      input.value = "";
+      return false;
+    }
+
+    // Attach handler — is:inline script runs immediately, DOM is available
+    var form = document.getElementById("newsletter-form");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        return handleNewsletter(e, "newsletter@agent-skillmark.example", "Agent Skillmark newsletter signup");
+      });
+    }
+  })();
 </script>
