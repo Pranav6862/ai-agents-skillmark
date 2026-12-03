@@ -51,7 +51,8 @@ export default function BookmarkButton({ slug, title, className = "" }: Props) {
       type="button"
       onClick={toggle}
       aria-pressed={saved}
-      aria-label={saved ? `Remove ${title} from bookmarks` : `Bookmark ${title}`}
+      aria-label={saved ? `Remove ${title} from saved resources` : `Save ${title} to your saved resources`}
+      title={saved ? "Saved — click to remove" : "Save to your saved resources"}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors ${
         saved
           ? "border-accent text-accent"
@@ -69,7 +70,7 @@ export default function BookmarkButton({ slug, title, className = "" }: Props) {
       >
         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
       </svg>
-      {saved ? "Saved" : "Save"}
+      {saved ? "Saved" : "Save to list"}
     </button>
   );
 }

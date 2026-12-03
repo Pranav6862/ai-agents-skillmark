@@ -8,24 +8,38 @@ interface Props {
 }
 const { resources } = Astro.props;
 
-const links = [
-  { href: import.meta.env.BASE_URL + "/skills", label: "Skills" },
-  { href: import.meta.env.BASE_URL + "/ui-ux", label: "UI/UX" },
-  { href: import.meta.env.BASE_URL + "/platforms", label: "Platforms" },
-  { href: import.meta.env.BASE_URL + "/prompts", label: "Prompts" },
-  { href: import.meta.env.BASE_URL + "/repos", label: "Repos" },
-  { href: import.meta.env.BASE_URL + "/mcp", label: "MCP" },
-  { href: import.meta.env.BASE_URL + "/blog", label: "Blog" },
-  { href: import.meta.env.BASE_URL + "/video-prompts", label: "Video prompts" },
-  { href: import.meta.env.BASE_URL + "/commands", label: "Commands" },
-  { href: import.meta.env.BASE_URL + "/briefings", label: "Briefings" },
-  { href: import.meta.env.BASE_URL + "/collections", label: "Collections" },
+const BASE = import.meta.env.BASE_URL;
+const path = Astro.url.pathname;
+
+// Grouped nav — fewer items in the primary row, categories in a dropdown
+const primaryLinks = [
+  { href: BASE + "/skills", label: "Skills" },
+  { href: BASE + "/ui-ux", label: "UI/UX" },
+  { href: BASE + "/prompts", label: "Prompts" },
+  { href: BASE + "/repos", label: "Repos" },
+  { href: BASE + "/mcp", label: "MCP" },
+  { href: BASE + "/collections", label: "Collections" },
 ];
+
+const secondaryLinks = [
+  { href: BASE + "/platforms", label: "Platforms" },
+  { href: BASE + "/video-prompts", label: "Video prompts" },
+  { href: BASE + "/commands", label: "Commands" },
+  { href: BASE + "/briefings", label: "Briefings" },
+  { href: BASE + "/blog", label: "Blog" },
+];
+
+// Active state — matches current path
+function isActive(href: string): boolean {
+  const clean = path.replace(/\/$/, "");
+  const link = href.replace(/\/$/, "");
+  return clean === link || clean.startsWith(link + "/");
+}
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-    <a href="/ai-agents-skillmark/" class="flex shrink-0 items-center gap-2.5" aria-label="Agent Skillmark home">
+  <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:px-6">
+    <a href={BASE + "/"} class="flex shrink-0 items-center gap-2.5" aria-label="Agent Skillmark home">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.6" />
         <path d="M8 16V8l8 8M8 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -33,42 +47,101 @@ const links = [
       <span class="display text-lg tracking-wide">Agent Skillmark</span>
     </a>
 
-    <nav class="ml-2 hidden items-center gap-0.5 md:flex" aria-label="Primary">
-      {links.map((l) => (
+    <!-- Primary nav — fewer links, no wrapping -->
+    <nav class="ml-2 hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+      {primaryLinks.map((l) => (
         <a
           href={l.href}
-          class="rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-text"
+          aria-current={isActive(l.href) ? "page" : undefined}
+          class={`rounded-full px-3 py-1.5 text-sm transition-colors ${
+            isActive(l.href)
+              ? "bg-surface text-text"
+              : "text-muted hover:text-text"
+          }`}
         >
           {l.label}
         </a>
       ))}
+
+      <!-- More dropdown -->
+      <div class="relative ml-1 hidden lg:block">
+        <button
+          type="button"
+          class="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-text"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-label="More navigation"
+          onclick="this.nextElementSibling.classList.toggle('hidden');this.setAttribute('aria-expanded', this.nextElementSibling.classList.contains('hidden') ? 'false' : 'true')"
+        >
+          More
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="absolute left-0 top-full z-50 mt-1 hidden w-44 overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg">
+          {secondaryLinks.map((l) => (
+            <a
+              href={l.href}
+              aria-current={isActive(l.href) ? "page" : undefined}
+              class={`block px-3 py-1.5 text-sm transition-colors hover:bg-surface2 ${
+                isActive(l.href) ? "font-medium text-text" : "text-muted"
+              }`}
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </div>
     </nav>
 
     <div class="ml-auto flex items-center gap-2">
-      <div class="hidden w-56 lg:block">
-        <SearchBar client:load resources={resources} compact placeholder="Search the library…" />
+      <!-- Compact search — only on large screens, clearly a quick search -->
+      <div class="hidden w-48 xl:block">
+        <SearchBar client:load resources={resources} compact placeholder="Quick search…" />
       </div>
       <a
-        href="/ai-agents-skillmark/bookmarks"
-        class="hidden h-9 items-center gap-1.5 rounded-full border border-line px-3 text-xs text-muted transition-colors hover:border-accent hover:text-accent sm:inline-flex"
+        href={BASE + "/bookmarks"}
+        class="flex h-9 items-center gap-1.5 rounded-full border border-line px-3 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+        aria-label="Saved resources — view your bookmarks"
+        title="Saved resources"
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
         </svg>
-        Bookmarks
+        <span class="hidden sm:inline">Saved</span>
       </a>
       <ThemeToggle client:load />
     </div>
   </div>
 
-  <!-- Mobile search + nav -->
-  <div class="border-t border-line px-4 pb-3 pt-2 sm:px-6 md:hidden">
-    <SearchBar client:load resources={resources} compact />
-    <nav class="mt-2 flex flex-wrap gap-1" aria-label="Mobile">
-      {links.map((l) => (
+  <!-- Mobile: collapsible nav menu -->
+  <div class="md:hidden">
+    <div class="border-t border-line px-4 pt-2 sm:px-6">
+      <SearchBar client:load resources={resources} compact placeholder="Search the library…" />
+    </div>
+    <nav class="flex flex-wrap gap-1 px-4 py-2 sm:px-6" aria-label="Mobile">
+      {primaryLinks.map((l) => (
         <a
           href={l.href}
-          class="rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+          aria-current={isActive(l.href) ? "page" : undefined}
+          class={`rounded-full px-3 py-1.5 text-xs transition-colors ${
+            isActive(l.href)
+              ? "bg-surface font-medium text-text"
+              : "border border-line text-muted"
+          }`}
+        >
+          {l.label}
+        </a>
+      ))}
+      {secondaryLinks.map((l) => (
+        <a
+          href={l.href}
+          aria-current={isActive(l.href) ? "page" : undefined}
+          class={`rounded-full px-3 py-1.5 text-xs transition-colors ${
+            isActive(l.href)
+              ? "bg-surface font-medium text-text"
+              : "border border-line text-muted"
+          }`}
         >
           {l.label}
         </a>
