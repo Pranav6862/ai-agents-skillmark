@@ -27,11 +27,11 @@ const related = resources
   .slice(0, 3);
 
 const routeMap: Record<string, string> = {
-  skill: `/skills/${r.slug}`,
-  prompt: `/prompts/${r.slug}`,
-  repo: `/repos/${r.slug}`,
-  mcp: `/mcp/${r.slug}`,
-  guide: `/guides/${r.slug}`,
+  skill: `${import.meta.env.BASE_URL}/skills/${r.slug}`,
+  prompt: `${import.meta.env.BASE_URL}/prompts/${r.slug}`,
+  repo: `${import.meta.env.BASE_URL}/repos/${r.slug}`,
+  mcp: `${import.meta.env.BASE_URL}/mcp/${r.slug}`,
+  guide: `${import.meta.env.BASE_URL}/guides/${r.slug}`,
   tool: r.sourceUrl,
 };
 
@@ -65,9 +65,9 @@ const skillMd =
 >
   <div class="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
     <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
-      <a href="/" class="hover:text-text">Home</a>
+      <a href="/ai-agents-skillmark/" class="hover:text-text">Home</a>
       <span> / </span>
-      <a href={routeMap[r.type] ? routeMap[r.type].split("/").slice(0, 2).join("/") : "/"} class="hover:text-text">
+      <a href={routeMap[r.type] ? routeMap[r.type].split("/").slice(0, 2).join("/") : import.meta.env.BASE_URL + "/"} class="hover:text-text">
         {breadcrumbLabel}
       </a>
       <span> / </span>
@@ -391,7 +391,7 @@ const skillMd =
             <div>
               <ResourceCard
                 resource={x}
-                href={x.type === "tool" ? x.sourceUrl : `/${x.type === "skill" ? "skills" : x.type === "prompt" ? "prompts" : x.type === "repo" ? "repos" : x.type === "mcp" ? "mcp" : "guides"}/${x.slug}`}
+                href={x.type === "tool" ? x.sourceUrl : `${import.meta.env.BASE_URL}/${x.type === "skill" ? "skills" : x.type === "prompt" ? "prompts" : x.type === "repo" ? "repos" : x.type === "mcp" ? "mcp" : "guides"}/${x.slug}`}
                 external={x.type === "tool"}
                 compact
               />
@@ -452,6 +452,6 @@ const skillMd =
     inLanguage: "en",
     datePublished: r.added,
     dateModified: r.updated || r.added,
-    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://agent-skillmark.example" },
+    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
   })} />
 </BaseLayout>

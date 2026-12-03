@@ -5,4 +5,4 @@ Allow: /
 Disallow: /search
 Disallow: /404
 
-Sitemap: https://agent-skillmark.example/sitemap.xml
+Sitemap: https://pranav6862.github.io/ai-agents-skillmark/sitemap.xml
