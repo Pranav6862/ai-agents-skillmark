@@ -30,88 +30,41 @@ function sortRank(r: Resource): number {
   return (r.trending ? 4 : 0) + (r.featured ? 2 : 0);
 }
 
-// Custom checkbox component — styled to match the design system
-function FilterCheckbox({
-  checked,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-  label: string;
-}) {
-  return (
-    <label className="flex cursor-pointer items-center gap-2.5 text-sm text-muted transition-colors hover:text-text">
-      <span
-        role="checkbox"
-        aria-checked={checked}
-        tabIndex={0}
-        onClick={() => onChange(!checked)}
-        onKeyDown={(e) => {
-          if (e.key === " " || e.key === "Enter") {
-            e.preventDefault();
-            onChange(!checked);
-          }
-        }}
-        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
-          checked
-            ? "border-accent bg-accent"
-            : "border-line bg-surface hover:border-accent"
-        }`}
-      >
-        {checked && (
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#15120e"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M20 6 9 17l-5-5" />
-          </svg>
-        )}
-      </span>
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="sr-only"
-      />
-      {label}
-    </label>
-  );
-}
-
 export default function LibraryBrowser({
   resources,
   showTypes = ["skill", "prompt", "repo", "mcp", "guide", "tool"],
 }: LibraryBrowserProps) {
+  // Search query — controlled state, always a string
   const [q, setQ] = useState("");
-  const [typeFilter, setTypeFilter] = useState<string>("all");
-  const [cats, setCats] = useState<Set<string>>(new Set());
+
+  // Active category — "all" or a specific category name
+  const [activeCat, setActiveCat] = useState("all");
+
+  // Sort preference
   const [sort, setSort] = useState<"trending" | "stars" | "new" | "name">("trending");
 
-  // Initialize from the URL query (?q=) so /search works
+  // Initialize from URL query (?q=) so /search works — runs once on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const initial = params.get("q") ?? "";
     setQ(initial);
   }, []);
 
+  // Derive category list from the resource data
   const categories = useMemo(
     () => [...new Set(resources.map((r) => r.category))].sort(),
     [resources]
   );
 
+  // Filtered + sorted list — recomputes whenever any state changes
   const list = useMemo(() => {
     const query = q.trim().toLowerCase();
-    return resources.filter((r) => {
-      if (typeFilter !== "all" && r.type !== typeFilter) return false;
-      if (cats.size > 0 && !cats.has(r.category)) return false;
+
+    const filtered = resources.filter((r) => {
+      // Category filter
+      if (activeCat !== "all" && r.category !== activeCat) return false;
+
+      // Search filter — only applies when there's a non-empty query
       if (query) {
         const hay = (
           r.title +
@@ -126,84 +79,50 @@ export default function LibraryBrowser({
         ).toLowerCase();
         if (!hay.includes(query)) return false;
       }
+
       return true;
-    }).sort((a, b) => {
-      if (sort === "stars") return (b.stars ?? 0) - (a.stars ?? 0);
-      if (sort === "new") return b.added.localeCompare(a.added);
-      if (sort === "name") return a.title.localeCompare(b.title);
-      return sortRank(b) - sortRank(a) || (b.stars ?? 0) - (a.stars ?? 0);
     });
-  }, [resources, q, typeFilter, cats, sort]);
+
+    // Sort
+    if (sort === "stars") return filtered.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0));
+    if (sort === "new") return filtered.sort((a, b) => b.added.localeCompare(a.added));
+    if (sort === "name") return filtered.sort((a, b) => a.title.localeCompare(b.title));
+    return filtered.sort(
+      (a, b) => sortRank(b) - sortRank(a) || (b.stars ?? 0) - (a.stars ?? 0)
+    );
+  }, [resources, q, activeCat, sort]);
+
+  // Clear search query (used by the clear button and empty state)
+  const clearSearch = () => setQ("");
+
+  const hasQuery = q.trim().length > 0;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
-      {/* Sidebar filters */}
-      <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="space-y-7">
-          <div>
-            <div className="mono-label mb-2.5">Type</div>
-            <div className="flex flex-wrap gap-1.5">
-              {[
-                { id: "all", label: "All" },
-                ...showTypes.map((t) => ({ id: t, label: typeLabel(t) })),
-              ].map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setTypeFilter(t.id)}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
-                    typeFilter === t.id
-                      ? "border-accent text-accent"
-                      : "border-line text-muted hover:text-text"
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="mono-label mb-2.5">Category</div>
-            <div className="space-y-2.5">
-              {categories.map((c) => (
-                <FilterCheckbox
-                  key={c}
-                  checked={cats.has(c)}
-                  onChange={(checked) => {
-                    setCats((prev) => {
-                      const next = new Set(prev);
-                      if (checked) next.add(c);
-                      else next.delete(c);
-                      return next;
-                    });
-                  }}
-                  label={c}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="mono-label mb-2.5">Sort</div>
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as typeof sort)}
-              className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text outline-none focus:border-accent"
+    <div>
+      {/* Unified filter & search toolbar */}
+      <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        {/* Left group — Category pills + Search */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <CategoryPill
+              active={activeCat === "all"}
+              onClick={() => setActiveCat("all")}
             >
-              <option value="trending">Trending &amp; featured</option>
-              <option value="stars">Most stars</option>
-              <option value="new">Newest</option>
-              <option value="name">A → Z</option>
-            </select>
+              All
+            </CategoryPill>
+            {categories.map((c) => (
+              <CategoryPill
+                key={c}
+                active={activeCat === c}
+                onClick={() => setActiveCat(c)}
+              >
+                {c}
+              </CategoryPill>
+            ))}
           </div>
-        </div>
-      </aside>
 
-      {/* Grid */}
-      <div>
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="relative w-full max-w-md">
+          {/* Search input with clear button */}
+          <div className="relative w-full sm:w-56">
             <svg
               width="15"
               height="15"
@@ -219,84 +138,164 @@ export default function LibraryBrowser({
               <path d="m20 20-3.5-3.5" />
             </svg>
             <input
+              type="text"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Filter within this library…"
-              aria-label="Filter resources"
-              className="w-full rounded-full border border-line bg-surface py-2.5 pl-10 pr-4 text-sm text-text outline-none placeholder:text-faint focus:border-accent"
+              placeholder="Search repositories…"
+              aria-label="Search repositories"
+              className="h-9 w-full rounded-lg border border-line bg-surface pl-10 pr-9 text-sm text-text outline-none transition-colors placeholder:text-faint focus:border-accent"
             />
+            {hasQuery && (
+              <button
+                type="button"
+                onClick={clearSearch}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded text-faint transition-colors hover:text-text"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            )}
           </div>
-          <span className="mono-label">
-            {list.length} {list.length === 1 ? "resource" : "resources"}
-          </span>
         </div>
 
-        {list.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-line py-20 text-center">
-            <p className="text-muted">Nothing matches this filter combination.</p>
-            <button
-              type="button"
-              onClick={() => {
-                setQ("");
-                setTypeFilter("all");
-                setCats(new Set());
-              }}
-              className="mt-3 text-sm text-accent hover:underline"
+        {/* Right group — Result count + Sort */}
+        <div className="flex flex-shrink-0 items-center gap-3">
+          <span className="mono-label whitespace-nowrap">
+            {list.length} {list.length === 1 ? "resource" : "resources"}
+          </span>
+          <div className="relative">
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as typeof sort)}
+              aria-label="Sort resources"
+              className="h-9 appearance-none rounded-lg border border-line bg-surface pl-3 pr-9 text-sm text-text outline-none transition-colors focus:border-accent"
             >
-              Clear all filters
-            </button>
+              <option value="trending">Trending &amp; featured</option>
+              <option value="stars">Most stars</option>
+              <option value="new">Newest</option>
+              <option value="name">A → Z</option>
+            </select>
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted"
+            >
+              <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
-        ) : (
-          <div className="grid scroll-mt-28 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-3 sm-cascade" id="library-grid">
-            {list.map((r, i) => (
-              <a
-                key={r.id}
-                style={{ ["--stagger" as string]: String(i % 6) }}
-                href={routeFor(r)}
-                target={r.type === "tool" ? "_blank" : undefined}
-                rel={r.type === "tool" ? "noopener noreferrer" : undefined}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {/* A. Top — Repository identity */}
-                <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="mono-label">{typeLabel(r.type)}</span>
-                  <span className="mono-label text-faint">{verificationLabel(r.verification)}</span>
-                </div>
-                <h3 className="display mt-2 text-lg leading-snug text-text break-words">
-                  {r.title}
-                </h3>
-
-                {/* B. Middle — Description & tags */}
-                <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
-                  {r.description}
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  {r.compatibility.slice(0, 3).map((c) => (
-                    <span
-                      key={c}
-                      className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted"
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </div>
-
-                {/* C. Bottom — Metadata with divider */}
-                <div className="mt-4 flex items-center border-t border-line pt-3">
-                  {r.stars ? (
-                    <span className="flex items-center gap-1 text-xs text-faint">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                      {formatStars(r.stars)}
-                    </span>
-                  ) : null}
-                </div>
-              </a>
-            ))}
-          </div>
-        )}
+        </div>
       </div>
+
+      {/* Empty state */}
+      {list.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-line py-20 text-center">
+          <p className="text-muted">
+            {hasQuery
+              ? "No repositories match your search."
+              : "No repositories in this category."}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              clearSearch();
+              setActiveCat("all");
+            }}
+            className="mt-3 text-sm text-accent hover:underline"
+          >
+            Clear search and filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid scroll-mt-28 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-3 sm-cascade" id="library-grid">
+          {list.map((r, i) => (
+            <a
+              key={r.id}
+              style={{ ["--stagger" as string]: String(i % 6) }}
+              href={routeFor(r)}
+              target={r.type === "tool" ? "_blank" : undefined}
+              rel={r.type === "tool" ? "noopener noreferrer" : undefined}
+              className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {/* A. Top — Repository identity */}
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="mono-label">{typeLabel(r.type)}</span>
+                <span className="mono-label text-faint">
+                  {verificationLabel(r.verification)}
+                </span>
+              </div>
+              <h3 className="display mt-2 text-lg leading-snug text-text break-words">
+                {r.title}
+              </h3>
+
+              {/* B. Middle — Description & tags */}
+              <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
+                {r.description}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                {r.compatibility.slice(0, 3).map((c) => (
+                  <span
+                    key={c}
+                    className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted"
+                  >
+                    {c}
+                  </span>
+                ))}
+              </div>
+
+              {/* C. Bottom — Metadata with divider */}
+              <div className="mt-4 flex items-center border-t border-line pt-3">
+                {r.stars ? (
+                  <span className="flex items-center gap-1 text-xs text-faint">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                    {formatStars(r.stars)}
+                  </span>
+                ) : null}
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
+  );
+}
+
+// Category pill component — reusable, accessible
+function CategoryPill({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+        active
+          ? "bg-surface text-text"
+          : "border border-line text-muted hover:text-text"
+      }`}
+    >
+      {children}
+    </button>
   );
 }
