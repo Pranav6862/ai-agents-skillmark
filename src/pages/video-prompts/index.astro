@@ -291,7 +291,7 @@ const VIDEO_PROMPTS = [
     const el = document.getElementById("prompt-" + slug);
     if (!el) return;
     const text = el.textContent || "";
-    navigator.clipboard.writeText(text).then(() => {
+    function done() {
       const icon = btn.querySelector(".vp-copy__icon");
       const textEl = btn.querySelector(".vp-copy__text");
       btn.classList.add("is-copied");
@@ -314,7 +314,23 @@ const VIDEO_PROMPTS = [
           textEl.textContent = "Copy";
         }
       }, 1600);
-    });
+    }
+    function fallback(t, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = t;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      cb && cb();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
   }
 
   function toggleEdit(slug, btn) {
@@ -344,7 +360,22 @@ const VIDEO_PROMPTS = [
     const ta = document.getElementById("edit-" + slug);
     const actions = document.getElementById("edit-actions-" + slug);
     // copy the edited text
-    navigator.clipboard.writeText(ta.value);
+    const text = ta.value;
+    function fallback(t) {
+      const ta2 = document.createElement("textarea");
+      ta2.value = t;
+      ta2.style.position = "fixed";
+      ta2.style.opacity = "0";
+      document.body.appendChild(ta2);
+      ta2.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta2.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () { fallback(text); });
+    } else {
+      fallback(text);
+    }
     // restore prompt to original
     pre.style.display = "none";
     ta.style.display = "none";
