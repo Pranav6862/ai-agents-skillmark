@@ -331,10 +331,13 @@ export default function ParticleIntro() {
         if (t < 1) {
           rafRef.current = requestAnimationFrame(tick);
         } else {
-          // Intro complete: cancel the safety nets
+          // Intro complete: cancel the safety nets and auto-dismiss.
+          // Give a short grace period so the user sees the final converged
+          // state, then fade out — never trap the user on a black screen.
           progressRef.current = 1;
           if (overlayRef.current) overlayRef.current.style.animation = "none";
           window.clearTimeout(hardTimerRef.current);
+          window.setTimeout(finish, 1200);
         }
       } catch {
         // Any unexpected error in the animation loop must never trap the user.
