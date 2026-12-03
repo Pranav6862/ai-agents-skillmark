@@ -247,7 +247,7 @@ export default function LibraryBrowser({
             </button>
           </div>
         ) : (
-          <div className="grid scroll-mt-28 gap-4 sm:grid-cols-2 xl:grid-cols-3 sm-cascade" id="library-grid">
+          <div className="grid scroll-mt-28 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-3 sm-cascade" id="library-grid">
             {list.map((r, i) => (
               <a
                 key={r.id}
@@ -255,25 +255,22 @@ export default function LibraryBrowser({
                 href={routeFor(r)}
                 target={r.type === "tool" ? "_blank" : undefined}
                 rel={r.type === "tool" ? "noopener noreferrer" : undefined}
-                className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/60"
+                className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                {/* Badge row — consistently aligned */}
+                {/* A. Top — Repository identity */}
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="mono-label">{typeLabel(r.type)}</span>
-                  </div>
+                  <span className="mono-label">{typeLabel(r.type)}</span>
                   <span className="mono-label text-faint">{verificationLabel(r.verification)}</span>
                 </div>
-                {/* Title — wraps naturally, prevents overflow */}
                 <h3 className="display mt-2 text-lg leading-snug text-text break-words">
                   {r.title}
                 </h3>
-                {/* Description — not clipped */}
+
+                {/* B. Middle — Description & tags */}
                 <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
                   {r.description}
                 </p>
-                {/* Tags + stars — wraps, not clipped */}
-                <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
                   {r.compatibility.slice(0, 3).map((c) => (
                     <span
                       key={c}
@@ -282,8 +279,17 @@ export default function LibraryBrowser({
                       {c}
                     </span>
                   ))}
+                </div>
+
+                {/* C. Bottom — Metadata with divider */}
+                <div className="mt-4 flex items-center border-t border-line pt-3">
                   {r.stars ? (
-                    <span className="ml-auto text-sm text-faint">★ {formatStars(r.stars)}</span>
+                    <span className="flex items-center gap-1 text-xs text-faint">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                      </svg>
+                      {formatStars(r.stars)}
+                    </span>
                   ) : null}
                 </div>
               </a>

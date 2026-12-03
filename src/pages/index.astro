@@ -82,7 +82,7 @@ const chips = [
   <div class="hairline mx-auto max-w-6xl" />
 
   <!-- Trending -->
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="flex items-end justify-between gap-4">
       <div>
         <div class="mono-label mb-2">Popular right now</div>
@@ -92,9 +92,9 @@ const chips = [
         All skills →
       </a>
     </div>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {trending.map((r) => (
-        <div class="reveal">
+        <div class="reveal h-full">
           <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} />
         </div>
       ))}
@@ -103,7 +103,7 @@ const chips = [
 
   <!-- Fresh -->
   {fresh.length > 0 && (
-    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <div class="flex items-end justify-between gap-4">
         <div>
           <div class="mono-label mb-2">New on the shelf</div>
@@ -113,9 +113,9 @@ const chips = [
           All new →
         </a>
       </div>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {fresh.map((r) => (
-          <div class="reveal">
+          <div class="reveal h-full">
             <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact badge="NEW" />
           </div>
         ))}
@@ -124,7 +124,7 @@ const chips = [
   )}
 
   <!-- UI/UX spotlight -->
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
       <div class="reveal">
         <div class="mono-label mb-2">Our strongest category</div>
@@ -146,9 +146,9 @@ const chips = [
           <span aria-hidden="true">→</span>
         </a>
       </div>
-      <div class="reveal grid gap-4 sm:grid-cols-2">
+      <div class="reveal grid items-stretch gap-4 sm:grid-cols-2">
         {resources.filter((r) => r.category === "Design").slice(0, 4).map((r) => (
-          <div>
+          <div class="h-full">
             <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact />
           </div>
         ))}
@@ -157,7 +157,7 @@ const chips = [
   </section>
 
   <!-- Prompts -->
-  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="flex items-end justify-between gap-4">
       <div>
         <div class="mono-label mb-2">Prompt Workbench</div>
@@ -171,9 +171,9 @@ const chips = [
       Every prompt ships with a live Workbench: fill the variables, preview the
       result, copy it, or export a standards-compliant SKILL.md.
     </p>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {prompts.map((r) => (
-        <div class="reveal">
+        <div class="reveal h-full">
           <ResourceCard resource={r} href={routeFor(r)} />
         </div>
       ))}
@@ -181,7 +181,7 @@ const chips = [
   </section>
 
   <!-- Repos -->
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="flex items-end justify-between gap-4">
       <div>
         <div class="mono-label mb-2">GitHub, verified</div>
@@ -195,9 +195,9 @@ const chips = [
       Not a random link dump — repositories checked for activity, license and
       usefulness, with star counts pulled live from the GitHub API.
     </p>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {repos.map((r) => (
-        <div class="reveal">
+        <div class="reveal h-full">
           <ResourceCard resource={r} href={routeFor(r)} />
         </div>
       ))}
@@ -205,7 +205,7 @@ const chips = [
   </section>
 
   <!-- Collections -->
-  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="flex items-end justify-between gap-4">
       <div>
         <div class="mono-label mb-2">Curated collections</div>
@@ -231,12 +231,12 @@ const chips = [
   </section>
 
   <!-- Retention -->
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <RecentlyViewed client:visible />
   </section>
 
   <!-- Trust band -->
-  <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
     <div class="reveal grid gap-4 rounded-2xl border border-line bg-surface p-8 sm:grid-cols-3 sm:p-10">
       <div>
         <div class="mono-label mb-2">No friction</div>
