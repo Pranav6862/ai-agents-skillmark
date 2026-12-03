@@ -5,6 +5,20 @@ import type { Resource } from "../data/resources";
 interface LibraryBrowserProps {
   resources: Resource[];
   showTypes?: string[];
+  searchPlaceholder?: string;
+}
+
+/** Map showTypes to a context-aware search placeholder. */
+function placeholderFor(showTypes: string[]): string {
+  if (showTypes.length === 1) {
+    switch (showTypes[0]) {
+      case "skill": return "Search skills…";
+      case "repo": return "Search repositories…";
+      case "prompt": return "Search prompts…";
+      case "mcp": return "Search MCP servers…";
+    }
+  }
+  return "Search resources…";
 }
 
 const BASE = import.meta.env.BASE_URL;
@@ -36,7 +50,11 @@ function sortRank(r: Resource): number {
 export default function LibraryBrowser({
   resources,
   showTypes = ["skill", "prompt", "repo", "mcp", "guide", "tool"],
+  searchPlaceholder,
 }: LibraryBrowserProps) {
+  // Derive the context-aware search placeholder from showTypes unless explicitly provided
+  const resolvedPlaceholder =
+    searchPlaceholder ?? placeholderFor(showTypes);
   // Search query — controlled state, always a string
   const [q, setQ] = useState("");
 
@@ -144,8 +162,8 @@ export default function LibraryBrowser({
               type="text"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search repositories…"
-              aria-label="Search repositories"
+              placeholder={resolvedPlaceholder}
+              aria-label={resolvedPlaceholder}
               className="h-9 w-full rounded-lg border border-line bg-surface pl-10 pr-9 text-sm text-text outline-none transition-colors placeholder:text-faint focus:border-accent"
             />
             {hasQuery && (
@@ -294,7 +312,7 @@ function CategoryPill({
       aria-pressed={active}
       className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
         active
-          ? "bg-surface text-text"
+          ? "bg-surface text-text dark:bg-amber-300 dark:text-neutral-950 dark:border dark:border-amber-300"
           : "border border-line text-muted hover:text-text"
       }`}
     >
