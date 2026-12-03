@@ -22,6 +22,29 @@
 }
 
 :root {
+  /* ---- Spacing design tokens (4px base unit) ----
+     Multiples of 4px. These are semantic references — Tailwind's
+     default scale already maps to these values (p-1=4, p-2=8, p-3=12,
+     p-4=16, p-5=20, p-6=24, p-8=32, p-10=40, p-12=48, p-16=64,
+     p-20=80, p-24=96). Fractional values (0.5, 1.5, 2.5, 3.5) are
+     non-standard and break the visual rhythm — use integer tokens. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --page-max-width: 1280px;
+  --navbar-height: 64px;
+
+  /* ---- Color tokens ---- */
   --c-bg: #0c0a08;
   --c-surface: #15120e;
   --c-surface2: #1d1914;

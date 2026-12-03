@@ -151,7 +151,7 @@ export default function SearchBar({
       <div
         className={`relative flex items-center rounded-full border border-line bg-surface transition-colors ${
           focused ? "border-accent" : ""
-        } ${compact ? "px-4 py-2" : "px-5 py-3.5"}`}
+        } ${compact ? "px-4 py-2" : "px-5 py-4"}`}
       >
         <svg
           width="16"
@@ -214,7 +214,7 @@ export default function SearchBar({
                   <span className="truncate text-sm font-medium text-text">{h.title}</span>
                   <span className="mono-label shrink-0">{typeLabel(h.type)}</span>
                 </div>
-                <p className="mt-0.5 line-clamp-1 text-xs text-muted">{h.snippet}</p>
+                <p className="mt-1 line-clamp-1 text-xs text-muted">{h.snippet}</p>
               </div>
               <div className="shrink-0 text-right">
                 {h.stars ? (

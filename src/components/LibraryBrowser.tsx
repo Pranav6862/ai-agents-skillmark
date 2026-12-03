@@ -106,7 +106,7 @@ export default function LibraryBrowser({
       <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         {/* Left group — Category pills + Search */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
             <CategoryPill
               active={activeCat === "all"}
               onClick={() => setActiveCat("all")}
@@ -227,7 +227,7 @@ export default function LibraryBrowser({
               className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {/* A. Top — Repository identity */}
-              <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="mono-label">{typeLabel(r.type)}</span>
                 <span className="mono-label text-faint">
                   {verificationLabel(r.verification)}
@@ -241,11 +241,11 @@ export default function LibraryBrowser({
               <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
                 {r.description}
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+              <div className="mt-3 flex flex-wrap items-center gap-2">
                 {r.compatibility.slice(0, 3).map((c) => (
                   <span
                     key={c}
-                    className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted"
+                    className="rounded-full border border-line px-3 py-1 text-xs text-muted"
                   >
                     {c}
                   </span>
@@ -292,7 +292,7 @@ function CategoryPill({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+      className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
         active
           ? "bg-surface text-text"
           : "border border-line text-muted hover:text-text"

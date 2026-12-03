@@ -181,7 +181,7 @@ export default function Workbench({
           <button
             type="button"
             onClick={reset}
-            className="rounded-full border border-line px-3.5 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+            className="rounded-full border border-line px-4 py-2 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
           >
             Reset variables
           </button>
@@ -217,7 +217,7 @@ export default function Workbench({
             <button
               type="button"
               onClick={() => copy(installCommand, "install")}
-              className="shrink-0 rounded-lg border border-line px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-accent hover:text-accent"
+              className="shrink-0 rounded-lg border border-line px-3 py-1 text-[11px] text-muted transition-colors hover:border-accent hover:text-accent"
             >
               {installCopied ? "✓" : "Copy"}
             </button>
@@ -232,7 +232,7 @@ export default function Workbench({
                 key={name}
                 className="block rounded-xl border border-line bg-surface2 p-3"
               >
-                <span className="mono-label mb-1.5 block">{name}</span>
+                <span className="mono-label mb-2 block">{name}</span>
                 <textarea
                   value={values[name] ?? ""}
                   onChange={(e) =>
@@ -248,14 +248,14 @@ export default function Workbench({
         )}
 
         {/* Format tabs */}
-        <div className="flex flex-wrap gap-1.5 rounded-xl border border-line bg-surface2 p-1.5">
+        <div className="flex flex-wrap gap-2 rounded-xl border border-line bg-surface2 p-2">
           {formatTabs.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setFormat(t.id)}
               title={t.hint}
-              className={`flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`flex-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
                 format === t.id
                   ? "bg-accent text-[#15120e]"
                   : "text-muted hover:text-text"
@@ -269,11 +269,11 @@ export default function Workbench({
         {/* View toggle: read (rendered markdown) / raw (editable text) */}
         {format !== "install" && (
           <div className="flex items-center justify-between gap-3">
-            <div className="flex gap-1.5 rounded-xl border border-line bg-surface2 p-1.5">
+            <div className="flex gap-2 rounded-xl border border-line bg-surface2 p-2">
               <button
                 type="button"
                 onClick={() => setView("read")}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
                   view === "read"
                     ? "bg-accent text-[#15120e]"
                     : "text-muted hover:text-text"
@@ -284,7 +284,7 @@ export default function Workbench({
               <button
                 type="button"
                 onClick={() => setView("raw")}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
                   view === "raw"
                     ? "bg-accent text-[#15120e]"
                     : "text-muted hover:text-text"
@@ -327,7 +327,7 @@ export default function Workbench({
           <button
             type="button"
             onClick={download}
-            className="rounded-full border border-line px-5 py-2.5 text-sm text-text transition-colors hover:border-accent hover:text-accent"
+            className="rounded-full border border-line px-5 py-3 text-sm text-text transition-colors hover:border-accent hover:text-accent"
           >
             Download {filename}
           </button>

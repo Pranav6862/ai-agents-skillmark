@@ -46,7 +46,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
 
 <header class="sticky top-0 z-50 h-16 border-b border-line bg-bg/85 backdrop-blur-md">
   <div class="mx-auto flex h-full max-w-6xl items-center gap-3 px-4 sm:px-6">
-    <a href={BASE + "/"} class="flex shrink-0 items-center gap-2.5" aria-label="Agent Skillmark home">
+    <a href={BASE + "/"} class="flex shrink-0 items-center gap-3" aria-label="Agent Skillmark home">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.6" />
         <path d="M8 16V8l8 8M8 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -55,12 +55,12 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
     </a>
 
     <!-- Primary nav — desktop -->
-    <nav class="ml-2 hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+    <nav class="ml-2 hidden items-center gap-1 lg:flex" aria-label="Primary">
       {primaryLinks.map((l) => (
         <a
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+          class={`rounded-full border px-3 py-2 text-sm transition-colors ${
             isActive(l.href)
               ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
               : "border-transparent text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
@@ -78,7 +78,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-expanded="false"
           aria-haspopup="true"
           data-dropdown-trigger="prompts"
-          class={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+          class={`flex items-center gap-1 rounded-full border px-3 py-2 text-sm transition-colors ${
             promptActive
               ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
               : "border-transparent text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
@@ -101,7 +101,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
               href={l.href}
               role="menuitem"
               aria-current={isActive(l.href) ? "page" : undefined}
-              class={`block px-3 py-1.5 text-sm transition-colors hover:bg-surface2 ${
+              class={`block px-3 py-2 text-sm transition-colors hover:bg-surface2 ${
                 isActive(l.href)
                   ? "font-medium text-accent"
                   : "text-muted"
@@ -121,7 +121,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-haspopup="true"
           aria-label="More navigation"
           data-dropdown-trigger="more"
-          class="flex items-center gap-1 rounded-full border border-transparent px-3 py-1.5 text-sm text-muted transition-colors hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
+          class="flex items-center gap-1 rounded-full border border-transparent px-3 py-2 text-sm text-muted transition-colors hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
           onclick="window.__toggleDropdown('more')"
         >
           More
@@ -138,7 +138,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
             <a
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
-              class={`block px-3 py-1.5 text-sm transition-colors hover:bg-surface2 ${
+              class={`block px-3 py-2 text-sm transition-colors hover:bg-surface2 ${
                 isActive(l.href) ? "font-medium text-text" : "text-muted"
               }`}
             >
@@ -156,7 +156,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
       </div>
       <a
         href={BASE + "/bookmarks"}
-        class="flex h-9 items-center gap-1.5 rounded-full border border-line px-3 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+        class="flex h-9 items-center gap-2 rounded-full border border-line px-3 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
         aria-label="Saved resources — view your bookmarks"
         title="Saved resources"
       >
@@ -179,7 +179,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         <a
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
+          class={`rounded-full border px-3 py-2 text-xs transition-colors ${
             isActive(l.href)
               ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
               : "border-line text-muted dark:text-neutral-400"
@@ -195,7 +195,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           type="button"
           aria-expanded={promptActive ? "true" : "false"}
           aria-controls="mobile-prompts-menu"
-          class={`flex w-full items-center justify-between rounded-full border px-3 py-1.5 text-xs transition-colors ${
+          class={`flex w-full items-center justify-between rounded-full border px-3 py-2 text-xs transition-colors ${
             promptActive
               ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
               : "border-line text-muted dark:text-neutral-400"
@@ -207,12 +207,12 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
             <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
-        <div id="mobile-prompts-menu" class="hidden flex-wrap gap-1 pt-1.5">
+        <div id="mobile-prompts-menu" class="hidden flex-wrap gap-1 pt-2">
           {promptLinks.map((l) => (
             <a
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
-              class={`rounded-full px-3 py-1.5 text-xs transition-colors ${
+              class={`rounded-full px-3 py-2 text-xs transition-colors ${
                 isActive(l.href)
                   ? "bg-surface font-medium text-accent"
                   : "border border-line text-muted"
@@ -228,7 +228,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         <a
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
+          class={`rounded-full border px-3 py-2 text-xs transition-colors ${
             isActive(l.href)
               ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
               : "border-line text-muted dark:text-neutral-400"

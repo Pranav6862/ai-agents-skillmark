@@ -89,7 +89,7 @@ export default function BookmarksList({ resources }: { resources: Resource[] }) 
               <span className="mono-label text-faint">{verificationLabel(r.verification)}</span>
               {r.stars ? <span className="text-xs text-faint">★ {formatStars(r.stars)}</span> : null}
             </div>
-            <h3 className="display mt-1.5 truncate text-lg">{r.title}</h3>
+            <h3 className="display mt-2 truncate text-lg">{r.title}</h3>
             <p className="line-clamp-1 text-sm text-muted">{r.description}</p>
           </div>
           <span className="mt-3 shrink-0 text-faint transition-transform group-hover:translate-x-0.5 sm:mt-0">→</span>

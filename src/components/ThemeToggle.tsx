@@ -46,7 +46,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={`Switch to ${theme === "ink" ? "light" : "dark"} theme`}
-      className="inline-flex h-9 items-center gap-2 rounded-full border border-line px-3.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+      className="inline-flex h-9 items-center gap-2 rounded-full border border-line px-4 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
     >
       {theme === "ink" ? (
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

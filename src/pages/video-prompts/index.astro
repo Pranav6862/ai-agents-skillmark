@@ -112,18 +112,18 @@ const VIDEO_PROMPTS = [
                 </svg>
                 <span class="mono-label">Video prompt</span>
               </div>
-              <h2 class="display mt-1.5 text-xl">{vp.title}</h2>
+              <h2 class="display mt-2 text-xl">{vp.title}</h2>
               <p class="mt-2 text-sm leading-relaxed text-muted">{vp.description}</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button
-                class="vp-btn shrink-0 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs transition-all hover:border-accent hover:text-accent"
+                class="vp-btn shrink-0 rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs transition-all hover:border-accent hover:text-accent"
                 onclick={`toggleEdit('${vp.slug}', this)`}
               >
                 Edit
               </button>
               <button
-                class="vp-btn shrink-0 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs transition-all hover:border-accent hover:text-accent"
+                class="vp-btn shrink-0 rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs transition-all hover:border-accent hover:text-accent"
                 onclick={`copyPrompt('${vp.slug}', this)`}
               >
                 <span class="vp-copy__label">
