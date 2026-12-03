@@ -182,7 +182,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           class={`rounded-full border px-3 py-2 text-xs transition-colors ${
             isActive(l.href)
               ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
-              : "border-line text-muted dark:text-neutral-400"
+              : "border-line text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
           }`}
         >
           {l.label}
@@ -198,9 +198,9 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           class={`flex w-full items-center justify-between rounded-full border px-3 py-2 text-xs transition-colors ${
             promptActive
               ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
-              : "border-line text-muted dark:text-neutral-400"
+              : "border-line text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
           }`}
-          onclick="this.nextElementSibling.classList.toggle('hidden'); this.setAttribute('aria-expanded', this.nextElementSibling.classList.contains('hidden') ? 'false' : 'true')"
+          onclick="window.__toggleMobilePrompts(this)"
         >
           Prompts
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="transition-transform">
@@ -231,7 +231,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           class={`rounded-full border px-3 py-2 text-xs transition-colors ${
             isActive(l.href)
               ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
-              : "border-line text-muted dark:text-neutral-400"
+              : "border-line text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
           }`}
         >
           {l.label}
@@ -316,6 +316,14 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
 
     // Expose for inline onclick handlers on triggers
     window.__toggleDropdown = toggleDropdown;
+
+    // Mobile Prompts expander — toggles the sibling menu and aria-expanded
+    window.__toggleMobilePrompts = function (btn) {
+      var menu = document.getElementById("mobile-prompts-menu");
+      if (!menu) return;
+      menu.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", menu.classList.contains("hidden") ? "false" : "true");
+    };
 
     // Click outside — close the active dropdown
     document.addEventListener("click", function (e) {
