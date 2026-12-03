@@ -1,6 +1,6 @@
 ---
-import SearchBar from "./SearchBar.tsx";
-import ThemeToggle from "./ThemeToggle.tsx";
+import SearchBar from "./SearchBar.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 import type { Resource } from "../data/resources";
 
 interface Props {
@@ -152,7 +152,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
     <div class="ml-auto flex items-center gap-2">
       <!-- Compact search — only on large screens, clearly a quick search -->
       <div class="hidden w-48 xl:block">
-        <SearchBar client:load resources={resources} compact placeholder="Quick search…" />
+        <SearchBar resources={resources} compact placeholder="Quick search…" />
       </div>
       <a
         href={BASE + "/bookmarks"}
@@ -165,14 +165,14 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         </svg>
         <span class="hidden sm:inline">Saved</span>
       </a>
-      <ThemeToggle client:load />
+      <ThemeToggle />
     </div>
   </div>
 
   <!-- Mobile: collapsible nav menu -->
   <div class="md:hidden">
     <div class="border-t border-line px-4 pt-2 sm:px-6">
-      <SearchBar client:load resources={resources} compact placeholder="Search the library…" />
+      <SearchBar resources={resources} compact placeholder="Search the library…" />
     </div>
     <nav class="flex flex-wrap gap-1 px-4 py-2 sm:px-6" aria-label="Mobile">
       {primaryLinks.map((l) => (

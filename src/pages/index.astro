@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ParticleIntro from "../components/ParticleIntro.tsx";
-import SearchBar from "../components/SearchBar.tsx";
+import SearchBar from "../components/SearchBar.astro";
 import RecentlyViewed from "../components/RecentlyViewed.tsx";
 import ResourceCard from "../components/ResourceCard.astro";
 import Newsletter from "../components/Newsletter.astro";
@@ -46,7 +46,7 @@ const chips = [
         can copy, install or open it and leave. No signup.
       </p>
       <div class="fade-up mx-auto mt-6 max-w-xl" style="animation-delay:180ms">
-        <SearchBar client:load resources={resources} placeholder="Search UI skills, prompts, GitHub repos…" />
+        <SearchBar resources={resources} placeholder="Search UI skills, prompts, GitHub repos…" />
       </div>
       <div class="fade-up mt-4 flex flex-wrap items-center justify-center gap-2" style="animation-delay:240ms">
         {chips.map((c) => (
