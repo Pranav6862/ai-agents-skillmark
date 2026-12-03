@@ -30,6 +30,62 @@ function sortRank(r: Resource): number {
   return (r.trending ? 4 : 0) + (r.featured ? 2 : 0);
 }
 
+// Custom checkbox component — styled to match the design system
+function FilterCheckbox({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  label: string;
+}) {
+  return (
+    <label className="flex cursor-pointer items-center gap-2.5 text-sm text-muted transition-colors hover:text-text">
+      <span
+        role="checkbox"
+        aria-checked={checked}
+        tabIndex={0}
+        onClick={() => onChange(!checked)}
+        onKeyDown={(e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            onChange(!checked);
+          }
+        }}
+        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+          checked
+            ? "border-accent bg-accent"
+            : "border-line bg-surface hover:border-accent"
+        }`}
+      >
+        {checked && (
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#15120e"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        )}
+      </span>
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="sr-only"
+      />
+      {label}
+    </label>
+  );
+}
+
 export default function LibraryBrowser({
   resources,
   showTypes = ["skill", "prompt", "repo", "mcp", "guide", "tool"],
@@ -82,10 +138,10 @@ export default function LibraryBrowser({
   return (
     <div className="grid gap-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
       {/* Sidebar filters */}
-      <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="space-y-6">
+      <aside className="lg:sticky lg:top-28 lg:self-start">
+        <div className="space-y-7">
           <div>
-            <div className="mono-label mb-2">Type</div>
+            <div className="mono-label mb-2.5">Type</div>
             <div className="flex flex-wrap gap-1.5">
               {[
                 { id: "all", label: "All" },
@@ -95,7 +151,7 @@ export default function LibraryBrowser({
                   key={t.id}
                   type="button"
                   onClick={() => setTypeFilter(t.id)}
-                  className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
+                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                     typeFilter === t.id
                       ? "border-accent text-accent"
                       : "border-line text-muted hover:text-text"
@@ -108,36 +164,34 @@ export default function LibraryBrowser({
           </div>
 
           <div>
-            <div className="mono-label mb-2">Category</div>
-            <div className="space-y-1.5">
+            <div className="mono-label mb-2.5">Category</div>
+            <div className="space-y-2.5">
               {categories.map((c) => (
-                <label key={c} className="flex cursor-pointer items-center gap-2.5 text-sm text-muted">
-                  <input
-                    type="checkbox"
-                    checked={cats.has(c)}
-                    onChange={(e) => {
-                      setCats((prev) => {
-                        const next = new Set(prev);
-                        e.target.checked ? next.add(c) : next.delete(c);
-                        return next;
-                      });
-                    }}
-                    className="h-4 w-4 accent-[var(--c-accent)]"
-                  />
-                  {c}
-                </label>
+                <FilterCheckbox
+                  key={c}
+                  checked={cats.has(c)}
+                  onChange={(checked) => {
+                    setCats((prev) => {
+                      const next = new Set(prev);
+                      if (checked) next.add(c);
+                      else next.delete(c);
+                      return next;
+                    });
+                  }}
+                  label={c}
+                />
               ))}
             </div>
           </div>
 
           <div>
-            <div className="mono-label mb-2">Sort</div>
+            <div className="mono-label mb-2.5">Sort</div>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as typeof sort)}
               className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text outline-none focus:border-accent"
             >
-              <option value="trending">Trending & featured</option>
+              <option value="trending">Trending &amp; featured</option>
               <option value="stars">Most stars</option>
               <option value="new">Newest</option>
               <option value="name">A → Z</option>
@@ -193,7 +247,7 @@ export default function LibraryBrowser({
             </button>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 sm-cascade" id="library-grid">
+          <div className="grid scroll-mt-28 gap-4 sm:grid-cols-2 xl:grid-cols-3 sm-cascade" id="library-grid">
             {list.map((r, i) => (
               <a
                 key={r.id}
@@ -203,27 +257,33 @@ export default function LibraryBrowser({
                 rel={r.type === "tool" ? "noopener noreferrer" : undefined}
                 className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/60"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="mono-label">{typeLabel(r.type)}</span>
+                {/* Badge row — consistently aligned */}
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mono-label">{typeLabel(r.type)}</span>
+                  </div>
                   <span className="mono-label text-faint">{verificationLabel(r.verification)}</span>
                 </div>
-                <h3 className="display mt-2 text-lg leading-snug text-text">
+                {/* Title — wraps naturally, prevents overflow */}
+                <h3 className="display mt-2 text-lg leading-snug text-text break-words">
                   {r.title}
                 </h3>
+                {/* Description — not clipped */}
                 <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
                   {r.description}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                {/* Tags + stars — wraps, not clipped */}
+                <div className="mt-4 flex flex-wrap items-center gap-1.5">
                   {r.compatibility.slice(0, 3).map((c) => (
                     <span
                       key={c}
-                      className="rounded-full border border-line px-2 py-0.5 text-[11px] text-muted"
+                      className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted"
                     >
                       {c}
                     </span>
                   ))}
                   {r.stars ? (
-                    <span className="ml-auto text-xs text-faint">★ {formatStars(r.stars)}</span>
+                    <span className="ml-auto text-sm text-faint">★ {formatStars(r.stars)}</span>
                   ) : null}
                 </div>
               </a>
