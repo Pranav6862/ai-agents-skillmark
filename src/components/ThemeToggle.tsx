@@ -1,19 +1,24 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<"ink" | "paper">("paper");
 
+  // Apply theme without re-running the listener setup.
+  const apply = useCallback((t: "ink" | "paper") => {
+    setTheme(t);
+    document.documentElement.dataset.theme = t;
+    try {
+      localStorage.setItem("skillmark:theme", t);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  // Run once on mount: read saved theme, apply it, set up keyboard listener.
+  // Listener is stable (depends only on `apply`, which is stable) so it is
+  // NOT re-added every time the theme toggles.
   useEffect(() => {
     const saved = localStorage.getItem("skillmark:theme");
-    const apply = (t: "ink" | "paper") => {
-      setTheme(t);
-      document.documentElement.dataset.theme = t;
-      try {
-        localStorage.setItem("skillmark:theme", t);
-      } catch {
-        /* ignore */
-      }
-    };
     const initial = (saved === "ink" ? "ink" : "paper") as "ink" | "paper";
     document.documentElement.dataset.theme = initial;
     setTheme(initial);
@@ -23,22 +28,17 @@ export default function ThemeToggle() {
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.key === "t" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        apply(theme === "ink" ? "paper" : "ink");
+        const current =
+          document.documentElement.dataset.theme === "ink" ? "ink" : "paper";
+        apply(current === "ink" ? "paper" : "ink");
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [theme]);
+  }, [apply]);
 
   const toggle = () => {
-    const next = theme === "ink" ? "paper" : "ink";
-    document.documentElement.dataset.theme = next;
-    setTheme(next);
-    try {
-      localStorage.setItem("skillmark:theme", next);
-    } catch {
-      /* ignore */
-    }
+    apply(theme === "ink" ? "paper" : "ink");
   };
 
   return (
