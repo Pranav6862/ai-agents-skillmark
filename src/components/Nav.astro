@@ -60,10 +60,10 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         <a
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-full px-3 py-1.5 text-sm transition-colors ${
+          class={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
             isActive(l.href)
-              ? "bg-surface text-text"
-              : "text-muted hover:text-text"
+              ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
+              : "border-transparent text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
           }`}
         >
           {l.label}
@@ -78,10 +78,10 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-expanded="false"
           aria-haspopup="true"
           data-dropdown-trigger="prompts"
-          class={`flex items-center gap-1 rounded-full px-3 py-1.5 text-sm transition-colors ${
+          class={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm transition-colors ${
             promptActive
-              ? "bg-surface text-text"
-              : "text-muted hover:text-text"
+              ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
+              : "border-transparent text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
           }`}
           onclick="event.preventDefault(); window.__toggleDropdown('prompts')"
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__toggleDropdown('prompts')}"
@@ -121,7 +121,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-haspopup="true"
           aria-label="More navigation"
           data-dropdown-trigger="more"
-          class="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-text"
+          class="flex items-center gap-1 rounded-full border border-transparent px-3 py-1.5 text-sm text-muted transition-colors hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
           onclick="window.__toggleDropdown('more')"
         >
           More
@@ -179,10 +179,10 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         <a
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-full px-3 py-1.5 text-xs transition-colors ${
+          class={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
             isActive(l.href)
-              ? "bg-surface font-medium text-text"
-              : "border border-line text-muted"
+              ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
+              : "border-line text-muted dark:text-neutral-400"
           }`}
         >
           {l.label}
@@ -195,10 +195,10 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           type="button"
           aria-expanded={promptActive ? "true" : "false"}
           aria-controls="mobile-prompts-menu"
-          class={`flex w-full items-center justify-between rounded-full px-3 py-1.5 text-xs transition-colors ${
+          class={`flex w-full items-center justify-between rounded-full border px-3 py-1.5 text-xs transition-colors ${
             promptActive
-              ? "bg-surface font-medium text-text"
-              : "border border-line text-muted"
+              ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
+              : "border-line text-muted dark:text-neutral-400"
           }`}
           onclick="this.nextElementSibling.classList.toggle('hidden'); this.setAttribute('aria-expanded', this.nextElementSibling.classList.contains('hidden') ? 'false' : 'true')"
         >
@@ -228,10 +228,10 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         <a
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-full px-3 py-1.5 text-xs transition-colors ${
+          class={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
             isActive(l.href)
-              ? "bg-surface font-medium text-text"
-              : "border border-line text-muted"
+              ? "border-black/10 bg-black/5 font-medium text-neutral-900 dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
+              : "border-line text-muted dark:text-neutral-400"
           }`}
         >
           {l.label}

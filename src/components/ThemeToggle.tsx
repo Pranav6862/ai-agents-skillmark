@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"ink" | "paper">("ink");
+  const [theme, setTheme] = useState<"ink" | "paper">("paper");
 
   useEffect(() => {
     const saved = localStorage.getItem("skillmark:theme");
@@ -14,7 +14,7 @@ export default function ThemeToggle() {
         /* ignore */
       }
     };
-    const initial = (saved === "paper" ? "paper" : "ink") as "ink" | "paper";
+    const initial = (saved === "ink" ? "ink" : "paper") as "ink" | "paper";
     document.documentElement.dataset.theme = initial;
     setTheme(initial);
 
