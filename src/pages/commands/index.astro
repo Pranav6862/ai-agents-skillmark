@@ -55,7 +55,7 @@ const total = withCommands.length;
         <div class="reveal cmd-row" data-platforms={(r.compatibility || []).join(",")}>
           <div class="cmd-row__info">
             <a
-              href={r.type === "tool" ? r.sourceUrl : `/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`}
+              href={r.type === "tool" ? r.sourceUrl : `${import.meta.env.BASE_URL}${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`}
               class="cmd-row__title"
               target={r.type === "tool" ? "_blank" : undefined}
               rel={r.type === "tool" ? "noopener noreferrer" : undefined}

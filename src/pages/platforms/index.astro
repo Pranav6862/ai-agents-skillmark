@@ -36,7 +36,7 @@ const PLATFORMS = [
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {PLATFORMS.map((p) => (
         <a
-          href={`/platforms/${p.slug}`}
+          href={`${import.meta.env.BASE_URL}platforms/${p.slug}`}
           class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
         >
           <div class="display text-xl">{p.name}</div>

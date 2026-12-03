@@ -48,6 +48,7 @@ export default function SearchBar({
         ],
       },
     });
+    const BASE = import.meta.env.BASE_URL;
     resources.forEach((r) =>
       doc.add({
         id: r.id,
@@ -57,7 +58,10 @@ export default function SearchBar({
         category: r.category,
         author: r.author,
         type: r.type,
-        url: r.sourceUrl,
+        url:
+          r.type === "tool"
+            ? r.sourceUrl
+            : `${BASE}${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`,
         stars: r.stars,
         verification: r.verification,
       })
@@ -122,7 +126,7 @@ export default function SearchBar({
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (hits[active]) go(hits[active].url);
-      else if (query.trim()) window.location.href = `/search?q=${encodeURIComponent(query.trim())}`;
+      else if (query.trim()) window.location.href = `${import.meta.env.BASE_URL}search?q=${encodeURIComponent(query.trim())}`;
     } else if (e.key === "Escape") {
       setOpen(false);
     }
@@ -210,7 +214,7 @@ export default function SearchBar({
           <div className="border-t border-line px-4 py-2">
             <button
               type="button"
-              onClick={() => window.location.href = `/search?q=${encodeURIComponent(query.trim())}`}
+              onClick={() => window.location.href = `${import.meta.env.BASE_URL}search?q=${encodeURIComponent(query.trim())}`}
               className="text-xs text-accent hover:underline"
             >
               See all results for “{query.trim()}” →
@@ -224,7 +228,7 @@ export default function SearchBar({
           No matches for “{query.trim()}”. Try
           <button
             type="button"
-            onClick={() => window.location.href = `/search?q=${encodeURIComponent(query.trim())}`}
+            onClick={() => window.location.href = `${import.meta.env.BASE_URL}search?q=${encodeURIComponent(query.trim())}`}
             className="ml-1 text-accent hover:underline"
           >
             browse the library →
