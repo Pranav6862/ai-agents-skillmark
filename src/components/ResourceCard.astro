@@ -13,37 +13,39 @@ interface Props {
 const { resource: r, href, external = false, compact = false, badge } = Astro.props;
 ---
 
-<a
-  href={href}
-  target={external ? "_blank" : undefined}
-  rel={external ? "noopener noreferrer" : undefined}
-  class={`group flex flex-col rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/60 ${compact ? "p-4" : ""}`}
->
-  <div class="flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
-      <span class="mono-label">{typeLabel(r.type)}</span>
-      {badge && <span class="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-accent">{badge}</span>}
+<div class={`group rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/60 ${compact ? "p-4" : ""}`}>
+  <a
+    href={href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    class="block"
+  >
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="mono-label">{typeLabel(r.type)}</span>
+        {badge && <span class="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-accent">{badge}</span>}
+      </div>
+      <span class="mono-label text-faint">{verificationLabel(r.verification)}</span>
     </div>
-    <span class="mono-label text-faint">{verificationLabel(r.verification)}</span>
-  </div>
-  <h3 class={`display mt-2 leading-snug text-text ${compact ? "text-base" : "text-lg"}`}>
-    {r.title}
-  </h3>
-  <p class="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
-    {r.description}
-  </p>
-  <div class="mt-4 flex flex-wrap items-center gap-1.5">
-    {r.compatibility.slice(0, 3).map((c) => (
-      <span key={c} class="rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">
-        {c}
-      </span>
-    ))}
-    {r.stars ? (
-      <span class="ml-auto text-xs text-faint">★ {formatStars(r.stars)}</span>
-    ) : null}
-  </div>
-</a>
+    <h3 class={`display mt-2 leading-snug text-text ${compact ? "text-base" : "text-lg"}`}>
+      {r.title}
+    </h3>
+    <p class="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
+      {r.description}
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-1.5">
+      {r.compatibility.slice(0, 3).map((c) => (
+        <span key={c} class="rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">
+          {c}
+        </span>
+      ))}
+      {r.stars ? (
+        <span class="ml-auto text-xs text-faint">★ {formatStars(r.stars)}</span>
+      ) : null}
+    </div>
+  </a>
 
-<div class="mt-2.5">
-  <BookmarkButton client:visible slug={r.slug} title={r.title} />
+  <div class="mt-4 flex justify-end">
+    <BookmarkButton client:visible slug={r.slug} title={r.title} />
+  </div>
 </div>
