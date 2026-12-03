@@ -102,7 +102,7 @@ const skillMd =
         <div class="mono-label mb-3">Installation</div>
         <h2 class="display text-2xl sm:text-3xl">Get this skill</h2>
 
-        <div class="mt-5 inline-flex rounded-full border border-line bg-surface p-1">
+        <div class="mt-5 inline-flex gap-1 rounded-lg border border-line bg-surface p-1">
           <button
             type="button"
             class="install-tab install-tab--active"
@@ -174,32 +174,26 @@ const skillMd =
           aria-label="Copy skill"
         >
           <div class="copy-sticky__inner">
-            <div class="copy-sticky__label">
-              <span class="mono-label">Copy skill</span>
-            </div>
-            <div class="copy-sticky__actions">
+            <button
+              type="button"
+              class="copy-sticky__btn copy-sticky__btn--primary"
+              data-copy="skillmd"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+              </svg>
+              <span class="copy-sticky__btn-text">Copy skill</span>
+            </button>
+            {r.installCommand && (
               <button
                 type="button"
-                class="copy-sticky__btn copy-sticky__btn--primary"
-                data-copy="skillmd"
+                class="copy-sticky__btn"
+                data-copy="install"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="11" height="11" rx="2" />
-                  <path d="M5 15V5a2 2 0 0 1 2-2h10" />
-                </svg>
-                <span class="copy-sticky__btn-text">Copy skill</span>
+                <span class="copy-sticky__btn-text">Copy install</span>
               </button>
-              {r.installCommand && (
-                <button
-                  type="button"
-                  class="copy-sticky__btn"
-                  data-copy="install"
-                >
-                  <span class="copy-sticky__btn-text">Copy install</span>
-                </button>
-              )}
-              <span class="copy-sticky__count" id="copy-sticky-count"></span>
-            </div>
+            )}
           </div>
         </div>
       </>
@@ -315,10 +309,6 @@ const skillMd =
           data = JSON.parse(dataEl.textContent);
         } catch (e) {
           return;
-        }
-        var countEl = document.getElementById("copy-sticky-count");
-        if (countEl && data.skillMd) {
-          countEl.textContent = data.skillMd.length + " chars";
         }
         var btns = document.querySelectorAll(".copy-sticky__btn[data-copy]");
         btns.forEach(function (btn) {
