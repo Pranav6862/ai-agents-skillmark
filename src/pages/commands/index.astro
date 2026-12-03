@@ -38,12 +38,12 @@ const total = withCommands.length;
 
     <!-- Platform filter chips -->
     <div class="mt-6 flex flex-wrap gap-2" id="cmd-filters">
-      <button type="button" class="cmd-chip cmd-chip--active" data-platform="all">
-        All <span class="cmd-chip__count">{total}</span>
+      <button type="button" class="cmd-chip cmd-chip--active bg-amber-300 text-neutral-950 font-medium border border-amber-400/50 py-[0.4rem] px-[0.9rem] rounded-[0.6rem] text-[13px] cursor-pointer font-family-inherit transition-colors flex items-center gap-[0.35rem]" data-platform="all">
+        All <span class="cmd-chip__count text-[11px] opacity-70">{total}</span>
       </button>
       {platforms.map((p) => (
-        <button type="button" class="cmd-chip" data-platform={p}>
-          {p} <span class="cmd-chip__count">{byPlatform.get(p)!.length}</span>
+        <button type="button" class="cmd-chip bg-[#efece4] hover:bg-[#e5e0d5] text-neutral-800 border border-black/10 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:text-neutral-200 dark:border-white/10 py-[0.4rem] px-[0.9rem] rounded-[0.6rem] text-[13px] cursor-pointer font-family-inherit transition-colors flex items-center gap-[0.35rem]" data-platform={p}>
+          {p} <span class="cmd-chip__count text-[11px] opacity-70">{byPlatform.get(p)!.length}</span>
         </button>
       ))}
     </div>
@@ -52,23 +52,23 @@ const total = withCommands.length;
   <section class="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
     <div class="space-y-3" id="cmd-list">
       {withCommands.map((r) => (
-        <div class="reveal cmd-row" data-platforms={(r.compatibility || []).join(",")}>
-          <div class="cmd-row__info">
+        <div class="reveal cmd-row bg-white/80 border border-black/10 text-neutral-900 dark:bg-neutral-900 dark:border-white/10 dark:text-white flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 py-[0.85rem] px-[1.1rem] rounded-xl transition-colors hover:border-black/20 dark:hover:border-white/20" data-platforms={(r.compatibility || []).join(",")}>
+          <div class="cmd-row__info flex items-center gap-[0.6rem] min-w-0">
             <a
               href={r.type === "tool" ? r.sourceUrl : `${import.meta.env.BASE_URL}${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`}
-              class="cmd-row__title"
+              class="cmd-row__title text-sm font-medium whitespace-nowrap overflow-hidden text-ellipsis hover:text-amber-600 dark:hover:text-amber-400"
               target={r.type === "tool" ? "_blank" : undefined}
               rel={r.type === "tool" ? "noopener noreferrer" : undefined}
             >
               {r.title}
             </a>
-            <span class="mono-label cmd-row__type">{r.type}</span>
+            <span class="cmd-row__type font-mono text-[10px] uppercase tracking-[0.05em] text-neutral-500 dark:text-neutral-400 shrink-0">{r.type}</span>
           </div>
-          <div class="cmd-row__code">
-            <code class="cmd-row__cmd">{r.installCommand}</code>
+          <div class="cmd-row__code flex items-center gap-[0.6rem] shrink-0 justify-between sm:justify-start">
+            <code class="cmd-row__cmd bg-[#f4f1ea] border border-black/10 text-neutral-800 dark:bg-neutral-950 dark:border-white/10 dark:text-neutral-200 font-mono text-xs py-[0.3rem] px-[0.6rem] rounded-[0.4rem] max-w-96 overflow-hidden text-ellipsis whitespace-nowrap">{r.installCommand}</code>
             <button
               type="button"
-              class="cmd-row__copy"
+              class="cmd-row__copy bg-white hover:bg-neutral-100 text-neutral-800 border border-black/15 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-200 dark:border-white/15 py-[0.3rem] px-[0.7rem] rounded-[0.5rem] text-xs cursor-pointer font-family-inherit transition-colors shrink-0"
               data-copy={r.installCommand}
               aria-label="Copy install"
             >
@@ -82,113 +82,14 @@ const total = withCommands.length;
 </BaseLayout>
 
 <style>
-  .cmd-chip {
-    background: var(--surface, #14110d);
-    border: 1px solid var(--line, #2a2620);
-    color: var(--muted, #8a8278);
-    padding: 0.4rem 0.9rem;
-    border-radius: 0.6rem;
-    cursor: pointer;
-    font-size: 13px;
-    font-family: inherit;
-    transition: color 0.2s ease, border-color 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
+  /* Active chip state — amber highlight in both themes.
+     !important overrides the inactive dark:bg-neutral-900 etc. when
+     the chip is toggled active via JS, ensuring the amber always wins. */
   .cmd-chip--active {
-    background: var(--accent, #f5c578);
-    color: #15120e;
-    border-color: var(--accent, #f5c578);
-    font-weight: 600;
-  }
-  .cmd-chip__count {
-    font-size: 11px;
-    opacity: 0.7;
-  }
-  .cmd-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    border: 1px solid var(--line, #2a2620);
-    border-radius: 0.75rem;
-    background: var(--surface, #14110d);
-    padding: 0.85rem 1.1rem;
-    transition: border-color 0.2s ease;
-  }
-  .cmd-row:hover {
-    border-color: var(--accent, #f5c578);
-  }
-  .cmd-row__info {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-width: 0;
-  }
-  .cmd-row__title {
-    font-size: 14px;
-    color: var(--text, #ece6dc);
-    text-decoration: none;
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .cmd-row__title:hover {
-    color: var(--accent, #f5c578);
-  }
-  .cmd-row__type {
-    flex-shrink: 0;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--faint, #5c544a);
-  }
-  .cmd-row__code {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    flex-shrink: 0;
-  }
-  .cmd-row__cmd {
-    font-family: var(--font-mono, monospace);
-    font-size: 12px;
-    color: var(--text, #ece6dc);
-    background: var(--bg, #0c0a08);
-    border: 1px solid var(--line, #2a2620);
-    border-radius: 0.4rem;
-    padding: 0.3rem 0.6rem;
-    max-width: 24rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .cmd-row__copy {
-    background: var(--surface-2, #1c1813);
-    border: 1px solid var(--line, #2a2620);
-    color: var(--muted, #8a8278);
-    padding: 0.3rem 0.7rem;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    font-size: 12px;
-    font-family: inherit;
-    transition: color 0.2s ease, border-color 0.2s ease;
-    flex-shrink: 0;
-  }
-  .cmd-row__copy:hover {
-    color: var(--accent, #f5c578);
-    border-color: var(--accent, #f5c578);
-  }
-  @media (max-width: 640px) {
-    .cmd-row {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.5rem;
-    }
-    .cmd-row__code {
-      justify-content: space-between;
-    }
+    background-color: #fcd34d !important;
+    color: #0c0a08 !important;
+    border-color: rgba(251, 191, 36, 0.5) !important;
+    font-weight: 600 !important;
   }
 </style>
 
