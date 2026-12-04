@@ -32,8 +32,8 @@ const posts = blogData.posts.map((p) => ({
     <div class="space-y-6">
       {posts.map((post) => (
         <a
-          href={`${import.meta.env.BASE_URL}blog/${post.slug}`}
-          class="reveal group block rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
+          href={`${import.meta.env.BASE_URL}/blog/${post.slug}`}
+          class="reveal group block rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
         >
           <div class="flex items-center gap-3 text-xs text-faint mono">
             <time>{post.date}</time>

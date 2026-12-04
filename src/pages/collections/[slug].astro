@@ -24,9 +24,9 @@ const routeFor = (r: (typeof resources)[number]) =>
 >
   <article class="mx-auto max-w-5xl px-4 pt-12 pb-20 sm:px-6">
     <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
-      <a href="/ai-agents-skillmark/" class="hover:text-text">Home</a>
+      <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>
       <span> / </span>
-      <a href="/ai-agents-skillmark/collections" class="hover:text-text">Collections</a>
+      <a href={import.meta.env.BASE_URL + "/collections"} class="hover:text-text">Collections</a>
       <span> / </span>
       <span class="text-muted">{c.title}</span>
     </nav>

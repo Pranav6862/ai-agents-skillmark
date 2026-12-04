@@ -62,8 +62,8 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-current={isActive(l.href) ? "page" : undefined}
           class={`rounded-full border px-3 py-2 text-sm transition-colors ${
             isActive(l.href)
-              ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
-              : "border-transparent text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
+              ? "border border-line bg-surface text-text font-medium"
+              : "border-transparent text-muted hover:bg-surface2 hover:text-text"
           }`}
         >
           {l.label}
@@ -80,8 +80,8 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           data-dropdown-trigger="prompts"
           class={`flex items-center gap-1 rounded-full border px-3 py-2 text-sm transition-colors ${
             promptActive
-              ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
-              : "border-transparent text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
+              ? "border border-line bg-surface text-text font-medium"
+              : "border-transparent text-muted hover:bg-surface2 hover:text-text"
           }`}
           onclick="event.preventDefault(); window.__toggleDropdown('prompts')"
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__toggleDropdown('prompts')}"
@@ -121,7 +121,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-haspopup="true"
           aria-label="More navigation"
           data-dropdown-trigger="more"
-          class="flex items-center gap-1 rounded-full border border-transparent px-3 py-2 text-sm text-muted transition-colors hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
+          class="flex items-center gap-1 rounded-full border border-transparent px-3 py-2 text-sm text-muted transition-colors hover:bg-surface2 hover:text-text"
           onclick="window.__toggleDropdown('more')"
         >
           More
@@ -181,8 +181,8 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-current={isActive(l.href) ? "page" : undefined}
           class={`rounded-full border px-3 py-2 text-xs transition-colors ${
             isActive(l.href)
-              ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
-              : "border-line text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
+              ? "border border-line bg-surface text-text font-medium"
+              : "border-line text-muted hover:bg-surface2 hover:text-text"
           }`}
         >
           {l.label}
@@ -197,8 +197,8 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-controls="mobile-prompts-menu"
           class={`flex w-full items-center justify-between rounded-full border px-3 py-2 text-xs transition-colors ${
             promptActive
-              ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
-              : "border-line text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
+              ? "border border-line bg-surface text-text font-medium"
+              : "border-line text-muted hover:bg-surface2 hover:text-text"
           }`}
           onclick="window.__toggleMobilePrompts(this)"
         >
@@ -230,8 +230,8 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-current={isActive(l.href) ? "page" : undefined}
           class={`rounded-full border px-3 py-2 text-xs transition-colors ${
             isActive(l.href)
-              ? "border border-black/10 bg-[#ebe6dc] text-neutral-950 font-medium dark:border dark:border-white/20 dark:bg-white/15 dark:font-medium dark:text-white"
-              : "border-line text-muted hover:bg-black/[0.03] hover:text-text dark:text-neutral-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
+              ? "border border-line bg-surface text-text font-medium"
+              : "border-line text-muted hover:bg-surface2 hover:text-text"
           }`}
         >
           {l.label}

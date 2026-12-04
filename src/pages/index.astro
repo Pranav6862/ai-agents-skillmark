@@ -6,6 +6,7 @@ import RecentlyViewed from "../components/RecentlyViewed.tsx";
 import ResourceCard from "../components/ResourceCard.astro";
 import Newsletter from "../components/Newsletter.astro";
 import { resources, collections } from "../data/resources";
+import { typeLabel, verificationLabel } from "../lib/utils";
 
 const trending = resources.filter((r) => r.trending).slice(0, 4);
 const fresh = resources.filter((r) => r.new || r.added >= "2026-11-28").slice(0, 4);
@@ -63,14 +64,14 @@ const chips = [
       </div>
       <div class="fade-up mt-5 flex flex-wrap items-center justify-center gap-3" style="animation-delay:300ms">
         <a
-          href="/ai-agents-skillmark/skills"
+          href={import.meta.env.BASE_URL + "/skills"}
           class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95"
         >
           Browse all skills
           <span aria-hidden="true">→</span>
         </a>
         <a
-          href="/ai-agents-skillmark/collections"
+          href={import.meta.env.BASE_URL + "/collections"}
           class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
         >
           Explore collections
@@ -88,7 +89,7 @@ const chips = [
         <div class="mono-label mb-2">Popular right now</div>
         <h2 class="display text-3xl sm:text-4xl">What people are reaching for</h2>
       </div>
-      <a href="/ai-agents-skillmark/skills" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+      <a href={import.meta.env.BASE_URL + "/skills"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
         All skills →
       </a>
     </div>
@@ -109,7 +110,7 @@ const chips = [
           <div class="mono-label mb-2">New on the shelf</div>
           <h2 class="display text-3xl sm:text-4xl">Recently added</h2>
         </div>
-        <a href="/ai-agents-skillmark/skills" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+        <a href={import.meta.env.BASE_URL + "/skills"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
           All new →
         </a>
       </div>
@@ -125,34 +126,64 @@ const chips = [
 
   <!-- UI/UX spotlight -->
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-      <div class="reveal">
-        <div class="mono-label mb-2">Our strongest category</div>
-        <h2 class="display text-3xl sm:text-4xl">
-          UI/UX skills that beat the generic look.
-        </h2>
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-muted">
-          Most AI-built interfaces look the same because nothing constrains the
-          model. The skills and prompts here fix that: direction first, craft
-          second, and an honest audit of whatever comes out. Curated from verified
-          sources — the official Anthropic skill, the community's anti-generic
-          guardrails, and the audit workflows design engineers actually use.
+    <!-- Header -->
+    <div class="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <div class="mono-label mb-2">UI/UX CRAFT</div>
+        <h2 class="display text-3xl sm:text-4xl">Design systems &amp; anti-slop guardrails</h2>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+          Skills that constrain AI output toward deliberate interfaces — enforcing visual hierarchy, spacing systems, and anti-generic audit workflows.
         </p>
-        <a
-          href="/ai-agents-skillmark/ui-ux"
-          class="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95"
-        >
-          Browse UI/UX resources
-          <span aria-hidden="true">→</span>
-        </a>
       </div>
-      <div class="reveal grid items-stretch gap-4 sm:grid-cols-2">
-        {resources.filter((r) => r.category === "Design").slice(0, 4).map((r) => (
-          <div class="h-full">
-            <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact />
-          </div>
-        ))}
-      </div>
+      <a
+        href={import.meta.env.BASE_URL + "/ui-ux"}
+        class="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-accent transition-colors hover:underline"
+      >
+        Browse UI/UX resources
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- Featured resources -->
+    <div class="mt-5 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {(() => {
+        const uxSkills = resources.filter((r) => r.category === "Design").slice(0, 4);
+        // Shorten "Community recommended" to "Recommended"
+        const badgeFor = (v: string) =>
+          v === "community" ? "Recommended" : verificationLabel(v);
+        return uxSkills.map((r) => (
+          <a
+            href={routeFor(r)}
+            class="reveal group flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-6"
+          >
+            {/* Top metadata row */}
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono-label">{typeLabel(r.type)}</span>
+              <span class="mono-label text-accent">{badgeFor(r.verification)}</span>
+            </div>
+
+            {/* Title */}
+            <h3 class="display mt-3 text-lg leading-snug text-text">
+              {r.title}
+            </h3>
+
+            {/* Description — clean two-line clamp */}
+            <p class="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
+              {r.description}
+            </p>
+
+            {/* Bottom — platforms + link */}
+            <div class="mt-4 flex items-center justify-between border-t border-line pt-3">
+              <span class="text-xs text-faint">
+                {r.compatibility.slice(0, 2).join(" · ")}
+              </span>
+              <span class="text-xs font-medium text-accent transition-colors group-hover:underline">
+                View skill →
+              </span>
+            </div>
+          </a>
+        ));
+      })()}
     </div>
   </section>
 
@@ -163,7 +194,7 @@ const chips = [
         <div class="mono-label mb-2">Prompt Workbench</div>
         <h2 class="display text-3xl sm:text-4xl">Prompts that actually work</h2>
       </div>
-      <a href="/ai-agents-skillmark/prompts" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+      <a href={import.meta.env.BASE_URL + "/prompts"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
         All prompts →
       </a>
     </div>
@@ -187,7 +218,7 @@ const chips = [
         <div class="mono-label mb-2">GitHub, verified</div>
         <h2 class="display text-3xl sm:text-4xl">Open-source worth your stars</h2>
       </div>
-      <a href="/ai-agents-skillmark/repos" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+      <a href={import.meta.env.BASE_URL + "/repos"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
         All repos →
       </a>
     </div>
@@ -211,15 +242,15 @@ const chips = [
         <div class="mono-label mb-2">Curated collections</div>
         <h2 class="display text-3xl sm:text-4xl">Browse collections</h2>
       </div>
-      <a href="/ai-agents-skillmark/collections" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+      <a href={import.meta.env.BASE_URL + "/collections"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
         All collections →
       </a>
     </div>
     <div class="mt-8 grid gap-4 md:grid-cols-3">
       {featuredCollections.map((c) => (
         <a
-          href={`${import.meta.env.BASE_URL}collections/${c.slug}`}
-          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60"
+          href={`${import.meta.env.BASE_URL}/collections/${c.slug}`}
+          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60"
         >
           <div class="mono-label">Collection · {c.resourceIds.length} entries</div>
           <h3 class="display mt-2 text-xl">{c.title}</h3>

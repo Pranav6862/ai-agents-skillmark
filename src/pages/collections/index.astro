@@ -24,8 +24,8 @@ import { collections, resources } from "../../data/resources";
     <div class="grid gap-4 md:grid-cols-2">
       {collections.map((c) => (
         <a
-          href={`${import.meta.env.BASE_URL}collections/${c.slug}`}
-          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
+          href={`${import.meta.env.BASE_URL}/collections/${c.slug}`}
+          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
         >
           <div class="flex items-center justify-between">
             <span class="mono-label">Collection</span>

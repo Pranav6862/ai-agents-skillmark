@@ -55,7 +55,7 @@ export default function BookmarkButton({ slug, title, className = "" }: Props) {
       title={saved ? "Saved — click to remove" : "Save to your saved resources"}
       className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs transition-colors ${
         saved
-          ? "border-accent text-accent"
+          ? `border-accent text-accent ${className}`
           : `border-line text-muted hover:border-accent hover:text-accent ${className}`
       }`}
     >

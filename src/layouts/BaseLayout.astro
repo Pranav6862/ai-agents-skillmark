@@ -19,6 +19,7 @@ const site = "Agent Skillmark";
 const fullTitle = title === site ? `${site} — Curated AI skills, prompts & tools` : `${title} — ${site}`;
 const url = canonical ?? Astro.url.toString();
 const robots = noindex ? "noindex, nofollow" : "index, follow";
+const BASE_URL = import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
@@ -34,17 +35,17 @@ const robots = noindex ? "noindex, nofollow" : "index, follow";
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content="/ai-agents-skillmark/og.svg" />
+    <meta property="og:image" content={`${BASE_URL}/og.svg`} />
     <meta property="og:image:alt" content="Agent Skillmark — a curated, verified library of AI skills, prompts and tools." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/ai-agents-skillmark/og.svg" />
+    <meta name="twitter:image" content={`${BASE_URL}/og.svg`} />
     <meta name="theme-color" content="#0c0a08" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)" />
     <meta name="robots" content={robots} />
-    <link rel="icon" type="image/svg+xml" href="/ai-agents-skillmark/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title="Agent Skillmark RSS" href="/ai-agents-skillmark/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href={`${BASE_URL}/favicon.svg`} />
+    <link rel="alternate" type="application/rss+xml" title="Agent Skillmark RSS" href={`${BASE_URL}/rss.xml`} />
 
     <script is:inline>
       // Set the saved theme before first paint — no flash.
@@ -111,7 +112,7 @@ const robots = noindex ? "noindex, nofollow" : "index, follow";
       // server-rendered elements and dynamically added ones (React hydration,
       // client-rendered cards from localStorage, etc.).
       const REVEAL_SELECTOR =
-        ".reveal, .clip-reveal, .genie, .sm-cascade, .sm-scale-up, .sm-slide-in, .sm-glow";
+        ".reveal, .clip-reveal, .genie, .sm-cascade, .sm-scale-up, .sm-slide-in, .sm-glow, .heading-sweep";
 
       const io = new IntersectionObserver(
         (entries) => {

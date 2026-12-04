@@ -79,7 +79,7 @@ const VIDEO_PROMPTS = [
 >
   <section class="mx-auto max-w-4xl px-4 pt-14 pb-10 sm:px-6">
     <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
-      <a href="/ai-agents-skillmark/" class="hover:text-text">Home</a>
+      <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>
       <span> / </span>
       <span class="text-muted">Video prompts</span>
     </nav>
@@ -101,12 +101,12 @@ const VIDEO_PROMPTS = [
   <section class="mx-auto max-w-4xl px-4 pb-24 sm:px-6">
     <div class="space-y-4">
       {VIDEO_PROMPTS.map((vp, i) => (
-        <div class="reveal group relative rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg hover:shadow-black/5 sm:p-6" id={vp.slug}>
+        <div class="reveal group relative rounded-2xl border border-line bg-surface p-5 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg hover:shadow-black/5 sm:p-6" id={vp.slug}>
           <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <span class="mono-label text-faint">{String(i + 1).padStart(2, "0")}</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent" aria-hidden="true">
                   <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                   <path d="M2 9h20M7 4v16M17 4v16"></path>
                 </svg>
@@ -117,18 +117,18 @@ const VIDEO_PROMPTS = [
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button
-                class="vp-btn shrink-0 rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs transition-all hover:border-accent hover:text-accent"
+                class="vp-btn shrink-0 rounded-lg border border-line bg-surface2 px-3 py-2 text-xs transition-[border-color,color] hover:border-accent hover:text-accent"
                 onclick={`toggleEdit('${vp.slug}', this)`}
               >
                 Edit
               </button>
               <button
-                class="vp-btn shrink-0 rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs transition-all hover:border-accent hover:text-accent"
+                class="vp-btn shrink-0 rounded-lg border border-line bg-surface2 px-3 py-2 text-xs transition-[border-color,color] hover:border-accent hover:text-accent"
                 onclick={`copyPrompt('${vp.slug}', this)`}
               >
                 <span class="vp-copy__label">
                   <span class="vp-copy__icon" style="display:none">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="vp-copy__check-svg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="vp-copy__check-svg" aria-hidden="true">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </span>
@@ -157,9 +157,9 @@ const VIDEO_PROMPTS = [
 
 <style>
   .vp-body {
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--line);
+    background: var(--c-surface2);
+    border: 1px solid var(--c-line);
+    border-left: 3px solid var(--c-line);
     border-radius: 0.5rem;
     padding: 0.9rem 1.1rem;
     font-size: 13px;
@@ -174,20 +174,20 @@ const VIDEO_PROMPTS = [
   }
 
   .group:hover .vp-body {
-    border-left-color: var(--accent);
+    border-left-color: var(--c-accent);
   }
 
   .vp-edit {
     display: block;
     width: 100%;
-    background: var(--surface-2);
-    border: 1px solid var(--accent);
+    background: var(--c-surface2);
+    border: 1px solid var(--c-accent);
     border-radius: 0.5rem;
     padding: 0.9rem 1.1rem;
     font-size: 13px;
     line-height: 1.65;
     white-space: pre-wrap;
-    color: var(--text);
+    color: var(--c-text);
     font-family: var(--font-mono, monospace);
     resize: vertical;
     outline: none;
@@ -195,8 +195,8 @@ const VIDEO_PROMPTS = [
   }
 
   .vp-edit:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft, rgba(232, 160, 78, 0.12));
+    border-color: var(--c-accent);
+    box-shadow: 0 0 0 3px var(--c-glow);
   }
 
   .vp-edit-actions {
@@ -214,10 +214,10 @@ const VIDEO_PROMPTS = [
     padding: 0.375rem 0.75rem;
     font-size: 12px;
     cursor: pointer;
-    transition: all 0.15s ease;
-    background: var(--accent);
-    color: var(--bg);
-    border: 1px solid var(--accent);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    background: var(--c-accent);
+    color: var(--c-bg);
+    border: 1px solid var(--c-accent);
     font-weight: 600;
   }
 
@@ -226,8 +226,8 @@ const VIDEO_PROMPTS = [
   }
 
   .vp-edit-copy.is-copied {
-    background: var(--accent);
-    color: var(--bg);
+    background: var(--c-accent);
+    color: var(--c-bg);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -255,9 +255,9 @@ const VIDEO_PROMPTS = [
   }
 
   .vp-btn.is-copied {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft, rgba(232, 160, 78, 0.08));
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+    background: rgba(232, 160, 78, 0.08);
   }
 
   .vp-btn.is-copied .vp-copy__icon {
