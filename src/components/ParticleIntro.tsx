@@ -29,7 +29,7 @@ const REPLAY_EVENT = "skillmark:replay-intro";
 // math runs in WASM with zero GC pressure, writing into the same Float32Array
 // Three.js reads — zero-copy. A JS fallback loop covers the brief load window
 // and any WASM failure, so the intro never breaks.
-const WASM_URL = "/particles.wasm";
+const WASM_URL = `${import.meta.env.BASE_URL}/particles.wasm`;
 
 // Sine lookup table for the JS fallback loop — avoids Math.sin per particle.
 const DRIFT_TABLE_SIZE = 256;

@@ -43,7 +43,7 @@ export default function RecentlyViewed() {
           <h2 className="display text-2xl">Pick up where you left off</h2>
         </div>
         <a
-          href={`${import.meta.env.BASE_URL}bookmarks`}
+          href={`${import.meta.env.BASE_URL}/bookmarks`}
           className="text-sm text-accent hover:underline"
         >
           All bookmarks →

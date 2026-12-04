@@ -219,8 +219,8 @@ export default function LibraryBrowser({
         <div className="rounded-2xl border border-dashed border-line py-20 text-center">
           <p className="text-muted">
             {hasQuery
-              ? "No repositories match your search."
-              : "No repositories in this category."}
+              ? "No resources match your search."
+              : "No resources in this category."}
           </p>
           <button
             type="button"
@@ -242,7 +242,7 @@ export default function LibraryBrowser({
               href={routeFor(r)}
               target={r.type === "tool" ? "_blank" : undefined}
               rel={r.type === "tool" ? "noopener noreferrer" : undefined}
-              className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="group flex h-full min-w-0 flex-col rounded-2xl border border-line bg-surface p-5 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {/* A. Top — Repository identity */}
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -312,7 +312,7 @@ function CategoryPill({
       aria-pressed={active}
       className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
         active
-          ? "bg-surface text-text dark:bg-amber-300 dark:text-neutral-950 dark:border dark:border-amber-300"
+          ? "bg-accent text-[#15120e] border border-accent"
           : "border border-line text-muted hover:text-text"
       }`}
     >

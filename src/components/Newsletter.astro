@@ -23,19 +23,19 @@ const {
 ---
 
 <section class="reveal max-w-7xl mx-auto px-6 my-12">
-  <div class="w-full rounded-2xl p-8 bg-[#efece4] border border-black/10 dark:bg-neutral-900 dark:border-white/10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+  <div class="w-full rounded-2xl p-8 bg-surface border border-line flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
 
     <!-- Left column — Newsletter content -->
     <div class="min-w-0">
-      <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+      <span class="text-xs font-semibold uppercase tracking-wider text-faint">
         UPDATES
       </span>
 
-      <h3 class="text-2xl font-serif text-neutral-900 dark:text-white mt-1">
+      <h3 class="text-2xl font-serif text-text mt-1">
         What's new in the library
       </h3>
 
-      <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1 max-w-md">
+      <p class="text-sm text-muted mt-1 max-w-md">
         Get a quick email when we add or remove skills. No spam, no noise —
         just the updates. Unsubscribe with a single reply.
       </p>
@@ -55,17 +55,17 @@ const {
           autocomplete="email"
           placeholder="you@example.com"
           aria-label="Email address"
-          class="flex-1 min-w-0 bg-white dark:bg-neutral-950 border border-black/15 dark:border-white/15 text-neutral-900 dark:text-white px-4 py-3 rounded-lg text-sm outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/30 transition-colors"
+          class="flex-1 min-w-0 bg-bg border border-line text-text px-4 py-3 rounded-lg text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-colors"
         />
         <button
           type="submit"
-          class="shrink-0 bg-neutral-900 text-white dark:bg-amber-300 dark:text-neutral-950 px-5 py-3 rounded-lg text-sm font-semibold cursor-pointer transition-colors hover:bg-neutral-700 dark:hover:bg-amber-200"
+          class="shrink-0 bg-accent text-[#15120e] px-5 py-3 rounded-lg text-sm font-semibold cursor-pointer transition-colors hover:bg-[#ffd49a]"
         >
           Subscribe
         </button>
       </form>
 
-      <p class="text-xs text-neutral-500 mt-2" id="nl-note">
+      <p class="text-xs text-faint mt-2" id="nl-note">
         Subscribes via your email client. We never see or store your address
         unless you reply.
       </p>

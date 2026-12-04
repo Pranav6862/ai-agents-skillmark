@@ -38,11 +38,11 @@ const total = withCommands.length;
 
     <!-- Platform filter chips -->
     <div class="mt-6 flex flex-wrap gap-2" id="cmd-filters">
-      <button type="button" class="cmd-chip cmd-chip--active bg-amber-300 text-neutral-950 font-medium border border-amber-400/50 py-[0.4rem] px-[0.9rem] rounded-[0.6rem] text-[13px] cursor-pointer font-family-inherit transition-colors flex items-center gap-[0.35rem]" data-platform="all">
+      <button type="button" class="cmd-chip cmd-chip--active bg-accent text-[#15120e] font-medium border border-accent/50 py-[0.4rem] px-[0.9rem] rounded-[0.6rem] text-[13px] cursor-pointer font-family-inherit transition-colors flex items-center gap-[0.35rem]" data-platform="all">
         All <span class="cmd-chip__count text-[11px] opacity-70">{total}</span>
       </button>
       {platforms.map((p) => (
-        <button type="button" class="cmd-chip bg-[#efece4] hover:bg-[#e5e0d5] text-neutral-800 border border-black/10 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:text-neutral-200 dark:border-white/10 py-[0.4rem] px-[0.9rem] rounded-[0.6rem] text-[13px] cursor-pointer font-family-inherit transition-colors flex items-center gap-[0.35rem]" data-platform={p}>
+        <button type="button" class="cmd-chip border border-line bg-surface text-muted hover:text-text py-[0.4rem] px-[0.9rem] rounded-[0.6rem] text-[13px] cursor-pointer font-family-inherit transition-colors flex items-center gap-[0.35rem]" data-platform={p}>
           {p} <span class="cmd-chip__count text-[11px] opacity-70">{byPlatform.get(p)!.length}</span>
         </button>
       ))}
@@ -52,23 +52,23 @@ const total = withCommands.length;
   <section class="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
     <div class="space-y-3" id="cmd-list">
       {withCommands.map((r) => (
-        <div class="reveal cmd-row bg-white/80 border border-black/10 text-neutral-900 dark:bg-neutral-900 dark:border-white/10 dark:text-white flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 py-[0.85rem] px-[1.1rem] rounded-xl transition-colors hover:border-black/20 dark:hover:border-white/20" data-platforms={(r.compatibility || []).join(",")}>
+        <div class="reveal cmd-row bg-surface border border-line text-text flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 py-[0.85rem] px-[1.1rem] rounded-xl transition-colors hover:border-accent/50" data-platforms={(r.compatibility || []).join(",")}>
           <div class="cmd-row__info flex items-center gap-[0.6rem] min-w-0">
             <a
               href={r.type === "tool" ? r.sourceUrl : `${import.meta.env.BASE_URL}${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`}
-              class="cmd-row__title text-sm font-medium whitespace-nowrap overflow-hidden text-ellipsis hover:text-amber-600 dark:hover:text-amber-400"
+              class="cmd-row__title text-sm font-medium whitespace-nowrap overflow-hidden text-ellipsis hover:text-accent"
               target={r.type === "tool" ? "_blank" : undefined}
               rel={r.type === "tool" ? "noopener noreferrer" : undefined}
             >
               {r.title}
             </a>
-            <span class="cmd-row__type font-mono text-[10px] uppercase tracking-[0.05em] text-neutral-500 dark:text-neutral-400 shrink-0">{r.type}</span>
+            <span class="cmd-row__type font-mono text-[10px] uppercase tracking-[0.05em] text-faint shrink-0">{r.type}</span>
           </div>
           <div class="cmd-row__code flex items-center gap-[0.6rem] shrink-0 justify-between sm:justify-start">
-            <code class="cmd-row__cmd bg-[#f4f1ea] border border-black/10 text-neutral-800 dark:bg-neutral-950 dark:border-white/10 dark:text-neutral-200 font-mono text-xs py-[0.3rem] px-[0.6rem] rounded-[0.4rem] max-w-96 overflow-hidden text-ellipsis whitespace-nowrap">{r.installCommand}</code>
+            <code class="cmd-row__cmd bg-surface2 border border-line text-text font-mono text-xs py-[0.3rem] px-[0.6rem] rounded-[0.4rem] max-w-96 overflow-hidden text-ellipsis whitespace-nowrap">{r.installCommand}</code>
             <button
               type="button"
-              class="cmd-row__copy bg-white hover:bg-neutral-100 text-neutral-800 border border-black/15 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-200 dark:border-white/15 py-[0.3rem] px-[0.7rem] rounded-[0.5rem] text-xs cursor-pointer font-family-inherit transition-colors shrink-0"
+              class="cmd-row__copy bg-surface2 hover:border-accent text-text border border-line py-[0.3rem] px-[0.7rem] rounded-[0.5rem] text-xs cursor-pointer font-family-inherit transition-colors shrink-0"
               data-copy={r.installCommand}
               aria-label="Copy install"
             >
@@ -82,13 +82,13 @@ const total = withCommands.length;
 </BaseLayout>
 
 <style>
-  /* Active chip state — amber highlight in both themes.
-     !important overrides the inactive dark:bg-neutral-900 etc. when
-     the chip is toggled active via JS, ensuring the amber always wins. */
+  /* Active chip state — accent highlight in both themes.
+     !important overrides the inactive border-line etc. when
+     the chip is toggled active via JS, ensuring the accent always wins. */
   .cmd-chip--active {
-    background-color: #fcd34d !important;
-    color: #0c0a08 !important;
-    border-color: rgba(251, 191, 36, 0.5) !important;
+    background-color: var(--c-accent) !important;
+    color: #15120e !important;
+    border-color: var(--c-accent) !important;
     font-weight: 600 !important;
   }
 </style>

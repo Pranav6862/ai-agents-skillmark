@@ -73,6 +73,7 @@ html[data-theme="paper"] {
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -81,7 +82,8 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
+  text-wrap: pretty;
 }
 
 ::selection {
@@ -240,6 +242,36 @@ body {
   transform: scaleY(1);
 }
 
+/* Heading sweep — entrance animation on primary page headings */
+.js .heading-sweep {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .heading-sweep.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .heading-sweep {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Empty state — used on topic/platform pages with no resources */
+.empty {
+  border: 1px dashed var(--c-line);
+  border-radius: 0.75rem;
+  background: var(--c-surface);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--c-muted);
+}
+
 /* Marquee for ticker */
 @keyframes marquee {
   from { transform: translateX(0); }
@@ -256,6 +288,7 @@ body {
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.02;
+  text-wrap: balance;
 }
 
 .mono-label {
@@ -481,7 +514,13 @@ html[data-intro="off"] #intro-overlay {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .clip-reveal, .genie { transition: none; opacity: 1; transform: none; clip-path: none; }
+  .reveal, .clip-reveal, .genie, .heading-sweep, .sm-cascade, .sm-scale-up, .sm-slide-in, .sm-glow {
+    transition: none;
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
   .fade-up { animation: none; }
   .marquee-track { animation: none; }
 }
@@ -897,4 +936,53 @@ html[data-theme="ink"] .copy-sticky {
   [data-search-results]:not(.hidden) button[data-hit] {
     transition: none;
   }
+}
+
+/* ---------- External link indicator ----------
+   CSS-driven ↗ on target="_blank" links. Visual cue that the
+   link leaves the site. No JS, no per-link markup changes. */
+a[target="_blank"]::after {
+  content: "↗";
+  margin-left: 0.25rem;
+  font-size: 0.72em;
+  line-height: 1;
+  opacity: 0.6;
+  text-decoration: none;
+}
+
+/* ---------- Print stylesheet ----------
+   Render pages cleanly when printing. Backgrounds → white,
+   no-print elements hidden, print-only elements revealed. */
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: underline !important;
+  }
+  a[target="_blank"]::after {
+    content: "";
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Suppress external-link ↗ where a manual indicator already exists
+   (e.g. buttons that already have their own affordance). */
+.no-after {
+  --after-suppress: 1;
+}
+.no-after::after {
+  content: none !important;
 }
