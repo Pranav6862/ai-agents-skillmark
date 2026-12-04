@@ -57,7 +57,7 @@ src/
 │   ├── ResourceDetail.astro # Skill/resource detail page
 │   └── ...
 ├── data/              # All content data (source of truth)
-│   ├── resources.json      # 64 resources + collections + guides
+│   ├── resources.json      # Resource library + collections + guides
 │   ├── resources.ts        # TypeScript re-export
 │   ├── briefings.json      # News digest items
 │   ├── blog.json           # Blog posts

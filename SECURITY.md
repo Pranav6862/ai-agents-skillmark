@@ -22,8 +22,9 @@ Agent Skillmark is a static site. The public site:
 ## Secrets
 
 No API keys, database credentials, or auth secrets are committed to the
-repository. Secrets stay in gitignored `.env` files. Only `.env.example`
-is shipped to document required variables.
+repository. This is a static site with no server-side secrets. If you add
+environment-specific configuration in the future, keep secrets in gitignored
+`.env` files and never commit them.
 
 ## Before deployment
 
