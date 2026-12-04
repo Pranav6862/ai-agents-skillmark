@@ -29,6 +29,14 @@ wasm-particles/target/
 # Private curator tool (local-only, not for production)
 curator/
 
+# Internal development reports (local-only, not for public)
+.internal-docs/
+LIBRARY_EXPANSION_REPORT.md
+SKILL_DETAIL_UX_FIX_REPORT.md
+
+# Experimental screenshots and test artifacts
+experiments/
+
 # Logs
 *.log
 npm-debug.log*
