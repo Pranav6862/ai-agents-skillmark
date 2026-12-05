@@ -17,13 +17,52 @@ const featuredCollections = collections.slice(0, 3);
 const routeFor = (r: (typeof resources)[number]) =>
   r.type === "tool" ? r.sourceUrl : `${import.meta.env.BASE_URL}/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
 
-const chips = [
-  { href: import.meta.env.BASE_URL + "/ui-ux", label: "UI/UX" },
-  { href: import.meta.env.BASE_URL + "/skills", label: "Claude Skills" },
-  { href: import.meta.env.BASE_URL + "/prompts", label: "Prompts" },
-  { href: import.meta.env.BASE_URL + "/repos", label: "GitHub" },
-  { href: import.meta.env.BASE_URL + "/mcp", label: "MCP" },
-  { href: import.meta.env.BASE_URL + "/skills/frontend-design", label: "Frontend design" },
+// Dynamic statistics — derived from the actual source of truth (resources.json).
+// Verified resources: live entries (not draft/pending/archived) that have a
+// real source URL. No hardcoded counts; stays accurate as data changes.
+const verifiedResources = resources.filter(
+  (r) =>
+    r.status &&
+    r.status !== "draft" &&
+    r.status !== "pending" &&
+    r.status !== "archived" &&
+    r.sourceUrl &&
+    r.sourceUrl.trim(),
+).length;
+
+// Curated collections: every published collection in the data.
+const curatedCollections = collections.length;
+
+// Interactive workbenches: real, functional workbenches with both variables
+// and a non-empty body — placeholders are excluded.
+const interactiveWorkbenches = resources.filter(
+  (r) =>
+    r.workbench &&
+    r.workbench.variables &&
+    r.workbench.body &&
+    r.workbench.body.trim(),
+).length;
+
+// Accounts required: the site is a static SSG with localStorage-only state
+// (bookmarks, recently-viewed). There is no authentication or account system,
+// so visitors can use every resource and workbench with zero accounts.
+const accountsRequired = 0;
+
+const stats = [
+  { value: verifiedResources, label: "resources verified" },
+  { value: curatedCollections, label: "curated collections" },
+  { value: interactiveWorkbenches, label: "interactive workbenches" },
+  { value: accountsRequired, label: "accounts required" },
+];
+
+// Quick actions — task-based discovery; each maps to a real route.
+const quickActions = [
+  { label: "Build a better website", href: `${import.meta.env.BASE_URL}/ui-ux` },
+  { label: "Improve an interface", href: `${import.meta.env.BASE_URL}/ui-ux` },
+  { label: "Install a skill", href: `${import.meta.env.BASE_URL}/skills` },
+  { label: "Set up MCP servers", href: `${import.meta.env.BASE_URL}/mcp` },
+  { label: "Write better prompts", href: `${import.meta.env.BASE_URL}/prompts` },
+  { label: "Explore open source", href: `${import.meta.env.BASE_URL}/repos` },
 ];
 ---
 
@@ -37,9 +76,9 @@ const chips = [
   <!-- Hero -->
   <section class="relative mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 sm:pt-16">
     <div class="mx-auto max-w-3xl text-center">
-      <div class="mono-label fade-up">Curated · Verified · Account-free</div>
+      <div class="mono-label fade-up">A CURATED INDEX OF AGENT RESOURCES</div>
       <h1 class="display fade-up mt-3 text-[2.6rem] leading-[1.05] sm:text-5xl" style="animation-delay:60ms">
-        Find the right AI skill for the work you're actually doing.
+        Find the right tool for the work you're actually doing.
       </h1>
       <p class="fade-up mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg" style="animation-delay:120ms">
         A carefully maintained library of skills, prompts, UI/UX resources and
@@ -49,35 +88,34 @@ const chips = [
       <div class="fade-up mx-auto mt-6 max-w-xl" style="animation-delay:180ms">
         <SearchBar resources={resources} placeholder="Search UI skills, prompts, GitHub repos…" />
       </div>
-      <div class="fade-up mt-4 flex flex-wrap items-center justify-center gap-2" style="animation-delay:240ms">
-        {chips.map((c) => (
-          <a
-            href={c.href}
-            class="group flex items-center gap-1 rounded-full border border-line bg-surface px-4 py-2 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
-          >
-            {c.label}
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
-              <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-        ))}
-      </div>
-      <div class="fade-up mt-5 flex flex-wrap items-center justify-center gap-3" style="animation-delay:300ms">
-        <a
-          href={import.meta.env.BASE_URL + "/skills"}
-          class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95"
-        >
-          Browse all skills
-          <span aria-hidden="true">→</span>
-        </a>
-        <a
-          href={import.meta.env.BASE_URL + "/collections"}
-          class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
-        >
-          Explore collections
-        </a>
-      </div>
     </div>
+  </section>
+
+  <!-- Statistics strip — dynamic counts from the actual data -->
+  <section class="max-w-7xl mx-auto px-6 border-y border-black/10 dark:border-white/10 py-5">
+    <div class="reveal flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-center sm:gap-x-12">
+      {stats.map((s) => (
+        <div class="flex items-baseline gap-1.5">
+          <span class="display text-2xl text-text">{s.value}</span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-faint">{s.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Quick actions — task-based discovery pills -->
+  <section class="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center justify-center gap-2.5">
+    {quickActions.map((a) => (
+      <a
+        href={a.href}
+        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium bg-white/80 hover:bg-white text-neutral-800 border border-black/10 hover:border-black/25 shadow-xs transition-all cursor-pointer dark:bg-white/5 dark:hover:bg-white/10 dark:text-neutral-200 dark:border-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        {a.label}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    ))}
   </section>
 
   <div class="hairline mx-auto max-w-6xl" />
