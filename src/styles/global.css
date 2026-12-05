@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Map Tailwind's `dark:` variant to the project's data-theme="ink" theme.
+   The site uses a custom ink/paper theme toggle (data-theme attribute),
+   not prefers-color-scheme. No other dark: classes exist in the project,
+   so this only affects the header active-state overrides. */
+@custom-variant dark (&:where([data-theme="ink"], [data-theme="ink"] *));
+
 /* ============================================================
    Agent Skillmark design system
    Two themes: "ink" (default, warm near-black) and "paper".
