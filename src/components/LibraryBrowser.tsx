@@ -216,7 +216,7 @@ export default function LibraryBrowser({
 
       {/* Empty state */}
       {list.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-line py-20 text-center">
+        <div className="border border-dashed border-line py-20 text-center">
           <p className="text-muted">
             {hasQuery
               ? "No resources match your search."
@@ -234,7 +234,7 @@ export default function LibraryBrowser({
           </button>
         </div>
       ) : (
-        <div className="grid scroll-mt-28 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-3 sm-cascade" id="library-grid">
+        <div className="grid scroll-mt-28 items-stretch gap-px sm:grid-cols-2 xl:grid-cols-3 sm-cascade" id="library-grid">
           {list.map((r, i) => (
             <a
               key={r.id}
@@ -242,49 +242,31 @@ export default function LibraryBrowser({
               href={routeFor(r)}
               target={r.type === "tool" ? "_blank" : undefined}
               rel={r.type === "tool" ? "noopener noreferrer" : undefined}
-              className="group flex h-full min-w-0 flex-col rounded-2xl border border-line bg-surface p-5 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="group flex h-full min-w-0 flex-col border border-line bg-surface p-5 transition-[border-color] hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {/* A. Top — Repository identity */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="mono-label">{typeLabel(r.type)}</span>
-                <span className="mono-label text-faint">
-                  {verificationLabel(r.verification)}
-                </span>
+              {/* Top: resource identifier (mono, technical) + verification */}
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-faint">{r.type}</span>
+                <span className="font-mono text-[10px] text-faint">{verificationLabel(r.verification)}</span>
               </div>
-              <h3 className="display mt-2 text-lg leading-snug text-text break-words">
+              <h3 className="display mt-1.5 text-lg leading-snug text-text break-words">
                 {r.title}
               </h3>
 
-              {/* B. Middle — Description & tags */}
-              <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
+              {/* Description */}
+              <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
                 {r.description}
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {r.compatibility.slice(0, 3).map((c) => (
-                  <span
-                    key={c}
-                    className="rounded-full border border-line px-3 py-1 text-xs text-muted"
-                  >
-                    {c}
-                  </span>
-                ))}
-              </div>
 
-              {/* C. Bottom — Metadata with divider */}
-              <div className="mt-4 flex items-center border-t border-line pt-3">
+              {/* Bottom: compatibility as text line + type-specific priority */}
+              <div className="mt-3 flex items-center justify-between border-t border-line pt-2.5">
+                <span className="font-mono text-[10px] text-faint">{r.compatibility.slice(0, 3).join(" · ")}</span>
                 {r.stars ? (
-                  <span className="flex items-center gap-1 text-xs text-faint">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
-                    {formatStars(r.stars)}
-                  </span>
+                  <span className="font-mono text-[10px] text-accent">★ {formatStars(r.stars)}</span>
+                ) : r.type === "prompt" && r.workbench ? (
+                  <span className="font-mono text-[10px] text-accent">{Object.keys(r.workbench.variables ?? {}).length} vars</span>
+                ) : r.type === "mcp" && r.installCommand ? (
+                  <span className="font-mono text-[10px] text-accent">install</span>
                 ) : null}
               </div>
             </a>
@@ -295,7 +277,7 @@ export default function LibraryBrowser({
   );
 }
 
-// Category pill component — reusable, accessible
+// Category button — reusable, accessible
 function CategoryPill({
   active,
   onClick,
@@ -310,10 +292,10 @@ function CategoryPill({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+      className={`rounded-md border px-3 py-1.5 text-xs transition-colors ${
         active
-          ? "bg-accent text-[#15120e] border border-accent"
-          : "border border-line text-muted hover:text-text"
+          ? "border-line bg-surface font-medium text-text"
+          : "border-line text-muted hover:text-text"
       }`}
     >
       {children}

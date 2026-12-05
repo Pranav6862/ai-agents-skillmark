@@ -6,8 +6,6 @@ import BookmarkButton from "./BookmarkButton.tsx";
 import AdSlot from "./AdSlot.astro";
 import {
   formatStars,
-  slugify,
-  toYamlString,
   typeLabel,
   verificationLabel,
 } from "../lib/utils";
@@ -20,7 +18,7 @@ interface Props {
   formats?: string[];
   children?: any;
 }
-const { resource: r, breadcrumbLabel, formats = ["ready", "skillmd", "install", "md"], children } = Astro.props;
+const { resource: r, breadcrumbLabel, formats = ["preview", "skillmd", "install"], children } = Astro.props;
 
 const related = resources
   .filter((x) => x.related.includes(r.id) || r.related.includes(x.id))
@@ -48,13 +46,6 @@ function licenseUrl(sourceUrl: string): string {
 }
 
 const licenseHref = licenseUrl(r.sourceUrl);
-
-// Build the complete SKILL.md server-side so the sticky copy bar can copy it
-// in one click without needing to scroll to the Workbench.
-const skillMd =
-  r.workbench && isSkill
-    ? `---\nname: ${slugify(r.slug)}\ndescription: ${toYamlString(r.description)}\n---\n\n${r.workbench.body}\n`
-    : "";
 ---
 
 <BaseLayout
@@ -64,7 +55,7 @@ const skillMd =
   resources={resources}
 >
   <div class="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
-    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-faint">
       <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>
       <span> / </span>
       <a href={routeMap[r.type] ? routeMap[r.type].split("/").slice(0, 2).join("/") : import.meta.env.BASE_URL + "/"} class="hover:text-text">
@@ -74,11 +65,7 @@ const skillMd =
       <span class="text-muted">{r.title}</span>
     </nav>
 
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="mono-label">{typeLabel(r.type)}</span>
-      <span class="mono-label text-faint">·</span>
-      <span class="mono-label text-faint">{r.category}</span>
-    </div>
+    <p class="section-kicker">{typeLabel(r.type)} · {r.category}</p>
 
     <h1 class="display mt-3 text-4xl sm:text-5xl">{r.title}</h1>
     <p class="mt-4 text-lg leading-relaxed text-muted">{r.description}</p>
@@ -88,7 +75,7 @@ const skillMd =
         href={r.sourceUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95 no-after"
+        class="inline-flex items-center gap-2 rounded-md border border-line px-4 py-2.5 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent no-after"
       >
         Open original source
       </a>
@@ -97,11 +84,11 @@ const skillMd =
 
     <!-- Install section: CLI one-liner + manual setup, our own pattern -->
     {r.installCommand && (
-      <section class="mt-8 scroll-mt-24 sm-scale-up" id="install">
-        <div class="mono-label mb-3">Installation</div>
+      <section class="mt-10 scroll-mt-24 sm-scale-up" id="install">
+        <p class="section-kicker mb-3">Installation</p>
         <h2 class="display text-2xl sm:text-3xl">Get this skill</h2>
 
-        <div class="mt-5 inline-flex gap-1 rounded-lg border border-line bg-surface p-1">
+        <div class="mt-5 inline-flex gap-1 rounded-md border border-line bg-surface p-1">
           <button
             type="button"
             class="install-tab install-tab--active"
@@ -158,58 +145,18 @@ const skillMd =
       </section>
     )}
 
-    <!-- Sticky copy bar: always-visible, one-click copy for skills -->
-    {isSkill && skillMd && (
-      <>
-        <div
-          id="skillmark-copy-data"
-          type="application/json"
-          style="display:none"
-          aria-hidden="true"
-        >{JSON.stringify({ skillMd, install: r.installCommand || "" })}</div>
-        <div
-          class="copy-sticky"
-          role="region"
-          aria-label="Copy skill"
-        >
-          <div class="copy-sticky__inner">
-            <button
-              type="button"
-              class="copy-sticky__btn copy-sticky__btn--primary"
-              data-copy="skillmd"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="11" height="11" rx="2" />
-                <path d="M5 15V5a2 2 0 0 1 2-2h10" />
-              </svg>
-              <span class="copy-sticky__btn-text">Copy skill</span>
-            </button>
-            {r.installCommand && (
-              <button
-                type="button"
-                class="copy-sticky__btn"
-                data-copy="install"
-              >
-                <span class="copy-sticky__btn-text">Copy install</span>
-              </button>
-            )}
-          </div>
-        </div>
-      </>
-    )}
-
     <!-- Meta grid -->
     <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-4 border-y border-line py-6 sm:grid-cols-3">
       <div>
-        <dt class="mono-label">Verification</dt>
+        <dt class="section-kicker">Verification</dt>
         <dd class="mt-1 text-sm text-text">{verificationLabel(r.verification)}</dd>
       </div>
       <div>
-        <dt class="mono-label">Author</dt>
+        <dt class="section-kicker">Author</dt>
         <dd class="mt-1 text-sm text-text">{r.author}</dd>
       </div>
       <div>
-        <dt class="mono-label">License / Pricing</dt>
+        <dt class="section-kicker">License / Pricing</dt>
         <dd class="mt-1 text-sm text-text">
           {licenseHref ? (
             <a href={licenseHref} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
@@ -221,22 +168,22 @@ const skillMd =
         </dd>
       </div>
       <div>
-        <dt class="mono-label">Compatibility</dt>
+        <dt class="section-kicker">Compatibility</dt>
         <dd class="mt-1 text-sm text-text">{r.compatibility.join(", ") || "—"}</dd>
       </div>
       <div>
-        <dt class="mono-label">Added</dt>
+        <dt class="section-kicker">Added</dt>
         <dd class="mt-1 text-sm text-text">{r.added}</dd>
       </div>
       {r.stars ? (
         <div>
-          <dt class="mono-label">GitHub stars</dt>
+          <dt class="section-kicker">GitHub stars</dt>
           <dd class="mt-1 text-sm text-text">★ {formatStars(r.stars)}</dd>
         </div>
       ) : null}
       {r.language ? (
         <div>
-          <dt class="mono-label">Language</dt>
+          <dt class="section-kicker">Language</dt>
           <dd class="mt-1 text-sm text-text">{r.language}</dd>
         </div>
       ) : null}
@@ -246,15 +193,14 @@ const skillMd =
     {isSkill && r.workbench && (
       <section class="mt-10 scroll-mt-24">
         <Workbench
-          client:visible
+          client:load
           slug={r.slug}
           body={r.workbench.body}
           variables={r.workbench.variables}
           skillName={r.title}
           skillDescription={r.description}
           installGuide={r.installGuide}
-          installCommand={r.installCommand}
-          formats={["skillmd", "ready", "install", "md"]}
+          formats={["preview", "skillmd"]}
         />
       </section>
     )}
@@ -263,9 +209,9 @@ const skillMd =
 
     <!-- For non-skills: Workbench appears after children -->
     {!isSkill && r.workbench && (
-      <section class="mt-12 scroll-mt-24">
+      <section class="mt-14 scroll-mt-24">
         <div class="mb-5">
-          <div class="mono-label mb-2">Interactive</div>
+          <p class="section-kicker mb-2">Interactive</p>
           <h2 class="display text-2xl sm:text-3xl">Workbench</h2>
           <p class="mt-2 max-w-2xl text-sm text-muted">
             Fill the variables, preview the result, then copy it or export a
@@ -274,82 +220,28 @@ const skillMd =
           </p>
         </div>
         <Workbench
-          client:visible
+          client:load
           slug={r.slug}
           body={r.workbench.body}
           variables={r.workbench.variables}
           skillName={r.title}
           skillDescription={r.description}
           installGuide={r.installGuide}
-          installCommand={r.installCommand}
-          formats={r.type === "prompt" ? formats : ["ready", "install"]}
+          formats={r.type === "prompt" ? formats : ["preview", "install"]}
         />
       </section>
     )}
 
     <!-- Install guide (for resources without a workbench) -->
     {r.installGuide && !r.workbench && (
-      <section class="mt-12 scroll-mt-24">
+      <section class="mt-14 scroll-mt-24">
         <div class="mb-4">
-          <div class="mono-label mb-2">Setup</div>
+          <p class="section-kicker mb-2">Setup</p>
           <h2 class="display text-2xl sm:text-3xl">Installation</h2>
         </div>
-        <pre class="overflow-auto rounded-2xl border border-line bg-surface p-5 font-mono text-[12.5px] leading-relaxed text-text"><code>{r.installGuide}</code></pre>
+        <pre class="overflow-auto rounded-lg border border-line bg-surface p-5 font-mono text-[12.5px] leading-relaxed text-text"><code>{r.installGuide}</code></pre>
       </section>
     )}
-
-    <!-- Sticky copy bar: one-click copy, always visible -->
-    <script>
-      (function () {
-        var dataEl = document.getElementById("skillmark-copy-data");
-        if (!dataEl) return;
-        var data;
-        try {
-          data = JSON.parse(dataEl.textContent);
-        } catch (e) {
-          return;
-        }
-        var btns = document.querySelectorAll(".copy-sticky__btn[data-copy]");
-        btns.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var which = btn.getAttribute("data-copy");
-            var text = which === "install" ? data.install : data.skillMd;
-            if (!text) return;
-            var done = function () {
-              var label = btn.querySelector(".copy-sticky__btn-text");
-              var orig = label ? label.textContent : "";
-              if (label) label.textContent = "Copied ✓";
-              btn.classList.add("is-copied");
-              setTimeout(function () {
-                if (label) label.textContent = orig;
-                btn.classList.remove("is-copied");
-              }, 1500);
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(text).then(done).catch(function () {
-                fallbackCopy(text, done);
-              });
-            } else {
-              fallbackCopy(text, done);
-            }
-          });
-        });
-      });
-
-      function fallbackCopy(text, done) {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-          done && done();
-        } catch (e) {}
-        ta.remove();
-      }
-    </script>
 
     <!-- Track for "since your last visit" (local only) -->
     <script>
@@ -371,11 +263,11 @@ const skillMd =
       <section class="mt-16">
         <div class="flex items-end justify-between">
           <div>
-            <div class="mono-label mb-2">Keep exploring</div>
+            <p class="section-kicker mb-2">Keep exploring</p>
             <h2 class="display text-2xl sm:text-3xl">Related</h2>
           </div>
         </div>
-        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <div class="mt-6 grid gap-px sm:grid-cols-3">
           {related.map((x) => (
             <div>
               <ResourceCard
