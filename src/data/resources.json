@@ -2973,7 +2973,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Collaborative document editing and co-authoring",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/doc-coauthoring",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -2997,16 +2997,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill doc-coauthoring"
     },
     {
       "id": "skill-anthropics-pptx",
@@ -3016,7 +3019,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Create, edit, and analyze PowerPoint presentations",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/pptx",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3040,16 +3043,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill pptx"
     },
     {
       "id": "skill-anthropics-xlsx",
@@ -3059,7 +3065,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Create, edit, and analyze Excel spreadsheets",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/xlsx",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3083,16 +3089,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill xlsx"
     },
     {
       "id": "skill-anthropics-algorithmic-art",
@@ -3102,7 +3111,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Create generative art using p5.js with seeded randomness",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/algorithmic-art",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3126,16 +3135,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill algorithmic-art"
     },
     {
       "id": "skill-anthropics-canvas-design",
@@ -3145,7 +3157,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Design visual art in PNG and PDF formats",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/canvas-design",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3169,16 +3181,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill canvas-design"
     },
     {
       "id": "skill-anthropics-slack-gif-creator",
@@ -3188,7 +3203,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Create animated GIFs optimized for Slack size constraints",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/slack-gif-creator",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3212,16 +3227,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill slack-gif-creator"
     },
     {
       "id": "skill-anthropics-theme-factory",
@@ -3231,7 +3249,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Style artifacts with professional themes or generate custom themes",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/theme-factory",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3255,16 +3273,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill theme-factory"
     },
     {
       "id": "skill-anthropics-web-artifacts-builder",
@@ -3274,7 +3295,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Build complex claude.ai HTML artifacts with React and Tailwind",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/web-artifacts-builder",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3298,16 +3319,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill web-artifacts-builder"
     },
     {
       "id": "skill-anthropics-webapp-testing",
@@ -3317,7 +3341,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Test local web applications using Playwright",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/webapp-testing",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3341,16 +3365,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill webapp-testing"
     },
     {
       "id": "skill-anthropics-brand-guidelines",
@@ -3360,7 +3387,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Apply Anthropic's brand colors and typography to artifacts",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/brand-guidelines",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3384,16 +3411,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill brand-guidelines"
     },
     {
       "id": "skill-anthropics-internal-comms",
@@ -3403,7 +3433,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Write status reports, newsletters, and FAQs",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/internal-comms",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3427,16 +3457,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill internal-comms"
     },
     {
       "id": "skill-anthropics-template",
@@ -3446,7 +3479,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Basic template for creating new skills",
-      "sourceUrl": "https://officialskills.sh/anthropics/skills/template",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
       "platform": "Multi-platform",
@@ -3470,16 +3503,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill template"
     },
     {
       "id": "skill-angular-angular-developer",
@@ -3513,16 +3549,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/angular/skills --skill angular-developer"
     },
     {
       "id": "skill-angular-angular-new-app",
@@ -3556,16 +3595,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/angular/skills --skill angular-new-app"
     },
     {
       "id": "skill-stripe-stripe-best-practices",
@@ -3575,7 +3617,7 @@
       "category": "Developer",
       "subcategory": "Payments",
       "description": "Best practices for building Stripe integrations",
-      "sourceUrl": "https://officialskills.sh/stripe/skills/stripe-best-practices",
+      "sourceUrl": "https://github.com/stripe/ai",
       "author": "stripe",
       "authorUrl": "https://github.com/stripe",
       "platform": "Multi-platform",
@@ -3599,16 +3641,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/stripe/ai --skill stripe-best-practices"
     },
     {
       "id": "skill-stripe-upgrade-stripe",
@@ -3618,7 +3663,7 @@
       "category": "Developer",
       "subcategory": "Payments",
       "description": "Upgrade Stripe SDK and API versions",
-      "sourceUrl": "https://officialskills.sh/stripe/skills/upgrade-stripe",
+      "sourceUrl": "https://github.com/stripe/ai",
       "author": "stripe",
       "authorUrl": "https://github.com/stripe",
       "platform": "Multi-platform",
@@ -3642,16 +3687,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/stripe/ai --skill upgrade-stripe"
     },
     {
       "id": "skill-callstackincubator-react-native-best-practices",
@@ -3661,7 +3709,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "Performance optimization for React Native apps from Callstack",
-      "sourceUrl": "https://officialskills.sh/callstackincubator/skills/react-native-best-practices",
+      "sourceUrl": "https://github.com/callstackincubator/agent-skills",
       "author": "callstackincubator",
       "authorUrl": "https://github.com/callstackincubator",
       "platform": "Multi-platform",
@@ -3685,16 +3733,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/callstackincubator/agent-skills --skill react-native-best-practices"
     },
     {
       "id": "skill-callstackincubator-github",
@@ -3704,7 +3755,7 @@
       "category": "Developer",
       "subcategory": "Mobile",
       "description": "GitHub workflow patterns for PRs, code review, branching",
-      "sourceUrl": "https://officialskills.sh/callstackincubator/skills/github",
+      "sourceUrl": "https://github.com/callstackincubator/agent-skills",
       "author": "callstackincubator",
       "authorUrl": "https://github.com/callstackincubator",
       "platform": "Multi-platform",
@@ -3728,16 +3779,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/callstackincubator/agent-skills --skill github-actions"
     },
     {
       "id": "skill-callstackincubator-upgrading-react-native",
@@ -3747,7 +3801,7 @@
       "category": "Developer",
       "subcategory": "Mobile",
       "description": "React Native upgrade workflow: templates, dependencies, and common pitfalls",
-      "sourceUrl": "https://officialskills.sh/callstackincubator/skills/upgrading-react-native",
+      "sourceUrl": "https://github.com/callstackincubator/agent-skills",
       "author": "callstackincubator",
       "authorUrl": "https://github.com/callstackincubator",
       "platform": "Multi-platform",
@@ -3771,16 +3825,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/callstackincubator/agent-skills --skill upgrading-react-native"
     },
     {
       "id": "skill-vercel-labs-next-best-practices",
@@ -3790,7 +3847,7 @@
       "category": "Developer",
       "subcategory": "Frontend",
       "description": "Next.js best practices and recommended patterns",
-      "sourceUrl": "https://officialskills.sh/vercel-labs/skills/next-best-practices",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
       "author": "vercel-labs",
       "authorUrl": "https://github.com/vercel-labs",
       "platform": "Multi-platform",
@@ -3814,16 +3871,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill next-best-practices"
     },
     {
       "id": "skill-vercel-labs-next-cache-components",
@@ -3833,7 +3893,7 @@
       "category": "Developer",
       "subcategory": "Frontend",
       "description": "Caching strategies and cache-aware components in Next.js",
-      "sourceUrl": "https://officialskills.sh/vercel-labs/skills/next-cache-components",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
       "author": "vercel-labs",
       "authorUrl": "https://github.com/vercel-labs",
       "platform": "Multi-platform",
@@ -3857,16 +3917,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill next-cache-components"
     },
     {
       "id": "skill-vercel-labs-next-upgrade",
@@ -3876,7 +3939,7 @@
       "category": "Developer",
       "subcategory": "Frontend",
       "description": "Upgrade Next.js projects to newer versions",
-      "sourceUrl": "https://officialskills.sh/vercel-labs/skills/next-upgrade",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
       "author": "vercel-labs",
       "authorUrl": "https://github.com/vercel-labs",
       "platform": "Multi-platform",
@@ -3900,16 +3963,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill next-upgrade"
     },
     {
       "id": "skill-vercel-labs-composition-patterns",
@@ -3943,16 +4009,18 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill composition-patterns"
     },
     {
       "id": "skill-vercel-labs-deploy-to-vercel",
@@ -3986,16 +4054,18 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill deploy-to-vercel"
     },
     {
       "id": "skill-vercel-labs-react-best-practices",
@@ -4029,16 +4099,18 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill react-best-practices"
     },
     {
       "id": "skill-vercel-labs-react-view-transitions",
@@ -4072,16 +4144,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill react-view-transitions"
     },
     {
       "id": "skill-vercel-labs-vercel-cli-with-tokens",
@@ -4115,16 +4190,18 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-cli-with-tokens"
     },
     {
       "id": "skill-vercel-labs-vercel-optimize",
@@ -4158,16 +4235,18 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-optimize"
     },
     {
       "id": "skill-vercel-labs-web-design-guidelines",
@@ -4201,16 +4280,18 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines"
     },
     {
       "id": "skill-vercel-labs-writing-guidelines",
@@ -4244,16 +4325,18 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill writing-guidelines"
     },
     {
       "id": "skill-cloudflare-agents-sdk",
@@ -4263,7 +4346,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Build stateful AI agents with scheduling, RPC, and MCP servers",
-      "sourceUrl": "https://officialskills.sh/cloudflare/skills/agents-sdk",
+      "sourceUrl": "https://github.com/cloudflare/skills",
       "author": "cloudflare",
       "authorUrl": "https://github.com/cloudflare",
       "platform": "Multi-platform",
@@ -4287,16 +4370,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill agents-sdk"
     },
     {
       "id": "skill-cloudflare-cloudflare",
@@ -4306,7 +4392,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Comprehensive Cloudflare platform skill covering Workers, Pages, storage, AI, networking, security, and IaC",
-      "sourceUrl": "https://officialskills.sh/cloudflare/skills/cloudflare",
+      "sourceUrl": "https://github.com/cloudflare/skills",
       "author": "cloudflare",
       "authorUrl": "https://github.com/cloudflare",
       "platform": "Multi-platform",
@@ -4330,16 +4416,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill cloudflare"
     },
     {
       "id": "skill-cloudflare-cloudflare-email-service",
@@ -4349,7 +4438,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Send transactional email and route inbound mail with Cloudflare Email Sending and Email Routing",
-      "sourceUrl": "https://officialskills.sh/cloudflare/skills/cloudflare-email-service",
+      "sourceUrl": "https://github.com/cloudflare/skills",
       "author": "cloudflare",
       "authorUrl": "https://github.com/cloudflare",
       "platform": "Multi-platform",
@@ -4373,16 +4462,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill cloudflare-email-service"
     },
     {
       "id": "skill-cloudflare-durable-objects",
@@ -4392,7 +4484,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Stateful coordination with RPC, SQLite, and WebSockets",
-      "sourceUrl": "https://officialskills.sh/cloudflare/skills/durable-objects",
+      "sourceUrl": "https://github.com/cloudflare/skills",
       "author": "cloudflare",
       "authorUrl": "https://github.com/cloudflare",
       "platform": "Multi-platform",
@@ -4416,16 +4508,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill durable-objects"
     },
     {
       "id": "skill-cloudflare-sandbox-sdk",
@@ -4435,7 +4530,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Build sandboxed applications for secure, isolated code execution on Workers",
-      "sourceUrl": "https://officialskills.sh/cloudflare/skills/sandbox-sdk",
+      "sourceUrl": "https://github.com/cloudflare/skills",
       "author": "cloudflare",
       "authorUrl": "https://github.com/cloudflare",
       "platform": "Multi-platform",
@@ -4459,16 +4554,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill sandbox-sdk"
     },
     {
       "id": "skill-cloudflare-web-perf",
@@ -4478,7 +4576,7 @@
       "category": "Design",
       "subcategory": "Cloud",
       "description": "Audit Core Web Vitals and render-blocking resources",
-      "sourceUrl": "https://officialskills.sh/cloudflare/skills/web-perf",
+      "sourceUrl": "https://github.com/cloudflare/skills",
       "author": "cloudflare",
       "authorUrl": "https://github.com/cloudflare",
       "platform": "Multi-platform",
@@ -4502,16 +4600,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill web-perf"
     },
     {
       "id": "skill-cloudflare-workers-best-practices",
@@ -4521,7 +4622,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Review and author Workers code against production best practices and wrangler.jsonc conventions",
-      "sourceUrl": "https://officialskills.sh/cloudflare/skills/workers-best-practices",
+      "sourceUrl": "https://github.com/cloudflare/skills",
       "author": "cloudflare",
       "authorUrl": "https://github.com/cloudflare",
       "platform": "Multi-platform",
@@ -4545,16 +4646,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill workers-best-practices"
     },
     {
       "id": "skill-cloudflare-wrangler",
@@ -4564,7 +4668,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Deploy and manage Workers, KV, R2, D1, Vectorize, Queues, Workflows",
-      "sourceUrl": "https://officialskills.sh/cloudflare/skills/wrangler",
+      "sourceUrl": "https://github.com/cloudflare/skills",
       "author": "cloudflare",
       "authorUrl": "https://github.com/cloudflare",
       "platform": "Multi-platform",
@@ -4588,16 +4692,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill wrangler"
     },
     {
       "id": "skill-cloudflare-security-audit-skill",
@@ -4631,16 +4738,18 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit-skill"
     },
     {
       "id": "skill-netlify-netlify-functions",
@@ -4650,7 +4759,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Build serverless API endpoints and background tasks",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-functions",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -4674,16 +4783,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-functions"
     },
     {
       "id": "skill-netlify-netlify-edge-functions",
@@ -4693,7 +4805,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Low-latency edge middleware and geolocation logic",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-edge-functions",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -4717,16 +4829,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-edge-functions"
     },
     {
       "id": "skill-netlify-netlify-blobs",
@@ -4736,7 +4851,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Key-value object storage for files and data",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-blobs",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -4760,16 +4875,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-blobs"
     },
     {
       "id": "skill-netlify-netlify-db",
@@ -4779,7 +4897,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Managed Postgres with deploy preview branching",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-db",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -4803,16 +4921,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-database"
     },
     {
       "id": "skill-netlify-netlify-image-cdn",
@@ -4822,7 +4943,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Optimize and transform images via CDN",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-image-cdn",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -4846,16 +4967,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-image-cdn"
     },
     {
       "id": "skill-netlify-netlify-forms",
@@ -4865,7 +4989,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "HTML form handling with spam filtering",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-forms",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -4889,16 +5013,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-forms"
     },
     {
       "id": "skill-netlify-netlify-frameworks",
@@ -4908,7 +5035,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Deploy web frameworks with SSR support",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-frameworks",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -4932,16 +5059,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-frameworks"
     },
     {
       "id": "skill-netlify-netlify-caching",
@@ -4951,7 +5081,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Configure CDN caching and cache purging",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-caching",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -4975,16 +5105,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-caching"
     },
     {
       "id": "skill-netlify-netlify-config",
@@ -4994,7 +5127,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Reference for netlify.toml site configuration",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-config",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -5018,16 +5151,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-config"
     },
     {
       "id": "skill-netlify-netlify-cli-and-deploy",
@@ -5037,7 +5173,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "CLI setup, local dev, and deployment workflows",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-cli-and-deploy",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -5061,16 +5197,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-cli-and-deploy"
     },
     {
       "id": "skill-netlify-netlify-deploy",
@@ -5080,7 +5219,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Automated deployment workflow for Netlify sites",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-deploy",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -5104,16 +5243,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-deploy"
     },
     {
       "id": "skill-netlify-netlify-ai-gateway",
@@ -5123,7 +5265,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Access AI models via unified gateway endpoint",
-      "sourceUrl": "https://officialskills.sh/netlify/skills/netlify-ai-gateway",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
       "author": "netlify",
       "authorUrl": "https://github.com/netlify",
       "platform": "Multi-platform",
@@ -5147,16 +5289,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-ai-gateway"
     },
     {
       "id": "skill-expo-building-native-ui",
@@ -5166,7 +5311,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "Build apps with Expo Router, styling, components, navigation, and animations",
-      "sourceUrl": "https://officialskills.sh/expo/skills/building-native-ui",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5190,16 +5335,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill building-native-ui"
     },
     {
       "id": "skill-expo-expo-api-routes",
@@ -5209,7 +5357,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "Create API routes in Expo Router with EAS Hosting",
-      "sourceUrl": "https://officialskills.sh/expo/skills/expo-api-routes",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5233,16 +5381,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-api-routes"
     },
     {
       "id": "skill-expo-expo-cicd-workflows",
@@ -5252,7 +5403,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "CI/CD workflows for Expo projects",
-      "sourceUrl": "https://officialskills.sh/expo/skills/expo-cicd-workflows",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5276,16 +5427,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-cicd-workflows"
     },
     {
       "id": "skill-expo-expo-deployment",
@@ -5295,7 +5449,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "Deploy Expo apps to production",
-      "sourceUrl": "https://officialskills.sh/expo/skills/expo-deployment",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5319,16 +5473,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-deployment"
     },
     {
       "id": "skill-expo-expo-dev-client",
@@ -5338,7 +5495,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "Build and distribute Expo dev clients locally or via TestFlight",
-      "sourceUrl": "https://officialskills.sh/expo/skills/expo-dev-client",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5362,16 +5519,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-dev-client"
     },
     {
       "id": "skill-expo-expo-tailwind-setup",
@@ -5381,7 +5541,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "Set up Tailwind CSS v4 in Expo with NativeWind v5",
-      "sourceUrl": "https://officialskills.sh/expo/skills/expo-tailwind-setup",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5405,16 +5565,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-tailwind-setup"
     },
     {
       "id": "skill-expo-expo-ui-jetpack-compose",
@@ -5424,7 +5587,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "Jetpack Compose UI components for Expo",
-      "sourceUrl": "https://officialskills.sh/expo/skills/expo-ui-jetpack-compose",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5448,16 +5611,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-ui-jetpack-compose"
     },
     {
       "id": "skill-expo-expo-ui-swift-ui",
@@ -5467,7 +5633,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "SwiftUI components for Expo",
-      "sourceUrl": "https://officialskills.sh/expo/skills/expo-ui-swift-ui",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5491,16 +5657,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-ui-swift-ui"
     },
     {
       "id": "skill-expo-native-data-fetching",
@@ -5510,7 +5679,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "Network requests, API calls, caching, and offline support",
-      "sourceUrl": "https://officialskills.sh/expo/skills/native-data-fetching",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5534,16 +5703,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill native-data-fetching"
     },
     {
       "id": "skill-expo-upgrading-expo",
@@ -5553,7 +5725,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "Upgrade Expo SDK versions",
-      "sourceUrl": "https://officialskills.sh/expo/skills/upgrading-expo",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5577,16 +5749,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill upgrading-expo"
     },
     {
       "id": "skill-expo-use-dom",
@@ -5596,7 +5771,7 @@
       "category": "Design",
       "subcategory": "Mobile",
       "description": "Run web code in a webview on native using DOM components",
-      "sourceUrl": "https://officialskills.sh/expo/skills/use-dom",
+      "sourceUrl": "https://github.com/expo/skills",
       "author": "expo",
       "authorUrl": "https://github.com/expo",
       "platform": "Multi-platform",
@@ -5620,16 +5795,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/expo/skills --skill use-dom"
     },
     {
       "id": "skill-microsoft-cloud-solution-architect",
@@ -5639,7 +5817,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Design well-architected Azure cloud systems",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/cloud-solution-architect",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -5663,16 +5841,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill cloud-solution-architect"
     },
     {
       "id": "skill-microsoft-continual-learning",
@@ -5682,7 +5863,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Continual learning patterns for Azure AI",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/continual-learning",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -5706,16 +5887,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill continual-learning"
     },
     {
       "id": "skill-microsoft-copilot-sdk",
@@ -5725,7 +5909,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Build applications powered by GitHub Copilot SDK",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/copilot-sdk",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -5749,16 +5933,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill copilot-sdk"
     },
     {
       "id": "skill-microsoft-entra-agent-id",
@@ -5768,7 +5955,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Microsoft Entra Agent ID OAuth2 identities via Graph API",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/entra-agent-id",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -5792,16 +5979,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill entra-agent-id"
     },
     {
       "id": "skill-microsoft-frontend-design-review",
@@ -5811,7 +6001,7 @@
       "category": "Design",
       "subcategory": "Cloud",
       "description": "Review and create distinctive frontend interfaces",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/frontend-design-review",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -5835,16 +6025,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill frontend-design-review"
     },
     {
       "id": "skill-microsoft-github-issue-creator",
@@ -5854,7 +6047,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Structured GitHub issue reports from notes",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/github-issue-creator",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -5878,16 +6071,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill github-issue-creator"
     },
     {
       "id": "skill-microsoft-podcast-generation",
@@ -5897,7 +6093,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "AI podcast audio with Azure OpenAI Realtime API",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/podcast-generation",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -5921,16 +6117,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill podcast-generation"
     },
     {
       "id": "skill-microsoft-azure-ai-contentsafety-ts",
@@ -5940,7 +6139,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Content safety for text and images",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-ai-contentsafety-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -5964,16 +6163,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-ai-contentsafety-ts"
     },
     {
       "id": "skill-microsoft-azure-ai-document-intelligence-ts",
@@ -5983,7 +6185,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Document text and table extraction",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-ai-document-intelligence-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6007,16 +6209,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-ai-document-intelligence-ts"
     },
     {
       "id": "skill-microsoft-azure-ai-projects-ts",
@@ -6026,7 +6231,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "AI Foundry project client and agents",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-ai-projects-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6050,16 +6255,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-ai-projects-ts"
     },
     {
       "id": "skill-microsoft-azure-ai-translation-ts",
@@ -6069,7 +6277,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Text and document translation",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-ai-translation-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6093,16 +6301,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-ai-translation-ts"
     },
     {
       "id": "skill-microsoft-azure-ai-voicelive-ts",
@@ -6112,7 +6323,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Real-time bidirectional voice AI",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-ai-voicelive-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6136,16 +6347,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-ai-voicelive-ts"
     },
     {
       "id": "skill-microsoft-azure-appconfiguration-ts",
@@ -6155,7 +6369,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "App config, feature flags, dynamic refresh",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-appconfiguration-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6179,16 +6393,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-appconfiguration-ts"
     },
     {
       "id": "skill-microsoft-azure-cosmos-ts",
@@ -6198,7 +6415,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Cosmos DB NoSQL CRUD and queries",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-cosmos-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6222,16 +6439,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-cosmos-ts"
     },
     {
       "id": "skill-microsoft-azure-eventhub-ts",
@@ -6241,7 +6461,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "High-throughput event streaming",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-eventhub-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6265,16 +6485,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-eventhub-ts"
     },
     {
       "id": "skill-microsoft-azure-identity-ts",
@@ -6284,7 +6507,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Microsoft Entra ID authentication",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-identity-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6308,16 +6531,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-identity-ts"
     },
     {
       "id": "skill-microsoft-azure-keyvault-keys-ts",
@@ -6327,7 +6553,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Cryptographic key management",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-keyvault-keys-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6351,16 +6577,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-keyvault-keys-ts"
     },
     {
       "id": "skill-microsoft-azure-keyvault-secrets-ts",
@@ -6370,7 +6599,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Secret storage and retrieval",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-keyvault-secrets-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6394,16 +6623,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-keyvault-secrets-ts"
     },
     {
       "id": "skill-microsoft-azure-microsoft-playwright-testing-ts",
@@ -6413,7 +6645,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Playwright tests at scale on Azure",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-microsoft-playwright-testing-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6437,16 +6669,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-microsoft-playwright-testing-ts"
     },
     {
       "id": "skill-microsoft-azure-monitor-opentelemetry-ts",
@@ -6456,7 +6691,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Application Insights tracing and metrics",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-monitor-opentelemetry-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6480,16 +6715,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-monitor-opentelemetry-ts"
     },
     {
       "id": "skill-microsoft-azure-postgres-ts",
@@ -6499,7 +6737,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "PostgreSQL Flexible Server connection",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-postgres-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6523,16 +6761,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-postgres-ts"
     },
     {
       "id": "skill-microsoft-azure-search-documents-ts",
@@ -6542,7 +6783,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Vector/hybrid search with semantic ranking",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-search-documents-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6566,16 +6807,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-search-documents-ts"
     },
     {
       "id": "skill-microsoft-azure-servicebus-ts",
@@ -6585,7 +6829,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Messaging with queues and topics",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-servicebus-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6609,16 +6853,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-servicebus-ts"
     },
     {
       "id": "skill-microsoft-azure-storage-blob-ts",
@@ -6628,7 +6875,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Blob upload, download, and management",
-      "sourceUrl": "https://officialskills.sh/microsoft/skills/azure-storage-blob-ts",
+      "sourceUrl": "https://github.com/microsoft/skills",
       "author": "microsoft",
       "authorUrl": "https://github.com/microsoft",
       "platform": "Multi-platform",
@@ -6652,16 +6899,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-storage-blob-ts"
     },
     {
       "id": "skill-openai-imagegen",
@@ -6671,7 +6921,7 @@
       "category": "Design",
       "subcategory": "AI",
       "description": "Generate and edit images using OpenAI's Image API for projects",
-      "sourceUrl": "https://officialskills.sh/openai/skills/imagegen",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -6695,16 +6945,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill imagegen"
     },
     {
       "id": "skill-openai-jupyter-notebook",
@@ -6714,7 +6967,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Create clean, reproducible Jupyter notebooks for experiments and tutorials",
-      "sourceUrl": "https://officialskills.sh/openai/skills/jupyter-notebook",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -6738,16 +6991,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill jupyter-notebook"
     },
     {
       "id": "skill-openai-linear",
@@ -6757,7 +7013,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Manage issues, projects, and team workflows in Linear",
-      "sourceUrl": "https://officialskills.sh/openai/skills/linear",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -6781,16 +7037,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill linear"
     },
     {
       "id": "skill-openai-notion-knowledge-capture",
@@ -6800,7 +7059,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Convert conversations into structured, searchable Notion wiki entries",
-      "sourceUrl": "https://officialskills.sh/openai/skills/notion-knowledge-capture",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -6824,16 +7083,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill notion-knowledge-capture"
     },
     {
       "id": "skill-openai-notion-meeting-intelligence",
@@ -6843,7 +7105,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Prep meetings by pulling Notion context and tailoring agendas",
-      "sourceUrl": "https://officialskills.sh/openai/skills/notion-meeting-intelligence",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -6867,16 +7129,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill notion-meeting-intelligence"
     },
     {
       "id": "skill-openai-notion-research-documentation",
@@ -6886,7 +7151,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Research Notion content and synthesize findings into structured briefs",
-      "sourceUrl": "https://officialskills.sh/openai/skills/notion-research-documentation",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -6910,16 +7175,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill notion-research-documentation"
     },
     {
       "id": "skill-openai-notion-spec-to-implementation",
@@ -6929,7 +7197,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Convert Notion specs into linked implementation plans and tasks",
-      "sourceUrl": "https://officialskills.sh/openai/skills/notion-spec-to-implementation",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -6953,16 +7221,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill notion-spec-to-implementation"
     },
     {
       "id": "skill-openai-openai-docs",
@@ -6972,7 +7243,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Provide authoritative guidance from OpenAI developer documentation",
-      "sourceUrl": "https://officialskills.sh/openai/skills/openai-docs",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -6996,16 +7267,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-docs"
     },
     {
       "id": "skill-openai-screenshot",
@@ -7015,7 +7289,7 @@
       "category": "Design",
       "subcategory": "AI",
       "description": "Capture desktop, app windows, or pixel regions across OS platforms",
-      "sourceUrl": "https://officialskills.sh/openai/skills/screenshot",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7039,16 +7313,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill screenshot"
     },
     {
       "id": "skill-openai-security-best-practices",
@@ -7058,7 +7335,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Review code for language-specific security vulnerabilities",
-      "sourceUrl": "https://officialskills.sh/openai/skills/security-best-practices",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7082,16 +7359,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill security-best-practices"
     },
     {
       "id": "skill-openai-security-ownership-map",
@@ -7101,7 +7381,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Map people-to-file ownership, compute bus factor, and identify risks",
-      "sourceUrl": "https://officialskills.sh/openai/skills/security-ownership-map",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7125,16 +7405,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill security-ownership-map"
     },
     {
       "id": "skill-openai-security-threat-model",
@@ -7144,7 +7427,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Generate repo-specific threat models identifying trust boundaries",
-      "sourceUrl": "https://officialskills.sh/openai/skills/security-threat-model",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7168,16 +7451,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill security-threat-model"
     },
     {
       "id": "skill-openai-sentry",
@@ -7187,7 +7473,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Inspect Sentry issues, summarize production errors, and pull health data",
-      "sourceUrl": "https://officialskills.sh/openai/skills/sentry",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7211,16 +7497,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill sentry"
     },
     {
       "id": "skill-openai-speech",
@@ -7230,7 +7519,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Generate spoken audio from text using OpenAI's API with built-in voices",
-      "sourceUrl": "https://officialskills.sh/openai/skills/speech",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7254,16 +7543,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill speech"
     },
     {
       "id": "skill-openai-spreadsheet",
@@ -7273,7 +7565,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Create, edit, analyze, and visualize spreadsheets with formulas",
-      "sourceUrl": "https://officialskills.sh/openai/skills/spreadsheet",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7297,16 +7589,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill spreadsheet"
     },
     {
       "id": "skill-openai-transcribe",
@@ -7316,7 +7611,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Transcribe audio files to text with optional speaker diarization",
-      "sourceUrl": "https://officialskills.sh/openai/skills/transcribe",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7340,16 +7635,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill transcribe"
     },
     {
       "id": "skill-openai-yeet",
@@ -7359,7 +7657,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Stage, commit, push code, and open a GitHub pull request via CLI",
-      "sourceUrl": "https://officialskills.sh/openai/skills/yeet",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7383,16 +7681,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill yeet"
     },
     {
       "id": "skill-openai-figma",
@@ -7402,7 +7703,7 @@
       "category": "Design",
       "subcategory": "AI",
       "description": "Use the Figma MCP server to fetch design context and translate nodes into production code",
-      "sourceUrl": "https://officialskills.sh/openai/skills/figma",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7426,16 +7727,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill figma"
     },
     {
       "id": "skill-openai-figma-code-connect-components",
@@ -7445,7 +7749,7 @@
       "category": "Design",
       "subcategory": "AI",
       "description": "Connect Figma design components to code components using Code Connect",
-      "sourceUrl": "https://officialskills.sh/openai/skills/figma-code-connect-components",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7469,16 +7773,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-code-connect-components"
     },
     {
       "id": "skill-openai-figma-create-design-system-rules",
@@ -7488,7 +7795,7 @@
       "category": "Design",
       "subcategory": "AI",
       "description": "Rules for implementing Figma designs using the Figma MCP server",
-      "sourceUrl": "https://officialskills.sh/openai/skills/figma-create-design-system-rules",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7512,16 +7819,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-create-design-system-rules"
     },
     {
       "id": "skill-openai-figma-create-new-file",
@@ -7531,7 +7841,7 @@
       "category": "Design",
       "subcategory": "AI",
       "description": "Create a new blank Figma file or FigJam file",
-      "sourceUrl": "https://officialskills.sh/openai/skills/figma-create-new-file",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7555,16 +7865,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-create-new-file"
     },
     {
       "id": "skill-openai-figma-generate-design",
@@ -7574,7 +7887,7 @@
       "category": "Design",
       "subcategory": "AI",
       "description": "Translate app pages and layouts into Figma using design system tokens",
-      "sourceUrl": "https://officialskills.sh/openai/skills/figma-generate-design",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7598,16 +7911,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-generate-design"
     },
     {
       "id": "skill-openai-figma-generate-library",
@@ -7617,7 +7933,7 @@
       "category": "Design",
       "subcategory": "AI",
       "description": "Build or update a professional-grade design system in Figma from a codebase",
-      "sourceUrl": "https://officialskills.sh/openai/skills/figma-generate-library",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7641,16 +7957,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-generate-library"
     },
     {
       "id": "skill-openai-figma-implement-design",
@@ -7660,7 +7979,7 @@
       "category": "Design",
       "subcategory": "AI",
       "description": "Translate Figma designs into production-ready code with 1:1 visual fidelity",
-      "sourceUrl": "https://officialskills.sh/openai/skills/figma-implement-design",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7684,16 +8003,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-implement-design"
     },
     {
       "id": "skill-openai-figma-use",
@@ -7703,7 +8025,7 @@
       "category": "Design",
       "subcategory": "AI",
       "description": "Prerequisite skill for every use_figma tool call — write/read actions in Figma context",
-      "sourceUrl": "https://officialskills.sh/openai/skills/figma-use",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7727,16 +8049,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-use"
     },
     {
       "id": "skill-openai-slides",
@@ -7746,7 +8071,7 @@
       "category": "Developer",
       "subcategory": "AI",
       "description": "Create and edit .pptx presentation decks with PptxGenJS",
-      "sourceUrl": "https://officialskills.sh/openai/skills/slides",
+      "sourceUrl": "https://github.com/openai/skills",
       "author": "openai",
       "authorUrl": "https://github.com/openai",
       "platform": "Multi-platform",
@@ -7770,16 +8095,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/openai/skills --skill slides"
     },
     {
       "id": "skill-figma-figma-code-connect-components",
@@ -7789,7 +8117,7 @@
       "category": "Design",
       "subcategory": "Design Tools",
       "description": "Connect Figma design components to code components using Code Connect",
-      "sourceUrl": "https://officialskills.sh/figma/skills/figma-code-connect-components",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
       "author": "figma",
       "authorUrl": "https://github.com/figma",
       "platform": "Multi-platform",
@@ -7813,16 +8141,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-code-connect-components"
     },
     {
       "id": "skill-figma-figma-create-design-system-rules",
@@ -7832,7 +8163,7 @@
       "category": "Design",
       "subcategory": "Design Tools",
       "description": "Generate project-specific design system rules for Figma-to-code workflows",
-      "sourceUrl": "https://officialskills.sh/figma/skills/figma-create-design-system-rules",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
       "author": "figma",
       "authorUrl": "https://github.com/figma",
       "platform": "Multi-platform",
@@ -7856,16 +8187,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-create-design-system-rules"
     },
     {
       "id": "skill-figma-figma-create-new-file",
@@ -7875,7 +8209,7 @@
       "category": "Design",
       "subcategory": "Design Tools",
       "description": "Create a new blank Figma Design or FigJam file",
-      "sourceUrl": "https://officialskills.sh/figma/skills/figma-create-new-file",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
       "author": "figma",
       "authorUrl": "https://github.com/figma",
       "platform": "Multi-platform",
@@ -7899,16 +8233,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-create-new-file"
     },
     {
       "id": "skill-figma-figma-generate-design",
@@ -7918,7 +8255,7 @@
       "category": "Design",
       "subcategory": "Design Tools",
       "description": "Build or update screens in Figma from code or description using design system components",
-      "sourceUrl": "https://officialskills.sh/figma/skills/figma-generate-design",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
       "author": "figma",
       "authorUrl": "https://github.com/figma",
       "platform": "Multi-platform",
@@ -7942,16 +8279,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-generate-design"
     },
     {
       "id": "skill-figma-figma-generate-library",
@@ -7961,7 +8301,7 @@
       "category": "Design",
       "subcategory": "Design Tools",
       "description": "Build or update a design system library in Figma from a codebase",
-      "sourceUrl": "https://officialskills.sh/figma/skills/figma-generate-library",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
       "author": "figma",
       "authorUrl": "https://github.com/figma",
       "platform": "Multi-platform",
@@ -7985,16 +8325,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-generate-library"
     },
     {
       "id": "skill-figma-figma-implement-design",
@@ -8004,7 +8347,7 @@
       "category": "Design",
       "subcategory": "Design Tools",
       "description": "Translate Figma designs into production-ready application code with 1:1 fidelity",
-      "sourceUrl": "https://officialskills.sh/figma/skills/figma-implement-design",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
       "author": "figma",
       "authorUrl": "https://github.com/figma",
       "platform": "Multi-platform",
@@ -8028,16 +8371,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-implement-design"
     },
     {
       "id": "skill-figma-figma-use",
@@ -8047,7 +8393,7 @@
       "category": "Design",
       "subcategory": "Design Tools",
       "description": "Run Figma Plugin API scripts for canvas writes, inspections, variables, and design-system work",
-      "sourceUrl": "https://officialskills.sh/figma/skills/figma-use",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
       "author": "figma",
       "authorUrl": "https://github.com/figma",
       "platform": "Multi-platform",
@@ -8071,16 +8417,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-use"
     },
     {
       "id": "skill-firebase-developing-genkit-dart",
@@ -8090,7 +8439,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Build AI apps with the Genkit Dart SDK",
-      "sourceUrl": "https://officialskills.sh/firebase/skills/developing-genkit-dart",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
       "author": "firebase",
       "authorUrl": "https://github.com/firebase",
       "platform": "Multi-platform",
@@ -8114,16 +8463,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill developing-genkit-dart"
     },
     {
       "id": "skill-firebase-developing-genkit-go",
@@ -8133,7 +8485,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Build AI apps with the Genkit Go SDK",
-      "sourceUrl": "https://officialskills.sh/firebase/skills/developing-genkit-go",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
       "author": "firebase",
       "authorUrl": "https://github.com/firebase",
       "platform": "Multi-platform",
@@ -8157,16 +8509,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill developing-genkit-go"
     },
     {
       "id": "skill-firebase-developing-genkit-js",
@@ -8176,7 +8531,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Build AI-powered apps with Firebase Genkit in Node.js",
-      "sourceUrl": "https://officialskills.sh/firebase/skills/developing-genkit-js",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
       "author": "firebase",
       "authorUrl": "https://github.com/firebase",
       "platform": "Multi-platform",
@@ -8200,16 +8555,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill developing-genkit-js"
     },
     {
       "id": "skill-firebase-firebase-ai-logic-basics",
@@ -8219,7 +8577,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Call Gemini models from web and mobile apps via Firebase AI Logic",
-      "sourceUrl": "https://officialskills.sh/firebase/skills/firebase-ai-logic-basics",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
       "author": "firebase",
       "authorUrl": "https://github.com/firebase",
       "platform": "Multi-platform",
@@ -8243,16 +8601,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-ai-logic-basics"
     },
     {
       "id": "skill-firebase-firebase-app-hosting-basics",
@@ -8262,7 +8623,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Deploy and manage full-stack web apps (Next.js, Angular, etc.)",
-      "sourceUrl": "https://officialskills.sh/firebase/skills/firebase-app-hosting-basics",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
       "author": "firebase",
       "authorUrl": "https://github.com/firebase",
       "platform": "Multi-platform",
@@ -8286,16 +8647,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-app-hosting-basics"
     },
     {
       "id": "skill-firebase-firebase-auth-basics",
@@ -8305,7 +8669,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Set up Firebase Authentication with sign-in providers",
-      "sourceUrl": "https://officialskills.sh/firebase/skills/firebase-auth-basics",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
       "author": "firebase",
       "authorUrl": "https://github.com/firebase",
       "platform": "Multi-platform",
@@ -8329,16 +8693,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-auth-basics"
     },
     {
       "id": "skill-firebase-firebase-basics",
@@ -8348,7 +8715,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Handle Firebase CLI install, auth, and day-to-day workflow",
-      "sourceUrl": "https://officialskills.sh/firebase/skills/firebase-basics",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
       "author": "firebase",
       "authorUrl": "https://github.com/firebase",
       "platform": "Multi-platform",
@@ -8372,16 +8739,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-basics"
     },
     {
       "id": "skill-firebase-firebase-firestore-standard",
@@ -8391,7 +8761,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Complete guide for Cloud Firestore Standard Edition",
-      "sourceUrl": "https://officialskills.sh/firebase/skills/firebase-firestore-standard",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
       "author": "firebase",
       "authorUrl": "https://github.com/firebase",
       "platform": "Multi-platform",
@@ -8415,16 +8785,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-firestore-standard"
     },
     {
       "id": "skill-firebase-firebase-hosting-basics",
@@ -8434,7 +8807,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Deploy static sites, SPAs, and microservices to Firebase Hosting",
-      "sourceUrl": "https://officialskills.sh/firebase/skills/firebase-hosting-basics",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
       "author": "firebase",
       "authorUrl": "https://github.com/firebase",
       "platform": "Multi-platform",
@@ -8458,16 +8831,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-hosting-basics"
     },
     {
       "id": "skill-firebase-firebase-security-rules-auditor",
@@ -8477,7 +8853,7 @@
       "category": "Developer",
       "subcategory": "Cloud",
       "description": "Audit Firestore security rules and flag risky patterns",
-      "sourceUrl": "https://officialskills.sh/firebase/skills/firebase-security-rules-auditor",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
       "author": "firebase",
       "authorUrl": "https://github.com/firebase",
       "platform": "Multi-platform",
@@ -8501,16 +8877,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-security-rules-auditor"
     },
     {
       "id": "skill-greensock-gsap-core",
@@ -8520,7 +8899,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "Core API with gsap.to(), from(), fromTo(), easing, duration, stagger, and defaults",
-      "sourceUrl": "https://officialskills.sh/greensock/skills/gsap-core",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
       "author": "greensock",
       "authorUrl": "https://github.com/greensock",
       "platform": "Multi-platform",
@@ -8544,16 +8923,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-core"
     },
     {
       "id": "skill-greensock-gsap-timeline",
@@ -8563,7 +8945,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "Timelines with sequencing, position parameter, labels, nesting, and playback control",
-      "sourceUrl": "https://officialskills.sh/greensock/skills/gsap-timeline",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
       "author": "greensock",
       "authorUrl": "https://github.com/greensock",
       "platform": "Multi-platform",
@@ -8587,16 +8969,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-timeline"
     },
     {
       "id": "skill-greensock-gsap-scrolltrigger",
@@ -8606,7 +8991,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "ScrollTrigger for scroll-linked animations, pinning, scrub, and refresh handling",
-      "sourceUrl": "https://officialskills.sh/greensock/skills/gsap-scrolltrigger",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
       "author": "greensock",
       "authorUrl": "https://github.com/greensock",
       "platform": "Multi-platform",
@@ -8630,16 +9015,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-scrolltrigger"
     },
     {
       "id": "skill-greensock-gsap-plugins",
@@ -8649,7 +9037,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "Plugins including ScrollToPlugin, Flip, Draggable, SplitText, SVG, and physics",
-      "sourceUrl": "https://officialskills.sh/greensock/skills/gsap-plugins",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
       "author": "greensock",
       "authorUrl": "https://github.com/greensock",
       "platform": "Multi-platform",
@@ -8673,16 +9061,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-plugins"
     },
     {
       "id": "skill-greensock-gsap-utils",
@@ -8692,7 +9083,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "Utility functions like clamp, mapRange, interpolate, snap, selector, and wrap",
-      "sourceUrl": "https://officialskills.sh/greensock/skills/gsap-utils",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
       "author": "greensock",
       "authorUrl": "https://github.com/greensock",
       "platform": "Multi-platform",
@@ -8716,16 +9107,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-utils"
     },
     {
       "id": "skill-greensock-gsap-react",
@@ -8735,7 +9129,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "React integration with useGSAP hook, refs, gsap.context(), cleanup, and SSR",
-      "sourceUrl": "https://officialskills.sh/greensock/skills/gsap-react",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
       "author": "greensock",
       "authorUrl": "https://github.com/greensock",
       "platform": "Multi-platform",
@@ -8759,16 +9153,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-react"
     },
     {
       "id": "skill-greensock-gsap-performance",
@@ -8778,7 +9175,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "Performance tips for transforms, will-change, batching, and ScrollTrigger optimization",
-      "sourceUrl": "https://officialskills.sh/greensock/skills/gsap-performance",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
       "author": "greensock",
       "authorUrl": "https://github.com/greensock",
       "platform": "Multi-platform",
@@ -8802,16 +9199,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-performance"
     },
     {
       "id": "skill-greensock-gsap-frameworks",
@@ -8821,7 +9221,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "Vue, Svelte, and other frameworks with lifecycle, scoping, and cleanup patterns",
-      "sourceUrl": "https://officialskills.sh/greensock/skills/gsap-frameworks",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
       "author": "greensock",
       "authorUrl": "https://github.com/greensock",
       "platform": "Multi-platform",
@@ -8845,16 +9245,19 @@
         "voltagent"
       ],
       "added": "2026-11-30",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "VoltAgent awesome-agent-skills listing verified",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-05: Edited field \"installCommand\"."
       ],
       "related": [
         "repo-voltagent-awesome-agent-skills"
-      ]
+      ],
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-frameworks"
     },
     {
       "id": "repo-meta-astryx",
@@ -9109,7 +9512,7 @@
       "subcategory": "Workflow",
       "description": "Maps incoming work to the right skill workflow and defines shared operating rules. Use when starting a session or deciding which skill applies.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/using-agent-skills/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9153,7 +9556,7 @@
       "subcategory": "Workflow",
       "description": "One-question-at-a-time interview that extracts what the user actually wants instead of what they think they should want, until ~95% confidence.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/interview-me/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9197,7 +9600,7 @@
       "subcategory": "Workflow",
       "description": "Structured divergent/convergent thinking to turn vague ideas into concrete proposals.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/idea-refine/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9241,7 +9644,7 @@
       "subcategory": "Workflow",
       "description": "Interviews for a quality bar with sane default thresholds, writes CONSTRAINTS.md, places each check by cost, and catches agents silencing checks.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/constraint-driven-development/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9285,7 +9688,7 @@
       "subcategory": "Workflow",
       "description": "Decompose specs into small, verifiable tasks with acceptance criteria and dependency ordering.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/planning-and-task-breakdown/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9329,7 +9732,7 @@
       "subcategory": "Workflow",
       "description": "Thin vertical slices - implement, test, verify, commit. Feature flags, safe defaults, rollback-friendly changes.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/incremental-implementation/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9373,7 +9776,7 @@
       "subcategory": "Workflow",
       "description": "Feed agents the right information at the right time - rules files, context packing, MCP integrations.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/context-engineering/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9417,7 +9820,7 @@
       "subcategory": "Workflow",
       "description": "Ground every framework decision in official documentation - verify, cite sources, flag what's unverified.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/source-driven-development/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9461,7 +9864,7 @@
       "subcategory": "Workflow",
       "description": "Adversarial fresh-context review of every non-trivial decision in-flight - CLAIM → EXTRACT → DOUBT → RECONCILE → STOP.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/doubt-driven-development/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9505,7 +9908,7 @@
       "subcategory": "Architecture",
       "description": "Contract-first design, Hyrum's Law, One-Version Rule, error semantics, boundary validation.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/api-and-interface-design/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9549,7 +9952,7 @@
       "subcategory": "Testing",
       "description": "Chrome DevTools MCP for live runtime data - DOM inspection, console logs, network traces, performance profiling.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/browser-testing-with-devtools/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9593,7 +9996,7 @@
       "subcategory": "Code Quality",
       "description": "Chesterton's Fence, Rule of 500, reduce complexity while preserving exact behavior.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9637,7 +10040,7 @@
       "subcategory": "Workflow",
       "description": "Trunk-based development, atomic commits, change sizing (~100 lines), the commit-as-save-point pattern.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/git-workflow-and-versioning/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9681,7 +10084,7 @@
       "subcategory": "DevOps",
       "description": "Shift Left, Faster is Safer, feature flags, quality gate pipelines, failure feedback loops.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/ci-cd-and-automation/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -9725,7 +10128,7 @@
       "subcategory": "Maintenance",
       "description": "Code-as-liability mindset, compulsory vs advisory deprecation, migration patterns, zombie code removal.",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/deprecation-and-migration/SKILL.md",
-      "installCommand": "npx skills add addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
       "author": "addyosmani",
       "authorUrl": "https://github.com/addyosmani",
       "platform": "Multi-platform",
@@ -10473,7 +10876,7 @@
       "subcategory": "Motion",
       "description": "Universal motion design principles for AI agents. Philosophy-first, implementation-agnostic. Teaches agents to think like motion directors — timing, easing, choreography, and emotional intent before writing animation code.",
       "sourceUrl": "https://github.com/LottieFiles/motion-design-skill/tree/main/skills/motion-design/SKILL.md",
-      "installCommand": "npx skills add LottieFiles/motion-design-skill",
+      "installCommand": "npx skills add https://github.com/LottieFiles/motion-design-skill",
       "author": "LottieFiles",
       "authorUrl": "https://github.com/LottieFiles",
       "platform": "Multi-platform",
@@ -10555,7 +10958,7 @@
       "subcategory": "Workflow",
       "description": "Turns a screen recording of a design, landing page, or animation into a super detailed prompt that an AI model can use to one-shot HTML.",
       "sourceUrl": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/video-to-superprompt/SKILL.md",
-      "installCommand": "npx skills add MengTo/Skills",
+      "installCommand": "npx skills add https://github.com/MengTo/Skills",
       "author": "MengTo",
       "authorUrl": "https://github.com/MengTo",
       "platform": "Multi-platform",
@@ -10599,7 +11002,7 @@
       "subcategory": "Workflow",
       "description": "Turns an existing HTML page into reusable prompts for one section, one animation, one button, one hover state.",
       "sourceUrl": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/html-to-interaction-prompts/SKILL.md",
-      "installCommand": "npx skills add MengTo/Skills",
+      "installCommand": "npx skills add https://github.com/MengTo/Skills",
       "author": "MengTo",
       "authorUrl": "https://github.com/MengTo",
       "platform": "Multi-platform",
