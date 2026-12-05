@@ -23,7 +23,7 @@ const routeFor = (r: (typeof resources)[number]) =>
 
 <BaseLayout title={guide.title} description={`${guide.title} — a practical, verified guide from Agent Skillmark's curated library.`} resources={resources}>
   <article class="mx-auto max-w-3xl px-4 pt-12 pb-20 sm:px-6">
-    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-faint">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
       <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>
       <span> / </span>
       <a href={import.meta.env.BASE_URL + "/collections"} class="hover:text-text">Guides</a>
@@ -31,7 +31,7 @@ const routeFor = (r: (typeof resources)[number]) =>
       <span class="text-muted">{guide.title}</span>
     </nav>
 
-    <p class="section-kicker">Guide</p>
+    <div class="mono-label">Guide</div>
     <h1 class="display mt-3 text-4xl sm:text-5xl">{guide.title}</h1>
     <p class="mt-4 text-lg leading-relaxed text-muted">{meta?.description ?? ""}</p>
 
@@ -52,8 +52,8 @@ const routeFor = (r: (typeof resources)[number]) =>
 
     {related.length > 0 && (
       <section class="mt-14">
-        <p class="section-kicker mb-4">Keep reading</p>
-        <div class="grid gap-px sm:grid-cols-3">
+        <div class="mono-label mb-4">Keep reading</div>
+        <div class="grid gap-4 sm:grid-cols-3">
           {related.map((r) => (
             <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact />
           ))}

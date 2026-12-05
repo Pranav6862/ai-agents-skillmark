@@ -22,21 +22,21 @@ const allTopics = TOPICS.filter((t) => t.slug !== slug);
   resources={resources}
 >
   <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
-    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-faint">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
       <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>
       <span> / </span>
       <a href={import.meta.env.BASE_URL + "/topics"} class="hover:text-text">Topics</a>
       <span> / </span>
       <span class="text-muted">{meta.name}</span>
     </nav>
-    <p class="section-kicker">{count} verified resource{count !== 1 ? "s" : ""}</p>
+    <div class="mono-label">{count} verified resource{count !== 1 ? "s" : ""}</div>
     <h1 class="display mt-3 text-4xl sm:text-5xl">{meta.name} skills &amp; resources</h1>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{meta.blurb}</p>
     <div class="mt-6 flex flex-wrap gap-2">
       {allTopics.map((t) => (
         <a
           href={`${import.meta.env.BASE_URL}/topics/${t.slug}`}
-          class="rounded-md border border-line px-3 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+          class="rounded-full border border-line px-3 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
         >
           {t.name}
         </a>

@@ -6,46 +6,25 @@ import RecentlyViewed from "../components/RecentlyViewed.tsx";
 import ResourceCard from "../components/ResourceCard.astro";
 import Newsletter from "../components/Newsletter.astro";
 import { resources, collections } from "../data/resources";
-import { typeLabel } from "../lib/utils";
+import { typeLabel, verificationLabel } from "../lib/utils";
 
-// Stats — real numbers from the data
-const totalResources = resources.length;
-const totalCollections = collections.length;
-const totalWorkbenches = resources.filter((r) => r.workbench).length;
-const totalRepos = resources.filter((r) => r.type === "repo").length;
-
-// Task-based discovery — every suggestion must map to real resources
-const taskSuggestions = [
-  { label: "Build a better website", query: "frontend", href: `${import.meta.env.BASE_URL}/ui-ux` },
-  { label: "Improve an interface", query: "ui review", href: `${import.meta.env.BASE_URL}/ui-ux` },
-  { label: "Install a skill", query: "install", href: `${import.meta.env.BASE_URL}/skills` },
-  { label: "Set up MCP servers", query: "mcp", href: `${import.meta.env.BASE_URL}/mcp` },
-  { label: "Write better prompts", query: "prompt", href: `${import.meta.env.BASE_URL}/prompts` },
-  { label: "Explore open source", query: "repo", href: `${import.meta.env.BASE_URL}/repos` },
-];
-
-// Featured — use featured flag or trending, never invent
-const featured = resources.filter((r) => r.featured || r.trending).slice(0, 5);
-
-// Recently added — real dates
-const fresh = resources.filter((r) => r.added >= "2026-11-28").slice(0, 5);
-
-// UI/UX specialist
-const uxSkills = resources.filter((r) => r.category === "Design").slice(0, 4);
-
-// Repos
-const topRepos = resources.filter((r) => r.type === "repo").sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0)).slice(0, 3);
-
-// MCP
-const mcpList = resources.filter((r) => r.type === "mcp").slice(0, 3);
-
-// Prompt workbench preview
-const promptSample = resources.filter((r) => r.type === "prompt" && r.workbench).slice(0, 2);
+const trending = resources.filter((r) => r.trending).slice(0, 4);
+const fresh = resources.filter((r) => r.new || r.added >= "2026-11-28").slice(0, 4);
+const prompts = resources.filter((r) => r.type === "prompt").slice(0, 3);
+const repos = resources.filter((r) => r.type === "repo").slice(0, 3);
+const featuredCollections = collections.slice(0, 3);
 
 const routeFor = (r: (typeof resources)[number]) =>
   r.type === "tool" ? r.sourceUrl : `${import.meta.env.BASE_URL}/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
 
-const featuredCollections = collections.slice(0, 3);
+const chips = [
+  { href: import.meta.env.BASE_URL + "/ui-ux", label: "UI/UX" },
+  { href: import.meta.env.BASE_URL + "/skills", label: "Claude Skills" },
+  { href: import.meta.env.BASE_URL + "/prompts", label: "Prompts" },
+  { href: import.meta.env.BASE_URL + "/repos", label: "GitHub" },
+  { href: import.meta.env.BASE_URL + "/mcp", label: "MCP" },
+  { href: import.meta.env.BASE_URL + "/skills/frontend-design", label: "Frontend design" },
+];
 ---
 
 <BaseLayout
@@ -55,12 +34,12 @@ const featuredCollections = collections.slice(0, 3);
 >
   <ParticleIntro client:only="react" />
 
-  <!-- Hero — editorial statement + search -->
+  <!-- Hero -->
   <section class="relative mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 sm:pt-16">
     <div class="mx-auto max-w-3xl text-center">
-      <p class="fade-up section-kicker">A curated index of agent resources</p>
-      <h1 class="display fade-up mt-3 text-[2.4rem] leading-[1.05] sm:text-5xl" style="animation-delay:60ms">
-        Find the right tool for the work you're actually doing.
+      <div class="mono-label fade-up">Curated · Verified · Account-free</div>
+      <h1 class="display fade-up mt-3 text-[2.6rem] leading-[1.05] sm:text-5xl" style="animation-delay:60ms">
+        Find the right AI skill for the work you're actually doing.
       </h1>
       <p class="fade-up mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg" style="animation-delay:120ms">
         A carefully maintained library of skills, prompts, UI/UX resources and
@@ -68,287 +47,212 @@ const featuredCollections = collections.slice(0, 3);
         can copy, install or open it and leave. No signup.
       </p>
       <div class="fade-up mx-auto mt-6 max-w-xl" style="animation-delay:180ms">
-        <SearchBar resources={resources} placeholder="Search skills, prompts, GitHub repos…" />
+        <SearchBar resources={resources} placeholder="Search UI skills, prompts, GitHub repos…" />
       </div>
-    </div>
-  </section>
-
-  <!-- Stats strip — real numbers -->
-  <section class="mx-auto max-w-6xl px-4">
-    <div class="hairline" />
-    <div class="reveal flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-5 text-center sm:gap-x-12">
-      <div class="flex items-baseline gap-1.5">
-        <span class="display text-2xl text-text">{totalResources}</span>
-        <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-faint">resources verified</span>
-      </div>
-      <div class="flex items-baseline gap-1.5">
-        <span class="display text-2xl text-text">{totalCollections}</span>
-        <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-faint">curated collections</span>
-      </div>
-      <div class="flex items-baseline gap-1.5">
-        <span class="display text-2xl text-text">{totalWorkbenches}</span>
-        <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-faint">interactive workbenches</span>
-      </div>
-      <div class="flex items-baseline gap-1.5">
-        <span class="display text-2xl text-text">0</span>
-        <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-faint">accounts required</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Task-based discovery -->
-  <section class="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
-    <div class="reveal flex flex-wrap gap-x-5 gap-y-2">
-      {taskSuggestions.map((t) => (
-        <a
-          href={t.href}
-          class="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
-        >
-          {t.label}
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
-            <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <div class="hairline mx-auto max-w-6xl" />
-
-  <!-- Featured — bento grid with editorial intro -->
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="flex items-end justify-between gap-4">
-      <div>
-        <p class="section-kicker mb-2">Featured entries</p>
-        <h2 class="display text-3xl sm:text-4xl">Editor's picks from the index</h2>
-      </div>
-      <a href={import.meta.env.BASE_URL + "/skills"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
-        All resources →
-      </a>
-    </div>
-    <div class="mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {featured.slice(0, 4).map((r, i) => (
-        <div class="reveal h-full" style={`--stagger: ${i % 3}`}>
-          <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} />
-        </div>
-      ))}
-      {/* Editorial intro cell — fills the grid with a distinct composition */}
-      <div class="reveal flex h-full flex-col justify-between rounded-lg border border-line bg-surface p-5">
-        <div>
-          <p class="section-kicker mb-2">About this index</p>
-          <p class="text-sm leading-relaxed text-muted">
-            Every entry here is linked to its original source and labeled with an
-            honest verification status. Nothing is added without checking it
-            against the source — and nothing is promoted for popularity.
-          </p>
-        </div>
-        <a href={import.meta.env.BASE_URL + "/about"} class="mt-4 text-sm text-accent hover:underline">
-          Read about the verification process →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Recently added — text-forward list -->
-  {fresh.length > 0 && (
-    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <p class="section-kicker mb-2">Recently added</p>
-          <h2 class="display text-3xl sm:text-4xl">New on the shelf</h2>
-        </div>
-        <a href={import.meta.env.BASE_URL + "/skills"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
-          All new →
-        </a>
-      </div>
-      <div class="reveal mt-6 divide-y divide-line">
-        {fresh.map((r) => (
+      <div class="fade-up mt-4 flex flex-wrap items-center justify-center gap-2" style="animation-delay:240ms">
+        {chips.map((c) => (
           <a
-            href={routeFor(r)}
-            target={r.type === "tool" ? "_blank" : undefined}
-            rel={r.type === "tool" ? "noopener noreferrer" : undefined}
-            class="group flex items-center justify-between gap-4 py-3.5 transition-colors hover:bg-surface2/50"
+            href={c.href}
+            class="group flex items-center gap-1 rounded-full border border-line bg-surface px-4 py-2 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
           >
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-faint">{r.type}</span>
-                <span class="font-mono text-[10px] text-faint">·</span>
-                <span class="font-mono text-[10px] text-faint">{r.added}</span>
-              </div>
-              <h3 class="display mt-0.5 truncate text-base text-text group-hover:text-accent">{r.title}</h3>
-              <p class="truncate text-xs text-muted">{r.description}</p>
-            </div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-faint transition-all group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true">
+            {c.label}
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
               <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
         ))}
       </div>
-    </section>
-  )}
-
-  <!-- UI/UX specialist — distinct layout: editorial left, grid right -->
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="reveal grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-12">
-      <div>
-        <p class="section-kicker mb-2">UI/UX craft</p>
-        <h2 class="display text-3xl sm:text-4xl">Design systems &amp; anti-slop guardrails</h2>
-        <p class="mt-3 text-sm leading-relaxed text-muted">
-          Skills that constrain AI output toward deliberate interfaces — enforcing
-          visual hierarchy, spacing systems, and anti-generic audit workflows.
-          Curated for the work that actually holds up.
-        </p>
+      <div class="fade-up mt-5 flex flex-wrap items-center justify-center gap-3" style="animation-delay:300ms">
         <a
-          href={import.meta.env.BASE_URL + "/ui-ux"}
-          class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:underline"
+          href={import.meta.env.BASE_URL + "/skills"}
+          class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95"
         >
-          Browse UI/UX resources
+          Browse all skills
           <span aria-hidden="true">→</span>
         </a>
-      </div>
-      <div class="grid items-stretch gap-4 sm:grid-cols-2">
-        {uxSkills.map((r, i) => (
-          <div class="reveal h-full" style={`--stagger: ${i % 2}`}>
-            <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} />
-          </div>
-        ))}
+        <a
+          href={import.meta.env.BASE_URL + "/collections"}
+          class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
+        >
+          Explore collections
+        </a>
       </div>
     </div>
   </section>
 
   <div class="hairline mx-auto max-w-6xl" />
 
-  <!-- Repositories — compact card row with star focus -->
+  <!-- Trending -->
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="flex items-end justify-between gap-4">
       <div>
-        <p class="section-kicker mb-2">Open source</p>
-        <h2 class="display text-3xl sm:text-4xl">Repositories worth your stars</h2>
+        <div class="mono-label mb-2">Popular right now</div>
+        <h2 class="display text-3xl sm:text-4xl">What people are reaching for</h2>
       </div>
-      <a href={import.meta.env.BASE_URL + "/repos"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
-        All repos →
+      <a href={import.meta.env.BASE_URL + "/skills"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+        All skills →
       </a>
     </div>
-    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-      Not a random link dump — repositories checked for activity, license and
-      usefulness, with star counts from the GitHub API.
+    <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {trending.map((r) => (
+        <div class="reveal h-full">
+          <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Fresh -->
+  {fresh.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <div class="mono-label mb-2">New on the shelf</div>
+          <h2 class="display text-3xl sm:text-4xl">Recently added</h2>
+        </div>
+        <a href={import.meta.env.BASE_URL + "/skills"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+          All new →
+        </a>
+      </div>
+        <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {fresh.map((r) => (
+          <div class="reveal h-full">
+            <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact badge="NEW" />
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- UI/UX spotlight -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <!-- Header -->
+    <div class="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <div class="mono-label mb-2">UI/UX CRAFT</div>
+        <h2 class="display text-3xl sm:text-4xl">Design systems &amp; anti-slop guardrails</h2>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+          Skills that constrain AI output toward deliberate interfaces — enforcing visual hierarchy, spacing systems, and anti-generic audit workflows.
+        </p>
+      </div>
+      <a
+        href={import.meta.env.BASE_URL + "/ui-ux"}
+        class="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-accent transition-colors hover:underline"
+      >
+        Browse UI/UX resources
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- Featured resources -->
+    <div class="mt-5 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {(() => {
+        const uxSkills = resources.filter((r) => r.category === "Design").slice(0, 4);
+        // Shorten "Community recommended" to "Recommended"
+        const badgeFor = (v: string) =>
+          v === "community" ? "Recommended" : verificationLabel(v);
+        return uxSkills.map((r) => (
+          <a
+            href={routeFor(r)}
+            class="reveal group flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-6"
+          >
+            {/* Top metadata row */}
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono-label">{typeLabel(r.type)}</span>
+              <span class="mono-label text-accent">{badgeFor(r.verification)}</span>
+            </div>
+
+            {/* Title */}
+            <h3 class="display mt-3 text-lg leading-snug text-text">
+              {r.title}
+            </h3>
+
+            {/* Description — clean two-line clamp */}
+            <p class="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
+              {r.description}
+            </p>
+
+            {/* Bottom — platforms + link */}
+            <div class="mt-4 flex items-center justify-between border-t border-line pt-3">
+              <span class="text-xs text-faint">
+                {r.compatibility.slice(0, 2).join(" · ")}
+              </span>
+              <span class="text-xs font-medium text-accent transition-colors group-hover:underline">
+                View skill →
+              </span>
+            </div>
+          </a>
+        ));
+      })()}
+    </div>
+  </section>
+
+  <!-- Prompts -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <div class="mono-label mb-2">Prompt Workbench</div>
+        <h2 class="display text-3xl sm:text-4xl">Prompts that actually work</h2>
+      </div>
+      <a href={import.meta.env.BASE_URL + "/prompts"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+        All prompts →
+      </a>
+    </div>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+      Every prompt ships with a live Workbench: fill the variables, preview the
+      result, copy it, or export a standards-compliant SKILL.md.
     </p>
-    <div class="mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {topRepos.map((r, i) => (
-        <div class="reveal h-full" style={`--stagger: ${i % 3}`}>
+    <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {prompts.map((r) => (
+        <div class="reveal h-full">
           <ResourceCard resource={r} href={routeFor(r)} />
         </div>
       ))}
     </div>
   </section>
 
-  <!-- MCP servers — compact list style -->
+  <!-- Repos -->
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="flex items-end justify-between gap-4">
       <div>
-        <p class="section-kicker mb-2">Model Context Protocol</p>
-        <h2 class="display text-3xl sm:text-4xl">MCP servers worth installing</h2>
+        <div class="mono-label mb-2">GitHub, verified</div>
+        <h2 class="display text-3xl sm:text-4xl">Open-source worth your stars</h2>
       </div>
-      <a href={import.meta.env.BASE_URL + "/mcp"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
-        All MCP →
+      <a href={import.meta.env.BASE_URL + "/repos"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
+        All repos →
       </a>
     </div>
-    <div class="reveal mt-6 divide-y divide-line">
-      {mcpList.map((r) => (
-        <a
-          href={routeFor(r)}
-          target={r.type === "tool" ? "_blank" : undefined}
-          rel={r.type === "tool" ? "noopener noreferrer" : undefined}
-          class="group flex items-center justify-between gap-4 py-3.5 transition-colors hover:bg-surface2/50"
-        >
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2">
-              <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-faint">mcp</span>
-              <span class="font-mono text-[10px] text-faint">·</span>
-              <span class="font-mono text-[10px] text-faint">{r.compatibility[0] ?? "protocol"}</span>
-            </div>
-            <h3 class="display mt-0.5 truncate text-base text-text group-hover:text-accent">{r.title}</h3>
-            <p class="truncate text-xs text-muted">{r.description}</p>
-          </div>
-          {r.installCommand && (
-            <code class="hidden shrink-0 font-mono text-[10px] text-faint sm:block">{r.installCommand.split(" ").slice(0, 2).join(" ")}</code>
-          )}
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-faint transition-all group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true">
-            <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+      Not a random link dump — repositories checked for activity, license and
+      usefulness, with star counts pulled live from the GitHub API.
+    </p>
+    <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {repos.map((r) => (
+        <div class="reveal h-full">
+          <ResourceCard resource={r} href={routeFor(r)} />
+        </div>
       ))}
     </div>
   </section>
 
-  <div class="hairline mx-auto max-w-6xl" />
-
-  <!-- Workbench introduction — embedded preview -->
-  {promptSample.length > 0 && (
-    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div class="reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-12">
-        <div>
-          <p class="section-kicker mb-2">Interactive</p>
-          <h2 class="display text-3xl sm:text-4xl">The Prompt Workbench</h2>
-          <p class="mt-3 text-sm leading-relaxed text-muted">
-            Every prompt ships with a live Workbench: fill the variables, preview
-            the result, copy it, or export a standards-compliant SKILL.md.
-            Everything runs locally in your browser — nothing is uploaded.
-          </p>
-          <a
-            href={routeFor(promptSample[0])}
-            class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:underline"
-          >
-            Try the Workbench
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <div class="rounded-lg border border-line bg-surface p-5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-faint">Workbench preview</span>
-            <span class="font-mono text-[10px] text-faint">{promptSample[0].title}</span>
-          </div>
-          <div class="mt-3 space-y-3">
-            {promptSample[0].workbench?.variables && Object.entries(promptSample[0].workbench.variables).slice(0, 2).map(([key, val]) => (
-              <div>
-                <span class="font-mono text-[10px] text-faint">{key}</span>
-                <div class="mt-1 rounded-md border border-line bg-surface2 px-3 py-2 font-mono text-xs text-text">
-                  {val.slice(0, 60)}{val.length > 60 ? "…" : ""}
-                </div>
-              </div>
-            ))}
-            <div class="rounded-md border border-line bg-surface2 p-3">
-              <p class="text-xs leading-relaxed text-muted">
-                {promptSample[0].workbench?.body?.slice(0, 120) ?? ""}{promptSample[0].workbench?.body?.length > 120 ? "…" : ""}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- Collections — editorial cards -->
+  <!-- Collections -->
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="flex items-end justify-between gap-4">
       <div>
-        <p class="section-kicker mb-2">Curated collections</p>
-        <h2 class="display text-3xl sm:text-4xl">Field guides from the index</h2>
+        <div class="mono-label mb-2">Curated collections</div>
+        <h2 class="display text-3xl sm:text-4xl">Browse collections</h2>
       </div>
       <a href={import.meta.env.BASE_URL + "/collections"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
         All collections →
       </a>
     </div>
-    <div class="mt-6 grid gap-4 md:grid-cols-3">
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
       {featuredCollections.map((c) => (
         <a
           href={`${import.meta.env.BASE_URL}/collections/${c.slug}`}
-          class="reveal group flex flex-col rounded-lg border border-line bg-surface p-5 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/50 sm:p-6"
+          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60"
         >
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-faint">Collection</span>
-            <span class="font-mono text-[10px] text-faint">{c.resourceIds.length} entries</span>
-          </div>
+          <div class="mono-label">Collection · {c.resourceIds.length} entries</div>
           <h3 class="display mt-2 text-xl">{c.title}</h3>
           <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{c.description}</p>
           <span class="mt-4 text-sm text-accent">Explore <span aria-hidden="true">→</span></span>
@@ -357,29 +261,30 @@ const featuredCollections = collections.slice(0, 3);
     </div>
   </section>
 
-  <!-- Recently viewed (local only) -->
-  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+  <!-- Retention -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <RecentlyViewed client:visible />
   </section>
 
   <!-- Trust band -->
   <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-    <div class="reveal grid gap-4 rounded-lg border border-line bg-surface p-6 sm:grid-cols-3 sm:p-8">
+    <div class="reveal grid gap-4 rounded-2xl border border-line bg-surface p-8 sm:grid-cols-3 sm:p-10">
       <div>
-        <p class="section-kicker mb-2">No friction</p>
+        <div class="mono-label mb-2">No friction</div>
         <p class="text-sm leading-relaxed text-muted">
-          No signup, no account, no prompt submissions. Copy what you need and leave.
+          No signup, no account, no prompt submissions. Copy what you need and
+          leave.
         </p>
       </div>
       <div>
-        <p class="section-kicker mb-2">Verified sources</p>
+        <div class="mono-label mb-2">Verified sources</div>
         <p class="text-sm leading-relaxed text-muted">
           Every entry is linked to its original source and labeled with an honest
           verification status.
         </p>
       </div>
       <div>
-        <p class="section-kicker mb-2">Private by design</p>
+        <div class="mono-label mb-2">Private by design</div>
         <p class="text-sm leading-relaxed text-muted">
           The Workbench runs locally in your browser. Bookmarks and history stay
           on your device.

@@ -46,11 +46,9 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
 
 <header class="sticky top-0 z-50 h-16 border-b border-line bg-bg/85 backdrop-blur-md">
   <div class="mx-auto flex h-full max-w-6xl items-center gap-3 px-4 sm:px-6">
-    <a
-      href={BASE + "/"} data-home-url={BASE + "/"} class="flex shrink-0 items-center gap-2.5" aria-label="Agent Skillmark home"
-    >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6" />
+    <a href={BASE + "/"} data-home-url={BASE + "/"} class="flex shrink-0 items-center gap-3" aria-label="Agent Skillmark home">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.6" />
         <path d="M8 16V8l8 8M8 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
       <span class="display text-lg tracking-wide">Agent Skillmark</span>
@@ -62,9 +60,9 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         <a
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-md border px-3 py-1.5 text-sm transition-colors ${
+          class={`rounded-full border px-3 py-2 text-sm transition-colors ${
             isActive(l.href)
-              ? "border-line bg-surface text-text font-medium"
+              ? "border border-line bg-surface text-text font-medium"
               : "border-transparent text-muted hover:bg-surface2 hover:text-text"
           }`}
         >
@@ -80,30 +78,30 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-expanded="false"
           aria-haspopup="true"
           data-dropdown-trigger="prompts"
-          class={`flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm transition-colors ${
+          class={`flex items-center gap-1 rounded-full border px-3 py-2 text-sm transition-colors ${
             promptActive
-              ? "border-line bg-surface text-text font-medium"
+              ? "border border-line bg-surface text-text font-medium"
               : "border-transparent text-muted hover:bg-surface2 hover:text-text"
           }`}
           onclick="event.preventDefault(); window.__toggleDropdown('prompts')"
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__toggleDropdown('prompts')}"
         >
           Prompts
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="transition-transform">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="transition-transform">
             <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </a>
         <div
           data-dropdown-menu="prompts"
           role="menu"
-          class="absolute left-0 top-full z-50 mt-1 hidden w-44 min-w-[170px] whitespace-nowrap overflow-hidden rounded-lg border border-line bg-surface py-1 shadow-lg"
+          class="absolute left-0 top-full z-50 mt-1 hidden w-48 min-w-[180px] whitespace-nowrap overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg"
         >
           {promptLinks.map((l) => (
             <a
               href={l.href}
               role="menuitem"
               aria-current={isActive(l.href) ? "page" : undefined}
-              class={`block px-3 py-1.5 text-sm transition-colors hover:bg-surface2 ${
+              class={`block px-3 py-2 text-sm transition-colors hover:bg-surface2 ${
                 isActive(l.href)
                   ? "font-medium text-accent"
                   : "text-muted"
@@ -123,24 +121,24 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-haspopup="true"
           aria-label="More navigation"
           data-dropdown-trigger="more"
-          class="flex items-center gap-1 rounded-md border border-transparent px-3 py-1.5 text-sm text-muted transition-colors hover:bg-surface2 hover:text-text"
+          class="flex items-center gap-1 rounded-full border border-transparent px-3 py-2 text-sm text-muted transition-colors hover:bg-surface2 hover:text-text"
           onclick="window.__toggleDropdown('more')"
         >
           More
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
         <div
           data-dropdown-menu="more"
           role="menu"
-          class="absolute left-0 top-full z-50 mt-1 hidden w-44 min-w-[170px] whitespace-nowrap overflow-hidden rounded-lg border border-line bg-surface py-1 shadow-lg"
+          class="absolute left-0 top-full z-50 mt-1 hidden w-48 min-w-[180px] whitespace-nowrap overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg"
         >
           {secondaryLinks.map((l) => (
             <a
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
-              class={`block px-3 py-1.5 text-sm transition-colors hover:bg-surface2 ${
+              class={`block px-3 py-2 text-sm transition-colors hover:bg-surface2 ${
                 isActive(l.href) ? "font-medium text-text" : "text-muted"
               }`}
             >
@@ -153,16 +151,16 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
 
     <div class="ml-auto flex items-center gap-2">
       <!-- Compact search — only on large screens, clearly a quick search -->
-      <div class="hidden w-44 xl:block">
-        <SearchBar resources={resources} compact placeholder="Search…" />
+      <div class="hidden w-48 xl:block">
+        <SearchBar resources={resources} compact placeholder="Quick search…" />
       </div>
       <a
         href={BASE + "/bookmarks"}
-        class="flex h-8 items-center gap-1.5 rounded-md border border-line px-2.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+        class="flex h-9 items-center gap-2 rounded-full border border-line px-3 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
         aria-label="Saved resources — view your bookmarks"
         title="Saved resources"
       >
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
         </svg>
         <span class="hidden sm:inline">Saved</span>
@@ -181,9 +179,9 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         <a
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
+          class={`rounded-full border px-3 py-2 text-xs transition-colors ${
             isActive(l.href)
-              ? "border-line bg-surface text-text font-medium"
+              ? "border border-line bg-surface text-text font-medium"
               : "border-line text-muted hover:bg-surface2 hover:text-text"
           }`}
         >
@@ -197,15 +195,15 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           type="button"
           aria-expanded={promptActive ? "true" : "false"}
           aria-controls="mobile-prompts-menu"
-          class={`flex w-full items-center justify-between rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
+          class={`flex w-full items-center justify-between rounded-full border px-3 py-2 text-xs transition-colors ${
             promptActive
-              ? "border-line bg-surface text-text font-medium"
+              ? "border border-line bg-surface text-text font-medium"
               : "border-line text-muted hover:bg-surface2 hover:text-text"
           }`}
           onclick="window.__toggleMobilePrompts(this)"
         >
           Prompts
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="transition-transform">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="transition-transform">
             <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
@@ -214,7 +212,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
             <a
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
-              class={`rounded-md px-2.5 py-1.5 text-xs transition-colors ${
+              class={`rounded-full px-3 py-2 text-xs transition-colors ${
                 isActive(l.href)
                   ? "bg-surface font-medium text-accent"
                   : "border border-line text-muted"
@@ -230,9 +228,9 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         <a
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
+          class={`rounded-full border px-3 py-2 text-xs transition-colors ${
             isActive(l.href)
-              ? "border-line bg-surface text-text font-medium"
+              ? "border border-line bg-surface text-text font-medium"
               : "border-line text-muted hover:bg-surface2 hover:text-text"
           }`}
         >

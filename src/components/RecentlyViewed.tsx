@@ -36,10 +36,10 @@ export default function RecentlyViewed() {
   if (items.length === 0) return null;
 
   return (
-    <section className="border border-line bg-surface p-6 sm:p-8">
+    <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
       <div className="flex items-center justify-between">
         <div>
-          <p className="section-kicker mb-2">Since your last visit</p>
+          <div className="mono-label mb-2">Since your last visit</div>
           <h2 className="display text-2xl">Pick up where you left off</h2>
         </div>
         <a
@@ -49,12 +49,12 @@ export default function RecentlyViewed() {
           All bookmarks →
         </a>
       </div>
-      <div className="mt-5 grid gap-px sm:grid-cols-2">
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {items.slice(0, 4).map((it) => (
           <a
             key={it.slug}
             href={it.url}
-            className="group flex items-center justify-between gap-3 border border-line bg-surface p-4 transition-colors hover:border-accent/60"
+            className="group flex items-center justify-between gap-3 rounded-xl border border-line bg-surface2 p-4 transition-colors hover:border-accent/60"
           >
             <div className="min-w-0">
               <div className="mono-label">{typeLabel(it.type)}</div>
