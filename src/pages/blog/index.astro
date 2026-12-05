@@ -19,7 +19,7 @@ const posts = blogData.posts.map((p) => ({
   resources={resources}
 >
   <section class="mx-auto max-w-3xl px-4 pt-14 pb-10 sm:px-6">
-    <div class="mono-label">Notes</div>
+    <p class="section-kicker">Notes</p>
     <h1 class="display mt-3 text-4xl sm:text-5xl">Blog</h1>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
       Working lists of the AI skills, prompts and MCP servers I actually
@@ -33,7 +33,7 @@ const posts = blogData.posts.map((p) => ({
       {posts.map((post) => (
         <a
           href={`${import.meta.env.BASE_URL}/blog/${post.slug}`}
-          class="reveal group block rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
+          class="reveal group block rounded-lg border border-line bg-surface p-6 transition-[border-color] hover:border-accent/60 sm:p-7"
         >
           <div class="flex items-center gap-3 text-xs text-faint mono">
             <time>{post.date}</time>

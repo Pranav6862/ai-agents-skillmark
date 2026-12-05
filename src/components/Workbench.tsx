@@ -14,12 +14,11 @@ interface WorkbenchProps {
   skillName?: string;
   skillDescription?: string;
   installGuide?: string;
-  installCommand?: string;
   slug: string;
   formats: string[];
 }
 
-type Format = "skillmd" | "ready" | "install" | "md";
+type Format = "preview" | "skillmd" | "install";
 
 function buildSkillMd(
   name: string,
@@ -30,13 +29,37 @@ function buildSkillMd(
   return `---\nname: ${name}\ndescription: ${toYamlString(desc)}\n---\n\n${filledBody}\n`;
 }
 
+/**
+ * Parse a full SKILL.md source string back into its parts.
+ * Extracts the YAML frontmatter (name, description) and the body.
+ * Used when the user edits the Raw SKILL.md view.
+ */
+function parseSkillMd(
+  text: string
+): { name: string; description: string; body: string } {
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (m) {
+    const yaml = m[1];
+    const body = m[2] ?? "";
+    const nameM = yaml.match(/^name:\s*(.+)$/m);
+    const descM = yaml.match(/^description:\s*(.+)$/m);
+    return {
+      name: nameM ? nameM[1].trim().replace(/^["']|["']$/g, "") : "",
+      description: descM
+        ? descM[1].trim().replace(/^["']|["']$/g, "")
+        : "",
+      body,
+    };
+  }
+  return { name: "", description: "", body: text };
+}
+
 export default function Workbench({
   body,
   variables = {},
   skillName,
   skillDescription,
   installGuide,
-  installCommand,
   slug,
   formats,
 }: WorkbenchProps) {
@@ -50,14 +73,18 @@ export default function Workbench({
     return map;
   }, [detected, variables]);
 
-  const [values, setValues] = useState<Record<string, string>>(allVars);
+  // Editable body — the source the user can edit in Raw SKILL.md view.
   const [editable, setEditable] = useState(body);
+  // Local name/description — updated when the user edits frontmatter in Raw view.
+  const [localName, setLocalName] = useState(skillName || "");
+  const [localDesc, setLocalDesc] = useState(skillDescription || "");
+
+  const [values, setValues] = useState<Record<string, string>>(allVars);
   const [format, setFormat] = useState<Format>(
-    formats.includes("skillmd") ? "skillmd" : "ready"
+    formats.includes("preview") ? "preview" : formats.includes("skillmd") ? "skillmd" : "install"
   );
-  const [view, setView] = useState<"read" | "raw">("read");
   const [copied, setCopied] = useState(false);
-  const [installCopied, setInstallCopied] = useState(false);
+  const [resetFlash, setResetFlash] = useState(false);
 
   const varKeys = Object.keys(allVars).join("|");
   const [synced, setSynced] = useState(varKeys);
@@ -66,39 +93,35 @@ export default function Workbench({
     setValues({ ...allVars });
   }
 
-  // Track the copy-feedback timeout so it can be cleared on unmount.
+  // Track copy-feedback timeout so it can be cleared on unmount.
   const copyTimerRef = useRef<number>(0);
   useEffect(() => {
     return () => window.clearTimeout(copyTimerRef.current);
   }, []);
 
+  // Derived: filled body with variables substituted.
   const filled = useMemo(() => fillPrompt(editable, values), [editable, values]);
 
-  const offerSkill = formats.includes("skillmd");
-  const offerInstall = formats.includes("install");
+  // Derived: full SKILL.md source (frontmatter + filled body).
+  const skillMd = useMemo(
+    () => buildSkillMd(slugify(localName || slug), localDesc || "", filled),
+    [localName, localDesc, filled, slug]
+  );
 
+  // Format availability
+  const offerPreview = formats.includes("preview") || formats.includes("skillmd") || formats.includes("ready") || formats.includes("md");
+  const offerSkillMd = formats.includes("skillmd") || formats.includes("preview") || formats.includes("ready") || formats.includes("md");
+  const offerInstall = formats.includes("install") && !!installGuide;
+  const isSkill = offerSkillMd;
+
+  // Output per format — the "currently selected output"
   const output = useMemo(() => {
-    if (format === "skillmd") {
-      return buildSkillMd(
-        slugify(skillName || slug),
-        skillDescription || "",
-        filled
-      );
-    }
-    if (format === "install") {
-      if (installGuide) return installGuide;
-      return `## Copy and use\n\n1. Copy the ready-to-use prompt below.\n2. Paste it into your AI tool.\n3. Fill in anything still marked {{...}}.\n\n---\n\n${filled}`;
-    }
-    if (format === "md") {
-      return `# ${skillName || slug}\n\n${filled}`;
-    }
-    return filled;
-  }, [format, filled, skillName, skillDescription, installGuide, slug]);
+    if (format === "skillmd") return skillMd;
+    if (format === "install") return installGuide || "";
+    return filled; // preview
+  }, [format, skillMd, installGuide, filled]);
 
-  const filename =
-    format === "skillmd" ? `${slugify(skillName || slug)}.md` : `${slug}.md`;
-
-  // Readable markdown rendering for the read view
+  // Readable markdown rendering for the Preview view
   const renderedHtml = useMemo(() => {
     try {
       return marked.parse(filled, { async: false }) as string;
@@ -107,7 +130,17 @@ export default function Workbench({
     }
   }, [filled]);
 
-  const copy = async (text: string, which: "main" | "install") => {
+  const filename = `${slugify(localName || slug)}.md`;
+
+  // Detect whether variables have been modified from their defaults
+  const varsModified = useMemo(() => {
+    return Object.keys(allVars).some((k) => values[k] !== (allVars[k] ?? ""));
+  }, [values, allVars]);
+
+  const bodyModified = useMemo(() => editable !== body, [editable, body]);
+  const hasModifications = varsModified || bodyModified;
+
+  const copy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -120,17 +153,13 @@ export default function Workbench({
       document.execCommand("copy");
       ta.remove();
     }
-    if (which === "install") setInstallCopied(true);
-    else setCopied(true);
+    setCopied(true);
     window.clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = window.setTimeout(() => {
-      if (which === "install") setInstallCopied(false);
-      else setCopied(false);
-    }, 1600);
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1600);
   };
 
   const download = () => {
-    const blob = new Blob([output], { type: "text/markdown;charset=utf-8" });
+    const blob = new Blob([skillMd], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -142,87 +171,83 @@ export default function Workbench({
   };
 
   const reset = () => {
-    const fresh: Record<string, string> = {};
-    Object.keys(allVars).forEach((v) => (fresh[v] = allVars[v] ?? ""));
-    setValues(fresh);
+    const doReset = () => {
+      const fresh: Record<string, string> = {};
+      Object.keys(allVars).forEach((v) => (fresh[v] = allVars[v] ?? ""));
+      setValues(fresh);
+      setEditable(body);
+      setLocalName(skillName || "");
+      setLocalDesc(skillDescription || "");
+      setResetFlash(true);
+      window.setTimeout(() => setResetFlash(false), 1600);
+    };
+    // Confirm before discarding substantial edits
+    if (hasModifications && !window.confirm("Reset all variables and edits to their defaults?")) {
+      return;
+    }
+    doReset();
   };
 
-  const isSkill = offerSkill;
-  const primaryLabel = isSkill ? "Copy skill" : "Copy prompt";
-  const primaryText = isSkill
-    ? "Full skill, ready to paste"
-    : "Ready to paste into any AI tool";
+  // Handle Raw SKILL.md edits: parse frontmatter + body, update local state
+  const handleSkillMdEdit = (text: string) => {
+    const parsed = parseSkillMd(text);
+    if (parsed.name) setLocalName(parsed.name);
+    if (parsed.description) setLocalDesc(parsed.description);
+    setEditable(parsed.body);
+  };
 
-  const formatTabs: { id: Format; label: string; hint: string }[] = [
-    {
-      id: "skillmd",
-      label: "SKILL.md",
-      hint: "Frontmatter + body",
-    },
-    { id: "ready", label: "Body", hint: "Markdown only" },
-    { id: "install", label: "Install", hint: "Setup steps" },
-    { id: "md", label: "Download", hint: ".md file" },
-  ].filter((t) =>
-    t.id === "skillmd" ? offerSkill : t.id === "install" ? offerInstall : true
-  );
+  const primaryLabel = isSkill ? "Copy skill" : "Copy prompt";
+
+  // Build toolbar tabs — only include formats that are available
+  const toolbarTabs: { id: Format; label: string }[] = [];
+  if (offerPreview || offerSkillMd) {
+    toolbarTabs.push({ id: "preview", label: "Preview" });
+  }
+  if (offerSkillMd) {
+    toolbarTabs.push({ id: "skillmd", label: "Raw SKILL.md" });
+  }
+  if (offerInstall) {
+    toolbarTabs.push({ id: "install", label: "Install Guide" });
+  }
+
+  // Ensure current format is valid for available tabs
+  const validFormat = toolbarTabs.some((t) => t.id === format) ? format : toolbarTabs[0]?.id ?? "preview";
 
   return (
     <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
       <div className="flex flex-col gap-5">
-        {/* Header */}
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        {/* A. Workbench Header */}
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="mono-label mb-2">Workbench</div>
-            <h3 className="display text-2xl sm:text-[1.6rem]">
-              Copy-ready in one click.
-            </h3>
-            <p className="mt-1 text-sm text-muted">{primaryText}</p>
+            <div className="mono-label mb-1">Workbench</div>
+            <p className="text-sm text-muted">Your skill, ready to use.</p>
           </div>
-          <button
-            type="button"
-            onClick={reset}
-            className="rounded-full border border-line px-4 py-2 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
-          >
-            Reset variables
-          </button>
-        </div>
-
-        {/* Primary copy action — always visible, always first */}
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => copy(output, "main")}
-            className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-[#15120e] shadow-sm transition-transform hover:scale-[1.02] active:scale-95"
-          >
-            {copied ? "Copied to clipboard ✓" : primaryLabel}
-          </button>
-          {installCommand && (
+          <div className="flex items-center gap-3">
+            {hasModifications && (
+              <button
+                type="button"
+                onClick={reset}
+                className={`text-xs font-medium transition-colors ${
+                  resetFlash
+                    ? "text-accent"
+                    : "text-faint hover:text-text"
+                }`}
+                aria-label="Reset variables and edits"
+              >
+                {resetFlash ? "Reset done ✓" : "Reset"}
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => copy(installCommand, "install")}
-              className="rounded-full border border-line bg-surface2 px-5 py-3 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent"
+              onClick={() => copy(skillMd)}
+              className={`rounded-full px-5 py-2 text-sm font-semibold text-[#15120e] shadow-sm transition-all hover:opacity-90 active:scale-95 ${
+                copied ? "bg-accent/60" : "bg-accent"
+              }`}
             >
-              {installCopied ? "Install copied ✓" : "Copy install"}
-            </button>
-          )}
-        </div>
-
-        {/* Install command chip */}
-        {installCommand && (
-          <div className="flex items-center gap-2 rounded-xl border border-line bg-surface2 p-3">
-            <span className="mono-label shrink-0">$</span>
-            <code className="flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12.5px] text-text">
-              {installCommand}
-            </code>
-            <button
-              type="button"
-              onClick={() => copy(installCommand, "install")}
-              className="shrink-0 rounded-lg border border-line px-3 py-1 text-[11px] text-muted transition-colors hover:border-accent hover:text-accent"
-            >
-              {installCopied ? "✓" : "Copy"}
+              {copied ? "Copied to clipboard ✓" : primaryLabel}
             </button>
           </div>
-        )}
+        </div>
 
         {/* Variables */}
         {detected.length > 0 && (
@@ -247,93 +272,67 @@ export default function Workbench({
           </div>
         )}
 
-        {/* Format tabs */}
-        <div className="flex flex-wrap gap-2 rounded-xl border border-line bg-surface2 p-2">
-          {formatTabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setFormat(t.id)}
-              title={t.hint}
-              className={`flex-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
-                format === t.id
-                  ? "bg-accent text-[#15120e]"
-                  : "text-muted hover:text-text"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+        {/* B. Single Content Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface2 p-1.5">
+          <div className="flex flex-wrap gap-1">
+            {toolbarTabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setFormat(t.id)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                  validFormat === t.id
+                    ? "bg-accent text-[#15120e]"
+                    : "text-muted hover:text-text"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <span className="mono-label text-xs text-faint whitespace-nowrap">
+            {output.length} chars
+          </span>
         </div>
 
-        {/* View toggle: read (rendered markdown) / raw (editable text) */}
-        {format !== "install" && (
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex gap-2 rounded-xl border border-line bg-surface2 p-2">
-              <button
-                type="button"
-                onClick={() => setView("read")}
-                className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
-                  view === "read"
-                    ? "bg-accent text-[#15120e]"
-                    : "text-muted hover:text-text"
-                }`}
-              >
-                Read
-              </button>
-              <button
-                type="button"
-                onClick={() => setView("raw")}
-                className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
-                  view === "raw"
-                    ? "bg-accent text-[#15120e]"
-                    : "text-muted hover:text-text"
-                }`}
-              >
-                Edit raw
-              </button>
-            </div>
-            <span className="text-xs text-faint">{output.length} chars</span>
-          </div>
-        )}
+        {/* C. Content Area — single container, stable dimensions */}
+        <div className="min-h-[16rem]">
+          {validFormat === "preview" && (
+            <div
+              className="wb-prose max-w-none overflow-auto rounded-xl border border-line bg-surface2 p-5 text-sm leading-relaxed text-text"
+              dangerouslySetInnerHTML={{ __html: renderedHtml }}
+            />
+          )}
 
-        {/* Editable template (kept compact, raw mode) */}
-        {view === "raw" && format !== "install" && (
-          <textarea
-            value={editable}
-            onChange={(e) => setEditable(e.target.value)}
-            rows={10}
-            className="w-full resize-y rounded-xl border border-line bg-surface2 p-4 font-mono text-[12px] leading-relaxed text-text outline-none focus:border-accent"
-          />
-        )}
+          {validFormat === "skillmd" && (
+            <textarea
+              value={skillMd}
+              onChange={(e) => handleSkillMdEdit(e.target.value)}
+              rows={14}
+              spellCheck={false}
+              className="w-full resize-y rounded-xl border border-line bg-surface2 p-4 font-mono text-[12px] leading-relaxed text-text outline-none focus:border-accent"
+            />
+          )}
 
-        {/* Preview / read view */}
-        {format !== "install" && view === "read" && (
-          <div
-            className="wb-prose max-w-none overflow-auto rounded-xl border border-line bg-surface2 p-5 text-sm leading-relaxed text-text"
-            dangerouslySetInnerHTML={{ __html: renderedHtml }}
-          />
-        )}
+          {validFormat === "install" && (
+            <pre className="max-h-[22rem] overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-surface2 p-4 font-mono text-[12px] leading-relaxed text-text">
+              {output}
+            </pre>
+          )}
+        </div>
 
-        {/* Install view */}
-        {format === "install" && (
-          <pre className="max-h-[22rem] overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-surface2 p-4 font-mono text-[12px] leading-relaxed text-text">
-            {output}
-          </pre>
-        )}
-
-        {/* Secondary actions */}
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={download}
-            className="rounded-full border border-line px-5 py-3 text-sm text-text transition-colors hover:border-accent hover:text-accent"
-          >
-            Download {filename}
-          </button>
+        {/* Footer: Download + privacy note */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
           <span className="text-xs text-faint">
             Everything runs locally in your browser. Nothing is uploaded.
           </span>
+          <button
+            type="button"
+            onClick={download}
+            className="rounded-full border border-line px-4 py-1.5 text-xs font-medium text-muted transition-colors hover:border-accent hover:text-accent"
+          >
+            Download {filename}
+          </button>
         </div>
       </div>
     </div>

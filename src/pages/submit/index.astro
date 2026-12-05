@@ -11,12 +11,12 @@ const CONTACT = "curator@agent-skillmark.example";
   resources={resources}
 >
   <article class="mx-auto max-w-2xl px-4 pt-12 pb-20 sm:px-6">
-    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-faint">
       <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>
       <span> / </span>
       <span class="text-muted">Submit</span>
     </nav>
-    <div class="mono-label">Submit</div>
+    <p class="section-kicker">Submit</p>
     <h1 class="display mt-3 text-4xl sm:text-5xl">Submit a skill</h1>
     <p class="mt-4 text-lg leading-relaxed text-muted">
       Found a verified AI agent skill, prompt, tool or MCP server that belongs
@@ -27,7 +27,7 @@ const CONTACT = "curator@agent-skillmark.example";
 
     <div class="mt-8 space-y-6">
       <div class="card">
-        <div class="mono-label mb-2">What to include</div>
+        <p class="section-kicker mb-2">What to include</p>
         <ul class="list-disc space-y-1 pl-5 text-muted">
           <li>The source URL (GitHub repo, official page, or directory listing)</li>
           <li>What it does, in one line</li>
@@ -37,7 +37,7 @@ const CONTACT = "curator@agent-skillmark.example";
       </div>
 
       <div class="card">
-        <div class="mono-label mb-2">How submissions are handled</div>
+        <p class="section-kicker mb-2">How submissions are handled</p>
         <ol class="list-decimal space-y-1 pl-5 text-muted">
           <li>Your submission lands in the private curator inbox as <em>pending</em>.</li>
           <li>The curator verifies the source exists and checks metadata, license and maintenance.</li>
@@ -47,7 +47,7 @@ const CONTACT = "curator@agent-skillmark.example";
       </div>
 
       <div class="card">
-        <div class="mono-label mb-2">Send your submission</div>
+        <p class="section-kicker mb-2">Send your submission</p>
         <p class="text-muted">
           Email the details to the curator address. Include the source link and
           a one-line description — that's enough to start the review.

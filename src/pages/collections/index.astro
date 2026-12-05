@@ -10,7 +10,7 @@ import { collections, resources } from "../../data/resources";
 >
   <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
     <div class="max-w-2xl">
-      <div class="mono-label">Curated</div>
+      <p class="section-kicker">Curated</p>
       <h1 class="display mt-3 text-4xl sm:text-5xl">Collections</h1>
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
         Hand-picked sets with a real selection criterion — not listicle filler.
@@ -21,14 +21,14 @@ import { collections, resources } from "../../data/resources";
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="grid gap-px md:grid-cols-2">
       {collections.map((c) => (
         <a
           href={`${import.meta.env.BASE_URL}/collections/${c.slug}`}
-          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
+          class="reveal group flex flex-col border border-line bg-surface p-6 transition-[border-color] hover:border-accent/60 sm:p-7"
         >
           <div class="flex items-center justify-between">
-            <span class="mono-label">Collection</span>
+            <span class="mono-label">collection</span>
             <span class="mono-label text-faint">{c.resourceIds.length} entries · {c.updated}</span>
           </div>
           <h2 class="display mt-3 text-2xl">{c.title}</h2>
