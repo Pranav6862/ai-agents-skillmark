@@ -9,7 +9,6 @@ import { resources, collections } from "../data/resources";
 import { typeLabel, verificationLabel } from "../lib/utils";
 
 const trending = resources.filter((r) => r.trending).slice(0, 4);
-const fresh = resources.filter((r) => r.new || r.added >= "2026-11-28").slice(0, 4);
 const prompts = resources.filter((r) => r.type === "prompt").slice(0, 3);
 const repos = resources.filter((r) => r.type === "repo").slice(0, 3);
 const featuredCollections = collections.slice(0, 3);
@@ -143,28 +142,6 @@ const quickActions = [
       ))}
     </div>
   </section>
-
-  <!-- Fresh -->
-  {fresh.length > 0 && (
-    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <div class="mono-label mb-2">New on the shelf</div>
-          <h2 class="display text-3xl sm:text-4xl">Recently added</h2>
-        </div>
-        <a href={import.meta.env.BASE_URL + "/skills"} class="hidden shrink-0 text-sm text-accent hover:underline sm:block">
-          All new →
-        </a>
-      </div>
-        <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {fresh.map((r) => (
-          <div class="reveal h-full">
-            <ResourceCard resource={r} href={routeFor(r)} external={r.type === "tool"} compact badge="NEW" />
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
 
   <!-- UI/UX spotlight -->
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
