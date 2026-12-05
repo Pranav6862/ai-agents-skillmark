@@ -33,6 +33,18 @@ const routeMap: Record<string, string> = {
   tool: r.sourceUrl,
 };
 
+// Listing route for the breadcrumb's parent link (e.g. "Skills" → /skills).
+// Previously derived via split/slice which collapsed to the site root and
+// sent users to the homepage instead of the listing page.
+const listingRoute: Record<string, string> = {
+  skill: `${import.meta.env.BASE_URL}/skills`,
+  prompt: `${import.meta.env.BASE_URL}/prompts`,
+  repo: `${import.meta.env.BASE_URL}/repos`,
+  mcp: `${import.meta.env.BASE_URL}/mcp`,
+  guide: `${import.meta.env.BASE_URL}/guides`,
+  tool: `${import.meta.env.BASE_URL}/`,
+};
+
 const isSkill = r.type === "skill";
 
 // Build a link to the upstream LICENSE file for MIT/Apache-licensed resources.
@@ -58,7 +70,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
     <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
       <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>
       <span> / </span>
-      <a href={routeMap[r.type] ? routeMap[r.type].split("/").slice(0, 2).join("/") : import.meta.env.BASE_URL + "/"} class="hover:text-text">
+      <a href={listingRoute[r.type] ?? import.meta.env.BASE_URL + "/"} class="hover:text-text">
         {breadcrumbLabel}
       </a>
       <span> / </span>
