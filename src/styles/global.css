@@ -1,14 +1,9 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Agent Skillmark — Curated Index design system
-
-   Direction C: The Curated Index.
-   A carefully maintained technical resource publication.
-
-   Two themes: "ink" (warm near-black) and "paper" (warm off-white).
+   Agent Skillmark design system
+   Two themes: "ink" (default, warm near-black) and "paper".
    One restrained accent — copper/amber. No AI gradients.
-   No glassmorphism. No decorative 3D. Content is the visual.
    ============================================================ */
 
 @theme inline {
@@ -21,15 +16,18 @@
   --color-faint: var(--c-faint);
   --color-accent: var(--c-accent);
   --color-accent2: var(--c-accent2);
-
-  /* Typography — distinct display serif, readable body, technical mono */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
 }
 
 :root {
-  /* ---- Spacing design tokens (4px base unit) ---- */
+  /* ---- Spacing design tokens (4px base unit) ----
+     Multiples of 4px. These are semantic references — Tailwind's
+     default scale already maps to these values (p-1=4, p-2=8, p-3=12,
+     p-4=16, p-5=20, p-6=24, p-8=32, p-10=40, p-12=48, p-16=64,
+     p-20=80, p-24=96). Fractional values (0.5, 1.5, 2.5, 3.5) are
+     non-standard and break the visual rhythm — use integer tokens. */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -46,7 +44,7 @@
   --page-max-width: 1280px;
   --navbar-height: 64px;
 
-  /* ---- Color tokens — ink (dark) ---- */
+  /* ---- Color tokens ---- */
   --c-bg: #0c0a08;
   --c-surface: #15120e;
   --c-surface2: #1d1914;
@@ -60,7 +58,6 @@
 }
 
 html[data-theme="paper"] {
-  /* ---- Color tokens — paper (light) ---- */
   --c-bg: #f3efe7;
   --c-surface: #fbf8f2;
   --c-surface2: #f6f1e8;
@@ -128,7 +125,9 @@ body {
 }
 .fade-up { animation: fadeUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
-/* Staggered grid reveal */
+/* Staggered grid reveal: each item in a .sm-cascade parent animates
+   in sequence with a short cascade, so grids feel composed rather than
+   popping all at once. Delay is set inline per item via --stagger. */
 .js .sm-cascade > * {
   opacity: 0;
   transform: translateY(12px);
@@ -142,7 +141,8 @@ body {
   transform: none;
 }
 
-/* Directional reveal variants */
+/* Directional reveal variants — varied motion so sections don't all feel
+   identical. Each is a distinct reveal, not a single generic fade. */
 .js .sm-slide-in {
   opacity: 0;
   transform: translateX(-24px);
@@ -161,6 +161,87 @@ body {
 }
 .js .sm-scale-up.in { opacity: 1; transform: none; }
 
+/* Heading shimmer sweep: a subtle light sweep crosses the display heading
+   on reveal — a distinct touch that doesn't read as a template fade. */
+.js .sm-glow {
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js .sm-glow.in { opacity: 1; transform: none; }
+.js .sm-glow.in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(245, 197, 120, 0.18), transparent);
+  background-size: 200% 100%;
+  animation: smGlowSweep 1.2s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes smGlowSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Magnetic hover on interactive cards: a subtle lift that responds to
+   pointer position. Respects reduced-motion via the global guard. */
+@media (hover: hover) and (pointer: fine) {
+  .sm-lift {
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+                box-shadow 0.25s ease;
+  }
+  .sm-lift:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes cursorPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.35); opacity: 0.5; }
+}
+
+/* Liquid cursor reveal — a soft radial mask follows the pointer */
+.cursor-reveal {
+  position: relative;
+}
+
+/* Clip-path reveal used on section images */
+.clip-reveal {
+  clip-path: none;
+}
+.js .clip-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .clip-reveal.in {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Genie scroll stretch */
+.genie {
+  transform: none;
+}
+.js .genie {
+  transform: scaleY(0.94);
+  transform-origin: top;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .genie.in {
+  transform: scaleY(1);
+}
+
 /* Heading sweep — entrance animation on primary page headings */
 .js .heading-sweep {
   opacity: 0;
@@ -171,19 +252,33 @@ body {
   opacity: 1;
   transform: none;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .js .heading-sweep {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .js .reveal, .js .sm-cascade > *, .js .sm-slide-in, .js .sm-scale-up {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  .fade-up { animation: none !important; }
+}
+
+/* Empty state — used on topic/platform pages with no resources */
+.empty {
+  border: 1px dashed var(--c-line);
+  border-radius: 0.75rem;
+  background: var(--c-surface);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--c-muted);
+}
+
+/* Marquee for ticker */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
 }
 
 /* ---------- Type ---------- */
@@ -196,40 +291,46 @@ body {
   text-wrap: balance;
 }
 
-/* Curated Index: mono-label is reserved for technical identifiers only.
-   Section labels use a subtle sans-serif kicker instead. */
 .mono-label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--c-faint);
-}
-
-/* Section kicker — sans-serif, smaller, used for section labels */
-.section-kicker {
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--c-faint);
+  color: var(--c-muted);
 }
 
 .hairline {
   border-top: 1px solid var(--c-line);
 }
 
-/* ---------- Intro overlay (lightweight typographic intro) ---------- */
+/* ---------- Intro overlay ---------- */
 
-/* Gate: when the inline script has already marked the intro as shown */
+/*
+  Fail-safe exit: even if the JS driving the intro never runs or stalls
+  (rAF throttling in sandboxed/background iframes, WebGL failures),
+  a pure-CSS animation guarantees the overlay fades away on its own.
+  Delayed to match the JS safety net (~10s).
+*/
+
+/* Gate: when the inline script has already marked the intro as shown
+  for this session (refresh, internal nav, logo click → homepage),
+  hide the overlay immediately via CSS — before React hydrates.
+  Prevents a black-screen flash during SSR-to-hydration transition. */
 html[data-intro="off"] #intro-overlay {
   display: none !important;
 }
 
 @keyframes introExit {
-  0% { opacity: 1; transform: none; pointer-events: auto; }
-  100% { opacity: 0; transform: translateY(-1.5%); pointer-events: none; }
+  0% {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-1.5%);
+    pointer-events: none;
+  }
 }
 
 #intro-overlay {
@@ -238,192 +339,231 @@ html[data-intro="off"] #intro-overlay {
   z-index: 60;
   background: var(--c-bg);
   pointer-events: none;
-  animation: introExit 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 10s forwards;
+  animation: introExit 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 10s forwards;
 }
 
-/* Typographic intro — the SKILLMARK wordmark focuses from blur,
-   a hairline rule draws beneath it, and the enter control appears. */
-@keyframes introTitleIn {
-  0% { opacity: 0; filter: blur(18px); transform: translateY(14px); }
-  100% { opacity: 1; filter: blur(0); transform: translateY(0); }
-}
-@keyframes introRuleDraw {
-  0% { transform: scaleX(0); }
-  100% { transform: scaleX(1); }
-}
-@keyframes introSubIn {
-  0% { opacity: 0; transform: translateY(10px); }
-  100% { opacity: 1; transform: translateY(0); }
+#intro-overlay canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-#intro-overlay .intro-title {
-  font-family: var(--font-display);
-  font-weight: 300;
-  letter-spacing: 0.12em;
-  color: var(--c-text);
-  text-shadow: 0 0 18px rgba(232, 160, 78, 0.15);
-  opacity: 0;
+/* Whole intro is not click-to-dismiss — the control is the only way in. */
+
+/*
+  "Enter the library" control — igloo.inc-inspired: quiet, cinematic,
+  a refined text+arrow with an animated rule beneath. Appears only after
+  the full intro completes, then settles with a soft focus.
+*/
+@keyframes enterBtnIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
-#intro-overlay .intro-rule {
-  height: 1px;
-  background: var(--c-accent);
-  transform-origin: center;
-  transform: scaleX(0);
+@keyframes enterRule {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
 }
 
-#intro-overlay .intro-sub {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--c-muted);
-  opacity: 0;
+@keyframes enterArrow {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-#intro-overlay .intro-enter {
+.enter-btn-wrap {
   position: absolute;
   left: 50%;
   bottom: clamp(1.75rem, 6vh, 4rem);
   transform: translateX(-50%);
-  opacity: 0;
   pointer-events: none;
 }
 
-#intro-overlay .intro-enter button {
+.enter-btn {
+  position: relative;
   display: inline-flex;
   align-items: baseline;
-  gap: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: var(--c-text);
-  background: transparent;
-  border: none;
+  gap: 0.55em;
   cursor: pointer;
-  padding: 0.5rem 0;
-  position: relative;
+  pointer-events: auto;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: #f5e8d4;
 }
 
-#intro-overlay .intro-enter button::after {
+/* Particle convergence — dots flow inward from the edges toward the button,
+   then the button emerges from within them. */
+.enter-btn-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(232, 160, 78, 0.7) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(245, 232, 212, 0.5) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(232, 160, 78, 0.4) 1px, transparent 1.5px);
+  background-size: 18px 18px, 26px 26px, 36px 36px;
+  background-position: 0 0, 9px 9px, 18px 18px;
+  opacity: 0;
+  animation: enterConverge 500ms cubic-bezier(0.4, 0.1, 0.2, 1) 0ms both;
+}
+
+@keyframes enterConverge {
+  0% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  70% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.enter-btn__text {
+  position: relative;
+  display: inline-block;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding-bottom: 5px;
+}
+
+/* Animated rule that draws in beneath the text */
+.enter-btn__text::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 1px;
-  background: var(--c-accent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c-accent) 80%, transparent),
+    color-mix(in srgb, var(--c-accent) 20%, transparent)
+  );
   transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-origin: left center;
+  animation: enterRule 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms both;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-#intro-overlay .intro-enter button:hover::after {
+.enter-btn__arrow {
+  display: inline-block;
+  color: var(--c-accent);
+  font-size: 1rem;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.enter-btn:hover .enter-btn__text::after {
   transform: scaleX(1);
 }
 
-@keyframes introEnterIn {
-  0% { opacity: 0; transform: translate(-50%, 12px); }
-  100% { opacity: 1; transform: translate(-50%, 0); }
+.enter-btn:hover .enter-btn__arrow {
+  transform: translateX(5px);
+}
+
+.enter-btn:active {
+  transform: translateX(-50%) scale(0.985);
+  transition: transform 0.2s ease;
+}
+
+.enter-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 8px;
+  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #intro-overlay { display: none; }
+  .enter-btn-wrap,
+  .enter-btn-wrap::before,
+  .enter-btn,
+  .enter-btn__text::after,
+  .enter-btn__arrow {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
-/* ---------- Focus visibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .clip-reveal, .genie, .heading-sweep, .sm-cascade, .sm-scale-up, .sm-slide-in, .sm-glow {
+    transition: none;
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+  .fade-up { animation: none; }
+  .marquee-track { animation: none; }
+}
+
+/* Focus visibility */
 :focus-visible {
   outline: 2px solid var(--c-accent);
   outline-offset: 2px;
   border-radius: 2px;
 }
 
+/* Buttons with accent background need a dark outline for visibility */
 .bg-accent:focus-visible,
+.copy-sticky__btn--primary:focus-visible,
 .install-tab--active:focus-visible {
   outline: 2px solid #15120e;
   outline-offset: 2px;
 }
 
-/* ---------- Empty state ---------- */
-.empty {
-  text-align: center;
-  padding: 4rem 1.5rem;
-  color: var(--c-muted);
-  font-size: 0.9rem;
+/* Custom checkbox — styled to match the design system (used in filters) */
+[role="checkbox"] {
+  -webkit-tap-highlight-color: transparent;
+}
+[role="checkbox"]:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
 }
 
-/* ---------- Search dropdown ---------- */
-[data-searchbar] {
-  position: relative;
+/* Ensure card content never overflows or clips */
+.break-words {
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
-[data-search-results]:not(.hidden) {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  right: 0;
-  z-index: 50;
-  overflow: hidden;
-  border: 1px solid var(--c-line);
-  border-radius: 0.625rem;
-  background: var(--c-surface);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.5);
-}
-[data-search-results]:not(.hidden) button[data-hit] {
-  width: 100%;
-  border-radius: 0;
-  border: none;
-  border-bottom: 1px solid var(--c-line);
-  background: transparent;
-  text-align: left;
-  padding: 0.6rem 1rem;
-}
-[data-search-results]:not(.hidden) button[data-hit]:last-of-type {
-  border-bottom: none;
-}
-[data-search-results]:not(.hidden) [data-see-all] {
-  width: 100%;
-  border-radius: 0;
-  border: none;
-  background: transparent;
-  padding: 0.6rem 1rem;
-}
+
+/* Reduced motion: hide heavy animation layers */
 @media (prefers-reduced-motion: reduce) {
-  [data-search-results]:not(.hidden) button[data-hit] { transition: none; }
+  #intro-overlay { display: none; }
 }
 
-/* ---------- External link indicator ---------- */
-a[target="_blank"]::after {
-  content: "↗";
-  margin-left: 0.25rem;
-  font-size: 0.72em;
-  line-height: 1;
-  opacity: 0.5;
-  text-decoration: none;
-}
-
-/* ---------- Print stylesheet ---------- */
-@media print {
-  html, body {
-    background: #fff !important;
-    color: #000 !important;
-    overflow: visible !important;
-  }
-  a {
-    color: #000 !important;
-    text-decoration: underline !important;
-  }
-  a[target="_blank"]::after { content: ""; }
-  .no-print { display: none !important; }
-  .print-only { display: block !important; }
-}
-
-.print-only { display: none; }
-
-.no-after {
-  --after-suppress: 1;
-}
-.no-after::after { content: none !important; }
-
-/* ---------- Rendered markdown (Workbench Preview view) ---------- */
+/* ============================================================
+   Rendered markdown (Workbench "Read" view)
+   Styled to match the Agent Skillmark design system — warm, restrained.
+   ============================================================ */
 .wb-prose {
   color: var(--c-text);
 }
@@ -445,14 +585,42 @@ a[target="_blank"]::after {
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--c-line);
 }
-.wb-prose h2 { font-size: 1.2rem; margin: 1.4rem 0 0.6rem; }
-.wb-prose h3 { font-size: 1.02rem; margin: 1.1rem 0 0.4rem; }
-.wb-prose h4 { font-size: 0.92rem; margin: 1rem 0 0.3rem; font-family: var(--font-sans); font-weight: 600; letter-spacing: 0.01em; }
-.wb-prose p { margin: 0.65rem 0; line-height: 1.65; }
-.wb-prose ul, .wb-prose ol { margin: 0.65rem 0; padding-left: 1.4rem; }
-.wb-prose li { margin: 0.3rem 0; line-height: 1.6; }
-.wb-prose ul li::marker { color: var(--c-accent); }
-.wb-prose ol li::marker { color: var(--c-muted); font-family: var(--font-mono); font-size: 0.85em; }
+.wb-prose h2 {
+  font-size: 1.2rem;
+  margin: 1.4rem 0 0.6rem;
+}
+.wb-prose h3 {
+  font-size: 1.02rem;
+  margin: 1.1rem 0 0.4rem;
+}
+.wb-prose h4 {
+  font-size: 0.92rem;
+  margin: 1rem 0 0.3rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.wb-prose p {
+  margin: 0.65rem 0;
+  line-height: 1.65;
+}
+.wb-prose ul,
+.wb-prose ol {
+  margin: 0.65rem 0;
+  padding-left: 1.4rem;
+}
+.wb-prose li {
+  margin: 0.3rem 0;
+  line-height: 1.6;
+}
+.wb-prose ul li::marker {
+  color: var(--c-accent);
+}
+.wb-prose ol li::marker {
+  color: var(--c-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
 .wb-prose a {
   color: var(--c-accent);
   text-decoration: underline;
@@ -460,85 +628,266 @@ a[target="_blank"]::after {
   text-decoration-thickness: 1px;
   transition: text-decoration-thickness 0.15s;
 }
-.wb-prose a:hover { text-decoration-thickness: 2px; }
-.wb-prose strong { font-weight: 650; }
+.wb-prose a:hover {
+  text-decoration-thickness: 2px;
+}
+.wb-prose strong {
+  font-weight: 650;
+  color: var(--c-text);
+}
+.wb-prose em {
+  font-style: italic;
+}
 .wb-prose code {
   font-family: var(--font-mono);
-  font-size: 0.85em;
-  padding: 0.1rem 0.35rem;
-  border-radius: 0.25rem;
+  font-size: 0.84em;
   background: var(--c-surface2);
   border: 1px solid var(--c-line);
+  border-radius: 4px;
+  padding: 0.1rem 0.34rem;
+  color: var(--c-accent);
+  word-break: break-word;
 }
 .wb-prose pre {
   margin: 0.8rem 0;
   padding: 0.9rem 1rem;
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.wb-prose pre code {
+  font-size: 0.8rem;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--c-text);
+  white-space: pre;
+}
+.wb-prose blockquote {
+  margin: 0.8rem 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 2px solid var(--c-accent);
+  color: var(--c-muted);
+  font-style: italic;
+}
+.wb-prose blockquote p {
+  margin: 0.3rem 0;
+}
+.wb-prose hr {
+  border: none;
+  border-top: 1px solid var(--c-line);
+  margin: 1.4rem 0;
+}
+.wb-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+  font-size: 0.85rem;
+  display: block;
+  overflow-x: auto;
+}
+.wb-prose th,
+.wb-prose td {
+  border: 1px solid var(--c-line);
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.wb-prose th {
   background: var(--c-surface2);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+.wb-prose tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--c-surface2) 40%, transparent);
+}
+.wb-prose img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 0.8rem 0;
+}
+
+/* ============================================================
+   Sticky copy bar — compact sub-header below the navbar
+   Full-width, minimal, with copy actions aligned to the right.
+   ============================================================ */
+.copy-sticky {
+  position: sticky;
+  top: 4rem;
+  z-index: 40;
+  padding: 0.4rem 0;
+  background: rgba(246, 244, 239, 0.92);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html[data-theme="ink"] .copy-sticky {
+  background: rgba(10, 10, 10, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+.copy-sticky__inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.copy-sticky__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
   border: 1px solid var(--c-line);
   border-radius: 0.5rem;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.6;
+  background: var(--c-surface2);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+  white-space: nowrap;
 }
-.wb-prose pre code { background: none; border: none; padding: 0; }
+.copy-sticky__btn:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+.copy-sticky__btn:active {
+  transform: scale(0.97);
+}
+.copy-sticky__btn--primary {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: #15120e;
+}
+.copy-sticky__btn--primary:hover {
+  background: var(--c-accent2);
+  border-color: var(--c-accent2);
+  color: #15120e;
+}
+.copy-sticky__btn.is-copied {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: #15120e;
+}
+@media (max-width: 480px) {
+  .copy-sticky__inner {
+    padding: 0 1rem;
+  }
+  .copy-sticky__btn {
+    padding: 0 0.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy-sticky__btn {
+    transition: none;
+  }
+}
 
-/* ---------- Install section ---------- */
+/* ============================================================
+   Install section — tabs, terminal command box, manual steps
+   ============================================================ */
 .install-tab {
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 500;
-  padding: 0.4rem 1rem;
-  border-radius: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 0.5rem;
   color: var(--c-muted);
   cursor: pointer;
-  transition: color 0.15s, background-color 0.15s;
+  transition: background-color 0.15s, color 0.15s;
   white-space: nowrap;
 }
-.install-tab:hover { color: var(--c-text); }
 .install-tab--active {
-  background: var(--c-bg);
+  background: var(--c-accent);
+  color: #15120e;
+  font-weight: 600;
+}
+.install-tab:not(.install-tab--active):hover {
   color: var(--c-text);
+}
+.install-tab:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+.install-tab--active:focus-visible {
+  outline: 2px solid #15120e;
+  outline-offset: 2px;
+}
+.install-copy:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+.copy-sticky__btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+.copy-sticky__btn--primary:focus-visible {
+  outline: 2px solid #15120e;
+  outline-offset: 2px;
 }
 .install-code-wrap {
   position: relative;
-  margin-top: 0.8rem;
+  margin-top: 1rem;
 }
 .install-code {
-  margin: 0;
-  padding: 0.9rem 1rem;
-  background: var(--c-surface2);
-  border: 1px solid var(--c-line);
-  border-radius: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   line-height: 1.6;
-  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  padding-right: 5.5rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 0.5rem;
   color: var(--c-text);
+  overflow-x: auto;
+  white-space: pre;
+  margin: 0;
+  -webkit-overflow-scrolling: touch;
 }
 .install-copy {
   position: absolute;
-  top: 0.5rem;
+  top: 50%;
   right: 0.5rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  height: 1.75rem;
+  padding: 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  color: var(--c-muted);
-  background: var(--c-surface);
   border: 1px solid var(--c-line);
-  border-radius: 0.3rem;
-  padding: 0.2rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--c-surface2);
+  color: var(--c-muted);
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s;
   white-space: nowrap;
 }
-.install-copy:hover { color: var(--c-text); border-color: var(--c-accent); }
+.install-copy:hover {
+  color: var(--c-text);
+  border-color: var(--c-accent);
+}
 .install-steps {
   margin-top: 1rem;
   padding-left: 1.5rem;
   color: var(--c-text);
 }
-.install-steps li { margin-bottom: 0.5rem; line-height: 1.6; font-size: 0.875rem; }
-.install-steps li:last-child { margin-bottom: 0; }
+.install-steps li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+  font-size: 0.875rem;
+}
+.install-steps li:last-child {
+  margin-bottom: 0;
+}
 .install-inline-code {
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -549,6 +898,94 @@ a[target="_blank"]::after {
   color: var(--c-text);
 }
 
+/* ============================================================
+   Search dropdown — results overlay below the search input
+   ============================================================ */
+[data-searchbar] {
+  position: relative;
+}
+[data-search-results]:not(.hidden) {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 0.75rem;
+  background: var(--c-surface);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.5);
+}
+[data-search-results]:not(.hidden) button[data-hit] {
+  width: 100%;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--c-line);
+  background: transparent;
+}
+[data-search-results]:not(.hidden) button[data-hit]:last-of-type {
+  border-bottom: none;
+}
+[data-search-results]:not(.hidden) [data-see-all] {
+  width: 100%;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-search-results]:not(.hidden) button[data-hit] {
+    transition: none;
+  }
+}
+
+/* ---------- External link indicator ----------
+   CSS-driven ↗ on target="_blank" links. Visual cue that the
+   link leaves the site. No JS, no per-link markup changes. */
+a[target="_blank"]::after {
+  content: "↗";
+  margin-left: 0.25rem;
+  font-size: 0.72em;
+  line-height: 1;
+  opacity: 0.6;
+  text-decoration: none;
+}
+
+/* ---------- Print stylesheet ----------
+   Render pages cleanly when printing. Backgrounds → white,
+   no-print elements hidden, print-only elements revealed. */
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: underline !important;
+  }
+  a[target="_blank"]::after {
+    content: "";
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Suppress external-link ↗ where a manual indicator already exists
+   (e.g. buttons that already have their own affordance). */
+.no-after {
+  --after-suppress: 1;
+}
+.no-after::after {
+  content: none !important;
+}
 /* ---------- Briefings ---------- */
 .briefing-card {
   border: 1px solid var(--c-line);
@@ -668,8 +1105,3 @@ a[target="_blank"]::after {
 }
 .cmd-row__copy:hover { border-color: var(--c-accent); }
 
-/* ---------- Break-words utility ---------- */
-.break-words {
-  word-break: break-word;
-  overflow-wrap: anywhere;
-}

@@ -47,15 +47,6 @@ function lookupSine(phase: number): number {
   return DRIFT_TABLE[Math.floor((normalized / (Math.PI * 2)) * DRIFT_TABLE_SIZE) % DRIFT_TABLE_SIZE];
 }
 
-// Particle count by screen width: fewer particles on smaller screens for
-// smoother performance. Tablet gets its own tier between mobile and desktop.
-function particleCount(): number {
-  const w = window.innerWidth;
-  if (w < 640) return 2200;       // phones
-  if (w < 1024) return 3000;      // tablets / small windows
-  return 4200;                     // desktop
-}
-
 function makeGeometry(count: number) {
   const positions = new Float32Array(count * 3);
   const targets = new Float32Array(count * 3);
@@ -106,26 +97,14 @@ function makeGeometry(count: number) {
   return geo;
 }
 
-function ParticleField({ progressRef, staticFrame }: { progressRef: React.MutableRefObject<number>; staticFrame: boolean }) {
+function ParticleField({ progressRef }: { progressRef: React.MutableRefObject<number> }) {
   const { camera } = useThree();
   const geo = useMemo(() => {
-    const count = particleCount();
+    const count = Math.min(4200, window.innerWidth < 768 ? 2200 : 4200);
     return makeGeometry(count);
   }, []);
 
   const groupRef = useRef<THREE.Group>(null);
-
-  // Dispose GPU resources on unmount to prevent memory leaks after the
-  // intro overlay is removed from the DOM.
-  useEffect(() => {
-    return () => {
-      const pos = geo.attributes.position as THREE.BufferAttribute | undefined;
-      if (pos && pos.array && !(pos.array instanceof Float32Array)) {
-        // WASM-backed array — the WASM memory is reclaimed by the module.
-      }
-      geo.dispose();
-    };
-  }, [geo]);
 
   // WASM compute handle — null until the module loads and swaps the
   // position buffer into WASM linear memory.
@@ -147,7 +126,7 @@ function ParticleField({ progressRef, staticFrame }: { progressRef: React.Mutabl
         const memory = exp.memory as WebAssembly.Memory;
         if (cancelled) return;
 
-        const count = particleCount();
+        const count = Math.min(4200, window.innerWidth < 768 ? 2200 : 4200);
         const neededBytes = count * 10 * 4; // 10 f32 per particle: scatter+targets+seeds+positions
 
         // Grow memory if needed; -1 means the grow failed.
@@ -190,8 +169,7 @@ function ParticleField({ progressRef, staticFrame }: { progressRef: React.Mutabl
     const time = state.clock.elapsedTime;
 
     // Skip position math after convergence — drift is imperceptible.
-    // Reduced-motion users get a fully static shell: skip drift entirely.
-    if (e < 0.98 && !staticFrame) {
+    if (e < 0.98) {
       if (wasmReadyRef.current && wasmRef.current) {
         wasmRef.current.compute(0, wasmCountRef.current, e, time);
       } else {
@@ -207,28 +185,19 @@ function ParticleField({ progressRef, staticFrame }: { progressRef: React.Mutabl
         }
       }
       pos.needsUpdate = true;
-    } else if (e >= 0.98 && !staticFrame) {
-      // Drift at full convergence is imperceptible, but keep a gentle
-      // post-settle drift for non-reduced-motion users only.
-      const { targets, scatter, seeds } = geo.userData;
-      const drift = lookupSine(time * 0.35 + seeds[0]) * 0.055;
-      void drift;
     }
 
-    // Reduced-motion: freeze rotation and camera parallax for a static frame.
-    if (!staticFrame) {
-      if (groupRef.current) {
-        groupRef.current.rotation.y = Math.sin(time * 0.04) * 0.35;
-        groupRef.current.rotation.x = Math.sin(time * 0.03) * 0.12;
-      }
-
-      // Camera parallax on the pointer (cheap — runs always, just 4 ops)
-      const px = state.pointer.x * 0.7;
-      const py = -state.pointer.y * 0.4;
-      camera.position.x += (px - camera.position.x) * 0.045;
-      camera.position.y += (py - camera.position.y) * 0.045;
-      camera.lookAt(0, 0, 0);
+    if (groupRef.current) {
+      groupRef.current.rotation.y = Math.sin(time * 0.04) * 0.35;
+      groupRef.current.rotation.x = Math.sin(time * 0.03) * 0.12;
     }
+
+    // Camera parallax on the pointer (cheap — runs always, just 4 ops)
+    const px = state.pointer.x * 0.7;
+    const py = -state.pointer.y * 0.4;
+    camera.position.x += (px - camera.position.x) * 0.045;
+    camera.position.y += (py - camera.position.y) * 0.045;
+    camera.lookAt(0, 0, 0);
   });
 
   return (
@@ -268,7 +237,6 @@ export default function ParticleIntro() {
 
   const [phase, setPhase] = useState<"intro" | "ready" | "done">("intro");
   const [webgl, setWebgl] = useState<"ok" | "fallback">("ok");
-  const [reduceMotion, setReduceMotion] = useState(false);
   const progressRef = useRef(0);
   const buttonWrapRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
@@ -383,7 +351,6 @@ export default function ParticleIntro() {
     if (gated) return; // not shown this entry — nothing to do
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReduceMotion(reduce);
 
     // Check WebGL support before mounting the canvas
     try {
@@ -409,13 +376,8 @@ export default function ParticleIntro() {
       if (document.hidden) finish();
     };
     const onPageHide = () => finish();
-    // Escape dismisses the intro immediately for keyboard users.
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") finish();
-    };
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pagehide", onPageHide);
-    document.addEventListener("keydown", onKeyDown);
 
     return () => {
       cancelAnimationFrame(rafRef.current);
@@ -423,18 +385,8 @@ export default function ParticleIntro() {
       window.clearTimeout(fadeTimerRef.current);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pagehide", onPageHide);
-      document.removeEventListener("keydown", onKeyDown);
     };
   }, [gated, start, finish]);
-
-  // Focus the "Enter the library" button when it appears, so keyboard and
-  // screen-reader users can immediately activate it.
-  useEffect(() => {
-    if (phase === "ready" && buttonWrapRef.current) {
-      const btn = buttonWrapRef.current.querySelector("button");
-      if (btn) (btn as HTMLButtonElement).focus();
-    }
-  }, [phase]);
 
   // Replay: the top SKILLMARK logo dispatches this event to re-run the intro.
   useEffect(() => {
@@ -462,18 +414,11 @@ export default function ParticleIntro() {
           dpr={[1, 1.25]}
           camera={{ position: [0, 0, 6.5], fov: 55 }}
           gl={{ alpha: false, antialias: true }}
-          onCreated={({ gl, canvas }) => {
+          onCreated={({ gl }) => {
             gl.setClearColor(0x0c0a08, 1);
-            // If the GPU context is lost (driver reset, tab restore),
-            // fall back gracefully to the static radial-gradient.
-            canvas.addEventListener(
-              "webglcontextlost",
-              () => setWebgl("fallback"),
-              false
-            );
           }}
         >
-          <ParticleField progressRef={progressRef} staticFrame={reduceMotion} />
+          <ParticleField progressRef={progressRef} />
         </Canvas>
       ) : (
         <div

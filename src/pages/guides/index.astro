@@ -19,7 +19,7 @@ const guideList = Object.entries(guides).map(([slug, g]) => {
   resources={resources}
 >
   <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
-    <p class="section-kicker">Guides</p>
+    <div class="mono-label">Guides</div>
     <h1 class="display mt-3 text-4xl sm:text-5xl">Guides</h1>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
       Practical walkthroughs that connect the library to real work. Each guide
@@ -28,11 +28,11 @@ const guideList = Object.entries(guides).map(([slug, g]) => {
     </p>
   </section>
   <section class="mx-auto max-w-4xl px-4 pb-24 sm:px-6">
-    <div class="space-y-px">
+    <div class="space-y-4">
       {guideList.map((g) => (
         <a
           href={`${import.meta.env.BASE_URL}/guides/${g.slug}`}
-          class="reveal group flex flex-col border border-line bg-surface p-6 transition-[border-color] hover:border-accent/60 sm:p-7"
+          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
         >
           <div class="flex items-center justify-between gap-4">
             <span class="mono-label">guide</span>
