@@ -2,25 +2,33 @@ import { resources, collections } from "../data/resources";
 import blogData from "../data/blog.json";
 
 export async function GET(context) {
-  const site = (context.site ?? "https://agent-skillmark.example").toString().replace(/\/$/, "");
+  // context.site is the bare domain (https://pranav6862.github.io). The site
+  // is served from a GitHub Pages subpath (base: '/ai-agents-skillmark'), so
+  // every URL must include BASE_URL — otherwise the links 404.
+  const site = (context.site ?? "https://pranav6862.github.io")
+    .toString()
+    .replace(/\/$/, "");
+  const base = import.meta.env.BASE_URL; // '/ai-agents-skillmark' (no trailing slash)
+  const baseWithSlash = base.endsWith("/") ? base : base + "/";
+  const url = (path) => `${site}${baseWithSlash}${path.replace(/^\/+/, "")}`;
 
   const urls = [
-    { loc: `${site}/` },
-    { loc: `${site}/skills` },
-    { loc: `${site}/ui-ux` },
-    { loc: `${site}/prompts` },
-    { loc: `${site}/repos` },
-    { loc: `${site}/mcp` },
-    { loc: `${site}/platforms` },
-    { loc: `${site}/blog` },
-    { loc: `${site}/topics` },
-    { loc: `${site}/video-prompts` },
-    { loc: `${site}/submit` },
-    { loc: `${site}/report` },
-    { loc: `${site}/commands` },
-    { loc: `${site}/briefings` },
-    { loc: `${site}/collections` },
-    { loc: `${site}/about` },
+    { loc: url("/") },
+    { loc: url("/skills") },
+    { loc: url("/ui-ux") },
+    { loc: url("/prompts") },
+    { loc: url("/repos") },
+    { loc: url("/mcp") },
+    { loc: url("/platforms") },
+    { loc: url("/blog") },
+    { loc: url("/topics") },
+    { loc: url("/video-prompts") },
+    { loc: url("/submit") },
+    { loc: url("/report") },
+    { loc: url("/commands") },
+    { loc: url("/briefings") },
+    { loc: url("/collections") },
+    { loc: url("/about") },
   ];
 
   const routeFor = (r) =>
@@ -28,12 +36,12 @@ export async function GET(context) {
 
   for (const r of resources) {
     if (r.type !== "tool") {
-      urls.push({ loc: `${site}${routeFor(r)}`, lastmod: r.added });
+      urls.push({ loc: url(routeFor(r)), lastmod: r.added });
     }
   }
 
   for (const c of collections) {
-    urls.push({ loc: `${site}/collections/${c.slug}`, lastmod: c.updated });
+    urls.push({ loc: url(`/collections/${c.slug}`), lastmod: c.updated });
   }
 
   // Platform landing pages (programmatic SEO).
@@ -43,12 +51,12 @@ export async function GET(context) {
     "opencode", "copilot",
   ];
   for (const p of platforms) {
-    urls.push({ loc: `${site}/platforms/${p}` });
+    urls.push({ loc: url(`/platforms/${p}`) });
   }
 
   // Blog posts.
   for (const post of blogData.posts) {
-    urls.push({ loc: `${site}/blog/${post.slug}`, lastmod: post.updated });
+    urls.push({ loc: url(`/blog/${post.slug}`), lastmod: post.updated });
   }
 
   // Topic landing pages (programmatic SEO).
@@ -57,7 +65,7 @@ export async function GET(context) {
     "anti-generic", "prompts", "mcp",
   ];
   for (const t of topics) {
-    urls.push({ loc: `${site}/topics/${t}` });
+    urls.push({ loc: url(`/topics/${t}`) });
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
