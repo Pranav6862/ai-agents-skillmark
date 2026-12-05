@@ -8,7 +8,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Official Anthropic skill for distinctive, production-grade frontend interfaces. Creates polished code and UI design that deliberately avoids generic AI aesthetics.",
-      "sourceUrl": "https://www.ui-skills.com/skills/anthropics/frontend-design",
+      "sourceUrl": "https://github.com/anthropics/skills",
       "installCommand": "npx skills add https://github.com/anthropics/skills --skill frontend-design",
       "author": "anthropics",
       "authorUrl": "https://github.com/anthropics",
@@ -31,12 +31,13 @@
         "anti-generic"
       ],
       "added": "2026-11-20",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-impeccable",
@@ -109,7 +110,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Comprehensive UI/UX design intelligence: 50+ styles, 97 palettes and 9 technology stacks for building professional interfaces that hold together as a system.",
-      "sourceUrl": "https://www.ui-skills.com/skills/nextlevelbuilder/ui-ux-pro-max",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "installCommand": "npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max",
       "author": "nextlevelbuilder",
       "authorUrl": "https://github.com/nextlevelbuilder",
@@ -131,12 +132,13 @@
         "palettes"
       ],
       "added": "2026-11-20",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-frontend-design",
@@ -160,7 +162,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Audits an existing product surface against its own design evidence, identifies verified UI problems, and writes self-contained implementation plans without touching product source.",
-      "sourceUrl": "https://www.ui-skills.com/skills/ibelick/improve-ui",
+      "sourceUrl": "https://github.com/ibelick/skills",
       "installCommand": "npx skills add https://github.com/ibelick/skills --skill improve-ui",
       "author": "ibelick",
       "authorUrl": "https://github.com/ibelick",
@@ -182,12 +184,13 @@
         "read-only"
       ],
       "added": "2026-11-22",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "prompt-ui-review",
@@ -210,7 +213,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Root routing skill for the UI Skills catalog: routes any UI request by topic, stack and intent to the smallest useful set of UI skills.",
-      "sourceUrl": "https://www.ui-skills.com/skills/ibelick/ui-skills-root",
+      "sourceUrl": "https://github.com/ibelick/skills",
       "installCommand": "npx skills add https://github.com/ibelick/skills --skill ui-skills-root",
       "author": "ibelick",
       "authorUrl": "https://github.com/ibelick",
@@ -230,12 +233,13 @@
         "catalog"
       ],
       "added": "2026-11-22",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-improve-ui",
@@ -258,7 +262,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "Senior motion-advisor skill: surveys a codebase's animation code, then produces a prioritized audit and self-contained implementation plans. Read-only on source.",
-      "sourceUrl": "https://www.ui-skills.com/skills/emilkowalski/improve-animations",
+      "sourceUrl": "https://github.com/emilkowalski/skills",
       "installCommand": "npx skills add https://github.com/emilkowalski/skills --skill improve-animations",
       "author": "emilkowalski",
       "authorUrl": "https://github.com/emilkowalski",
@@ -279,12 +283,13 @@
         "read-only"
       ],
       "added": "2026-11-23",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "prompt-motion-audit",
@@ -307,7 +312,7 @@
       "category": "Developer",
       "subcategory": "React",
       "description": "Surveys a React codebase and produces prioritized audits and self-contained implementation plans, grounded in React Doctor-style findings — without modifying source.",
-      "sourceUrl": "https://www.ui-skills.com/skills/millionco/improve-react",
+      "sourceUrl": "https://github.com/millionco/react-doctor",
       "installCommand": "npx skills add https://github.com/millionco/react-doctor --skill improve-react",
       "author": "millionco",
       "authorUrl": "https://github.com/millionco",
@@ -328,12 +333,13 @@
         "read-only"
       ],
       "added": "2026-11-23",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-improve-ui",
@@ -356,7 +362,7 @@
       "category": "Developer",
       "subcategory": "Code Review",
       "description": "Senior-advisor skill from the shadcn team: surveys any codebase and produces prioritized, self-contained implementation plans for other agents to execute. Strictly read-only.",
-      "sourceUrl": "https://www.ui-skills.com/skills/shadcn/improve",
+      "sourceUrl": "https://github.com/shadcn/improve",
       "installCommand": "npx skills add https://github.com/shadcn/improve --skill improve",
       "author": "shadcn",
       "authorUrl": "https://github.com/shadcn",
@@ -378,12 +384,13 @@
         "code-quality"
       ],
       "added": "2026-11-23",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "repo-shadcn-ui",
@@ -406,7 +413,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Design-engineering principles for making interfaces feel polished — micro-interactions, hover states, shadows, borders, stagger and optical alignment. Triggers on any visual detail work.",
-      "sourceUrl": "https://www.ui-skills.com/skills/jakubkrehel/better-ui",
+      "sourceUrl": "https://github.com/jakubkrehel/skills",
       "installCommand": "npx skills add https://github.com/jakubkrehel/skills --skill better-ui",
       "author": "jakubkrehel",
       "authorUrl": "https://github.com/jakubkrehel",
@@ -426,12 +433,13 @@
         "design-engineering"
       ],
       "added": "2026-11-24",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-frontend-design",
@@ -454,7 +462,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Interactive design exploration workflow: conducts short design interviews, generates variants, and refines a UI through structured feedback loops instead of one-shot guesses.",
-      "sourceUrl": "https://www.ui-skills.com/skills/0xdesign/design-lab",
+      "sourceUrl": "https://github.com/0xdesign/design-plugin",
       "installCommand": "npx skills add https://github.com/0xdesign/design-plugin --skill design-lab",
       "author": "0xdesign",
       "authorUrl": "https://github.com/0xdesign",
@@ -474,12 +482,13 @@
         "exploration"
       ],
       "added": "2026-11-24",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-ui-ux-pro-max",
@@ -501,7 +510,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Specialized interface design skill for dashboards, admin panels and SaaS apps — focused on craft and consistency rather than decoration.",
-      "sourceUrl": "https://www.ui-skills.com/skills/dammyjay93/interface-design",
+      "sourceUrl": "https://github.com/Dammyjay93/interface-design",
       "installCommand": "npx skills add https://github.com/Dammyjay93/interface-design --skill interface-design",
       "author": "Dammyjay93",
       "authorUrl": "https://github.com/Dammyjay93",
@@ -522,12 +531,13 @@
         "consistency"
       ],
       "added": "2026-11-24",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-ui-ux-pro-max",
@@ -550,7 +560,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "Applies Disney's 12 animation principles to web interfaces so motion feels natural, organic and human instead of mechanical.",
-      "sourceUrl": "https://www.ui-skills.com/skills/raphaelsalaja/12-principles-of-animation",
+      "sourceUrl": "https://github.com/raphaelsalaja/skill",
       "installCommand": "npx skills add https://github.com/raphaelsalaja/skill --skill 12-principles-of-animation",
       "author": "raphaelsalaja",
       "authorUrl": "https://github.com/raphaelsalaja",
@@ -569,12 +579,13 @@
         "principles"
       ],
       "added": "2026-11-24",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "prompt-motion-audit",
@@ -596,7 +607,7 @@
       "category": "Design",
       "subcategory": "Motion",
       "description": "Design and implement microinteractions, motion design, transitions and feedback patterns that make interfaces feel alive and responsive to the user.",
-      "sourceUrl": "https://www.ui-skills.com/skills/wshobson/interaction-design",
+      "sourceUrl": "https://github.com/wshobson/agents",
       "installCommand": "npx skills add https://github.com/wshobson/agents --skill interaction-design",
       "author": "wshobson",
       "authorUrl": "https://github.com/wshobson",
@@ -616,12 +627,13 @@
         "feedback"
       ],
       "added": "2026-11-25",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-improve-animations",
@@ -694,7 +706,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "High-agency UX/UI skill with strict constraints on layout variance, typography and GSAP motion engineering — built to push AI output away from template looks.",
-      "sourceUrl": "https://www.ui-skills.com/skills/leonxlnx/gpt-tasteskill",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill",
       "installCommand": "npx skills add https://github.com/Leonxlnx/taste-skill --skill gpt-taste",
       "author": "Leonxlnx",
       "authorUrl": "https://github.com/Leonxlnx",
@@ -713,12 +725,13 @@
         "motion"
       ],
       "added": "2026-11-25",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-frontend-design",
@@ -741,7 +754,7 @@
       "category": "Design",
       "subcategory": "UI/UX",
       "description": "Distinctive, production-grade frontend interface skill: builds web components, pages and applications with creative, polished code that avoids generic AI aesthetics.",
-      "sourceUrl": "https://www.ui-skills.com/skills/bencium/bencium-innovative-ux-designer",
+      "sourceUrl": "https://github.com/bencium/bencium-marketplace",
       "installCommand": "npx skills add https://github.com/bencium/bencium-marketplace --skill bencium-innovative-ux-designer",
       "author": "bencium",
       "authorUrl": "https://github.com/bencium",
@@ -761,12 +774,13 @@
         "anti-generic"
       ],
       "added": "2026-11-25",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "skill page reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-frontend-design",
@@ -2165,7 +2179,7 @@
       "category": "Design",
       "subcategory": "References",
       "description": "The catalog behind this library: a curated, community-verified index of UI/UX skills for design engineers, installable via CLI or MCP across every major agent.",
-      "sourceUrl": "https://www.ui-skills.com",
+      "sourceUrl": "https://github.com/ibelick/ui-skills",
       "author": "UI Skills",
       "authorUrl": "https://www.ui-skills.com",
       "platform": "Web + CLI + MCP",
@@ -2187,12 +2201,13 @@
         "ui-skills"
       ],
       "added": "2026-11-20",
-      "updated": "2026-11-30",
+      "updated": "2026-12-05",
       "verificationDate": "2026-11-30",
       "verificationMethod": "site reviewed",
       "status": "published",
       "changelog": [
-        "Initial publication."
+        "Initial publication.",
+        "2026-12-05: Edited field \"sourceUrl\"."
       ],
       "related": [
         "skill-ui-skills-root",
