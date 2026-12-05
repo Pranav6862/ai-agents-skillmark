@@ -47,7 +47,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
 <header class="sticky top-0 z-50 h-16 border-b border-line bg-bg/85 backdrop-blur-md">
   <div class="mx-auto flex h-full max-w-6xl items-center gap-3 px-4 sm:px-6">
     <a
-      href={BASE + "/"} class="flex shrink-0 items-center gap-2.5" aria-label="Agent Skillmark home"
+      href={BASE + "/"} data-home-url={BASE + "/"} class="flex shrink-0 items-center gap-2.5" aria-label="Agent Skillmark home"
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6" />
@@ -367,6 +367,29 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           scheduleClose();
         });
       })(wrappers[i]);
+    }
+
+    // Replay the ParticleIntro when the logo is clicked while already on
+    // the homepage. If the user is on another page, the click navigates
+    // normally — the fresh page load plays the intro via the existing gate.
+    // The logo is an <a> element, so keyboard activation (Enter/Space)
+    // triggers the same click handler, preserving keyboard accessibility.
+    var logo = document.querySelector("[data-home-url]");
+    if (logo) {
+      logo.addEventListener("click", function (e) {
+        var homeUrl = logo.getAttribute("data-home-url");
+        // homeUrl is set server-side (e.g. "/ai-agents-skillmark/").
+        // Only replay when already on the homepage — otherwise let the
+        // browser navigate (fresh load will run the intro via the gate).
+        if (homeUrl) {
+          var homePath = homeUrl.replace(/\/$/, "");
+          var currentPath = window.location.pathname.replace(/\/$/, "");
+          if (currentPath === homePath) {
+            e.preventDefault();
+            window.dispatchEvent(new CustomEvent("skillmark:replay-intro"));
+          }
+        }
+      });
     }
   })();
 </script>
