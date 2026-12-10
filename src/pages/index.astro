@@ -72,10 +72,13 @@ const quickActions = [
 >
   <!-- Static intro overlay: rendered in the initial HTML so the intro appears
        instantly on page load, before the React/Three.js bundle mounts. The
+       radial glow approximates the final converged particle shell, so the
+       swap to the canvas is seamless — no black-screen flash. The
        ParticleIntro component removes this when it takes over with the canvas.
        CSS safety-net fade after 12s ensures it can never trap the user if JS
        fails entirely. -->
   <div id="intro-static-overlay" class="fixed inset-0 z-[60]" aria-hidden="true" style="background:#0c0a08;animation:intro-static-fade 12s ease forwards">
+    <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(120% 90% at 50% 42%,rgba(232,160,78,0.12) 0%,rgba(138,123,104,0.06) 35%,transparent 60%)"></div>
     <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
       <div class="display text-[15vw] leading-none sm:text-[10vw] md:text-[7.5vw]" style="color:#f5e8d4;textShadow:0 0 18px rgba(232,160,78,0.25);fontWeight:300;letterSpacing:0.12em">SKILLMARK</div>
       <div class="mono-label mt-6 max-w-md px-6 text-center" style="color:#c4b8a4">A curated library of AI skills, prompts & tools</div>
