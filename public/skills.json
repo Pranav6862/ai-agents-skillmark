@@ -1,0 +1,3020 @@
+{
+  "name": "agent-skillmark",
+  "version": "1.0.0",
+  "description": "A curated, verified library of AI agent skills, prompts, and tools.",
+  "homepage": "https://pranav6862.github.io/ai-agents-skillmark",
+  "skills": [
+    {
+      "name": "apple-design",
+      "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
+      "category": "Design",
+      "author": "emilkowalski",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "installCommand": "npx skills add https://github.com/emilkowalski/skills --skill apple-design",
+      "tags": [
+        "apple",
+        "design",
+        "ui",
+        "motion",
+        "ux",
+        "interface",
+        "animation"
+      ]
+    },
+    {
+      "name": "code-review-and-quality",
+      "description": "Multi-axis code review from Addy Osmani: correctness, readability, architecture, security and performance gates that run before any change merges. Built for reviewing code from any source.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/code-review-and-quality",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill code-review-and-quality",
+      "tags": [
+        "code-review",
+        "quality",
+        "security",
+        "performance"
+      ]
+    },
+    {
+      "name": "test-driven-development",
+      "description": "Test-driven development from Addy Osmani: red-green-refactor discipline with the discipline to write tests first, prove behavior, and keep changes small and verifiable.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/test-driven-development",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill test-driven-development",
+      "tags": [
+        "testing",
+        "tdd",
+        "quality",
+        "workflow"
+      ]
+    },
+    {
+      "name": "spec-driven-development",
+      "description": "Spec-driven development from Addy Osmani: write a spec before code so the agent and the human agree on what is being built, then implement against it.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/spec-driven-development",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill spec-driven-development",
+      "tags": [
+        "spec",
+        "workflow",
+        "planning",
+        "requirements"
+      ]
+    },
+    {
+      "name": "security-and-hardening",
+      "description": "Security and hardening from Addy Osmani: validate input at boundaries, keep secrets out of code, parameterize queries, prevent XSS, and treat all external data as untrusted.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/security-and-hardening",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill security-and-hardening",
+      "tags": [
+        "security",
+        "hardening",
+        "validation",
+        "secrets"
+      ]
+    },
+    {
+      "name": "accessibility-engineering",
+      "description": "Accessibility engineering from Addy Osmani: WCAG-aligned implementation, semantic HTML, keyboard operation, focus management, and ARIA patterns for menus, dialogs, tabs and comboboxes.",
+      "category": "Design",
+      "author": "addyosmani",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill accessibility-engineering",
+      "tags": [
+        "accessibility",
+        "a11y",
+        "wcag",
+        "aria"
+      ]
+    },
+    {
+      "name": "performance-optimization",
+      "description": "Performance optimization from Addy Osmani: measure before you optimize, profile hot paths, eliminate N+1 queries and unbounded loops, and avoid unnecessary re-renders.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/performance-optimization",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill performance-optimization",
+      "tags": [
+        "performance",
+        "optimization",
+        "profiling",
+        "frontend"
+      ]
+    },
+    {
+      "name": "debugging-and-error-recovery",
+      "description": "Debugging and error recovery from Addy Osmani: systematic reproduction, root-cause analysis, and safe recovery patterns that fix the actual problem rather than masking it.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/debugging-and-error-recovery",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill debugging-and-error-recovery",
+      "tags": [
+        "debugging",
+        "error-handling",
+        "recovery",
+        "workflow"
+      ]
+    },
+    {
+      "name": "doc-coauthoring",
+      "description": "Collaborative document editing and co-authoring",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill doc-coauthoring",
+      "tags": [
+        "anthropics",
+        "doc-coauthoring",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "pptx",
+      "description": "Create, edit, and analyze PowerPoint presentations",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill pptx",
+      "tags": [
+        "anthropics",
+        "pptx",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "xlsx",
+      "description": "Create, edit, and analyze Excel spreadsheets",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill xlsx",
+      "tags": [
+        "anthropics",
+        "xlsx",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "algorithmic-art",
+      "description": "Create generative art using p5.js with seeded randomness",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill algorithmic-art",
+      "tags": [
+        "anthropics",
+        "algorithmic-art",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "canvas-design",
+      "description": "Design visual art in PNG and PDF formats",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill canvas-design",
+      "tags": [
+        "anthropics",
+        "canvas-design",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "slack-gif-creator",
+      "description": "Create animated GIFs optimized for Slack size constraints",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill slack-gif-creator",
+      "tags": [
+        "anthropics",
+        "slack-gif-creator",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "theme-factory",
+      "description": "Style artifacts with professional themes or generate custom themes",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill theme-factory",
+      "tags": [
+        "anthropics",
+        "theme-factory",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "web-artifacts-builder",
+      "description": "Build complex claude.ai HTML artifacts with React and Tailwind",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill web-artifacts-builder",
+      "tags": [
+        "anthropics",
+        "web-artifacts-builder",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "webapp-testing",
+      "description": "Test local web applications using Playwright",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill webapp-testing",
+      "tags": [
+        "anthropics",
+        "webapp-testing",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "brand-guidelines",
+      "description": "Apply Anthropic's brand colors and typography to artifacts",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill brand-guidelines",
+      "tags": [
+        "anthropics",
+        "brand-guidelines",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "internal-comms",
+      "description": "Write status reports, newsletters, and FAQs",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill internal-comms",
+      "tags": [
+        "anthropics",
+        "internal-comms",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "template",
+      "description": "Basic template for creating new skills",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill template",
+      "tags": [
+        "anthropics",
+        "template",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "angular-developer",
+      "description": "Generate Angular code and architectural guidance for components, services, reactivity",
+      "category": "Developer",
+      "author": "angular",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/angular/skills",
+      "installCommand": "npx skills add https://github.com/angular/skills --skill angular-developer",
+      "tags": [
+        "angular",
+        "angular-developer",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "angular-new-app",
+      "description": "Create new Angular apps using CLI with modern best practices",
+      "category": "Developer",
+      "author": "angular",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/angular/skills",
+      "installCommand": "npx skills add https://github.com/angular/skills --skill angular-new-app",
+      "tags": [
+        "angular",
+        "angular-new-app",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "stripe-best-practices",
+      "description": "Best practices for building Stripe integrations",
+      "category": "Developer",
+      "author": "stripe",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/stripe/ai",
+      "installCommand": "npx skills add https://github.com/stripe/ai --skill stripe-best-practices",
+      "tags": [
+        "stripe",
+        "stripe-best-practices",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "upgrade-stripe",
+      "description": "Upgrade Stripe SDK and API versions",
+      "category": "Developer",
+      "author": "stripe",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/stripe/ai",
+      "installCommand": "npx skills add https://github.com/stripe/ai --skill upgrade-stripe",
+      "tags": [
+        "stripe",
+        "upgrade-stripe",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "react-native-best-practices",
+      "description": "Performance optimization for React Native apps from Callstack",
+      "category": "Design",
+      "author": "callstackincubator",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/callstackincubator/agent-skills",
+      "installCommand": "npx skills add https://github.com/callstackincubator/agent-skills --skill react-native-best-practices",
+      "tags": [
+        "callstackincubator",
+        "react-native-best-practices",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "github",
+      "description": "GitHub workflow patterns for PRs, code review, branching",
+      "category": "Developer",
+      "author": "callstackincubator",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/callstackincubator/agent-skills",
+      "installCommand": "npx skills add https://github.com/callstackincubator/agent-skills --skill github-actions",
+      "tags": [
+        "callstackincubator",
+        "github",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "upgrading-react-native",
+      "description": "React Native upgrade workflow: templates, dependencies, and common pitfalls",
+      "category": "Developer",
+      "author": "callstackincubator",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/callstackincubator/agent-skills",
+      "installCommand": "npx skills add https://github.com/callstackincubator/agent-skills --skill upgrading-react-native",
+      "tags": [
+        "callstackincubator",
+        "upgrading-react-native",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "next-best-practices",
+      "description": "Next.js best practices and recommended patterns",
+      "category": "Developer",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill next-best-practices",
+      "tags": [
+        "vercel-labs",
+        "next-best-practices",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "next-cache-components",
+      "description": "Caching strategies and cache-aware components in Next.js",
+      "category": "Developer",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill next-cache-components",
+      "tags": [
+        "vercel-labs",
+        "next-cache-components",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "next-upgrade",
+      "description": "Upgrade Next.js projects to newer versions",
+      "category": "Developer",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill next-upgrade",
+      "tags": [
+        "vercel-labs",
+        "next-upgrade",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "composition-patterns",
+      "description": "Scalable React composition patterns for reusable component APIs",
+      "category": "Design",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill composition-patterns",
+      "tags": [
+        "vercel-labs",
+        "composition-patterns",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "deploy-to-vercel",
+      "description": "Deploy applications and websites to Vercel",
+      "category": "Developer",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/deploy-to-vercel",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill deploy-to-vercel",
+      "tags": [
+        "vercel-labs",
+        "deploy-to-vercel",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "react-best-practices",
+      "description": "React and Next.js performance optimization guidelines",
+      "category": "Developer",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill react-best-practices",
+      "tags": [
+        "vercel-labs",
+        "react-best-practices",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "react-view-transitions",
+      "description": "Native-feeling animations with React View Transitions",
+      "category": "Design",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill react-view-transitions",
+      "tags": [
+        "vercel-labs",
+        "react-view-transitions",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "vercel-cli-with-tokens",
+      "description": "Deploy and manage Vercel projects with token authentication",
+      "category": "Developer",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/vercel-cli-with-tokens",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-cli-with-tokens",
+      "tags": [
+        "vercel-labs",
+        "vercel-cli-with-tokens",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "vercel-optimize",
+      "description": "Metric-backed Vercel cost and performance optimization audits",
+      "category": "Developer",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/vercel-optimize",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-optimize",
+      "tags": [
+        "vercel-labs",
+        "vercel-optimize",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "web-design-guidelines",
+      "description": "Review UI code against Web Interface Guidelines",
+      "category": "Design",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines",
+      "tags": [
+        "vercel-labs",
+        "web-design-guidelines",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "writing-guidelines",
+      "description": "Review documentation against Writing Guidelines",
+      "category": "Developer",
+      "author": "vercel-labs",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/writing-guidelines",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill writing-guidelines",
+      "tags": [
+        "vercel-labs",
+        "writing-guidelines",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "agents-sdk",
+      "description": "Build stateful AI agents with scheduling, RPC, and MCP servers",
+      "category": "Developer",
+      "author": "cloudflare",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/cloudflare/skills",
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill agents-sdk",
+      "tags": [
+        "cloudflare",
+        "agents-sdk",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "cloudflare",
+      "description": "Comprehensive Cloudflare platform skill covering Workers, Pages, storage, AI, networking, security, and IaC",
+      "category": "Developer",
+      "author": "cloudflare",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/cloudflare/skills",
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill cloudflare",
+      "tags": [
+        "cloudflare",
+        "cloudflare",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "cloudflare-email-service",
+      "description": "Send transactional email and route inbound mail with Cloudflare Email Sending and Email Routing",
+      "category": "Developer",
+      "author": "cloudflare",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/cloudflare/skills",
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill cloudflare-email-service",
+      "tags": [
+        "cloudflare",
+        "cloudflare-email-service",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "durable-objects",
+      "description": "Stateful coordination with RPC, SQLite, and WebSockets",
+      "category": "Developer",
+      "author": "cloudflare",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/cloudflare/skills",
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill durable-objects",
+      "tags": [
+        "cloudflare",
+        "durable-objects",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "sandbox-sdk",
+      "description": "Build sandboxed applications for secure, isolated code execution on Workers",
+      "category": "Developer",
+      "author": "cloudflare",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/cloudflare/skills",
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill sandbox-sdk",
+      "tags": [
+        "cloudflare",
+        "sandbox-sdk",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "web-perf",
+      "description": "Audit Core Web Vitals and render-blocking resources",
+      "category": "Design",
+      "author": "cloudflare",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/cloudflare/skills",
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill web-perf",
+      "tags": [
+        "cloudflare",
+        "web-perf",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "workers-best-practices",
+      "description": "Review and author Workers code against production best practices and wrangler.jsonc conventions",
+      "category": "Developer",
+      "author": "cloudflare",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/cloudflare/skills",
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill workers-best-practices",
+      "tags": [
+        "cloudflare",
+        "workers-best-practices",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "wrangler",
+      "description": "Deploy and manage Workers, KV, R2, D1, Vectorize, Queues, Workflows",
+      "category": "Developer",
+      "author": "cloudflare",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/cloudflare/skills",
+      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill wrangler",
+      "tags": [
+        "cloudflare",
+        "wrangler",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "security-audit-skill",
+      "description": "Multi-phase security audits with independently verified, machine-readable findings",
+      "category": "Developer",
+      "author": "cloudflare",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/cloudflare/security-audit-skill",
+      "installCommand": "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit-skill",
+      "tags": [
+        "cloudflare",
+        "security-audit-skill",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-functions",
+      "description": "Build serverless API endpoints and background tasks",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-functions",
+      "tags": [
+        "netlify",
+        "netlify-functions",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-edge-functions",
+      "description": "Low-latency edge middleware and geolocation logic",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-edge-functions",
+      "tags": [
+        "netlify",
+        "netlify-edge-functions",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-blobs",
+      "description": "Key-value object storage for files and data",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-blobs",
+      "tags": [
+        "netlify",
+        "netlify-blobs",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-db",
+      "description": "Managed Postgres with deploy preview branching",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-database",
+      "tags": [
+        "netlify",
+        "netlify-db",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-image-cdn",
+      "description": "Optimize and transform images via CDN",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-image-cdn",
+      "tags": [
+        "netlify",
+        "netlify-image-cdn",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-forms",
+      "description": "HTML form handling with spam filtering",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-forms",
+      "tags": [
+        "netlify",
+        "netlify-forms",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-frameworks",
+      "description": "Deploy web frameworks with SSR support",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-frameworks",
+      "tags": [
+        "netlify",
+        "netlify-frameworks",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-caching",
+      "description": "Configure CDN caching and cache purging",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-caching",
+      "tags": [
+        "netlify",
+        "netlify-caching",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-config",
+      "description": "Reference for netlify.toml site configuration",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-config",
+      "tags": [
+        "netlify",
+        "netlify-config",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-cli-and-deploy",
+      "description": "CLI setup, local dev, and deployment workflows",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-cli-and-deploy",
+      "tags": [
+        "netlify",
+        "netlify-cli-and-deploy",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-deploy",
+      "description": "Automated deployment workflow for Netlify sites",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-deploy",
+      "tags": [
+        "netlify",
+        "netlify-deploy",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "netlify-ai-gateway",
+      "description": "Access AI models via unified gateway endpoint",
+      "category": "Developer",
+      "author": "netlify",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-ai-gateway",
+      "tags": [
+        "netlify",
+        "netlify-ai-gateway",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "building-native-ui",
+      "description": "Build apps with Expo Router, styling, components, navigation, and animations",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill building-native-ui",
+      "tags": [
+        "expo",
+        "building-native-ui",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "expo-api-routes",
+      "description": "Create API routes in Expo Router with EAS Hosting",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-api-routes",
+      "tags": [
+        "expo",
+        "expo-api-routes",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "expo-cicd-workflows",
+      "description": "CI/CD workflows for Expo projects",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-cicd-workflows",
+      "tags": [
+        "expo",
+        "expo-cicd-workflows",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "expo-deployment",
+      "description": "Deploy Expo apps to production",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-deployment",
+      "tags": [
+        "expo",
+        "expo-deployment",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "expo-dev-client",
+      "description": "Build and distribute Expo dev clients locally or via TestFlight",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-dev-client",
+      "tags": [
+        "expo",
+        "expo-dev-client",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "expo-tailwind-setup",
+      "description": "Set up Tailwind CSS v4 in Expo with NativeWind v5",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-tailwind-setup",
+      "tags": [
+        "expo",
+        "expo-tailwind-setup",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "expo-ui-jetpack-compose",
+      "description": "Jetpack Compose UI components for Expo",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-ui-jetpack-compose",
+      "tags": [
+        "expo",
+        "expo-ui-jetpack-compose",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "expo-ui-swift-ui",
+      "description": "SwiftUI components for Expo",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-ui-swift-ui",
+      "tags": [
+        "expo",
+        "expo-ui-swift-ui",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "native-data-fetching",
+      "description": "Network requests, API calls, caching, and offline support",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill native-data-fetching",
+      "tags": [
+        "expo",
+        "native-data-fetching",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "upgrading-expo",
+      "description": "Upgrade Expo SDK versions",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill upgrading-expo",
+      "tags": [
+        "expo",
+        "upgrading-expo",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "use-dom",
+      "description": "Run web code in a webview on native using DOM components",
+      "category": "Design",
+      "author": "expo",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/expo/skills",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill use-dom",
+      "tags": [
+        "expo",
+        "use-dom",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "cloud-solution-architect",
+      "description": "Design well-architected Azure cloud systems",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill cloud-solution-architect",
+      "tags": [
+        "microsoft",
+        "cloud-solution-architect",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "continual-learning",
+      "description": "Continual learning patterns for Azure AI",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill continual-learning",
+      "tags": [
+        "microsoft",
+        "continual-learning",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "copilot-sdk",
+      "description": "Build applications powered by GitHub Copilot SDK",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill copilot-sdk",
+      "tags": [
+        "microsoft",
+        "copilot-sdk",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "entra-agent-id",
+      "description": "Microsoft Entra Agent ID OAuth2 identities via Graph API",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill entra-agent-id",
+      "tags": [
+        "microsoft",
+        "entra-agent-id",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "frontend-design-review",
+      "description": "Review and create distinctive frontend interfaces",
+      "category": "Design",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill frontend-design-review",
+      "tags": [
+        "microsoft",
+        "frontend-design-review",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "github-issue-creator",
+      "description": "Structured GitHub issue reports from notes",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill github-issue-creator",
+      "tags": [
+        "microsoft",
+        "github-issue-creator",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "podcast-generation",
+      "description": "AI podcast audio with Azure OpenAI Realtime API",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill podcast-generation",
+      "tags": [
+        "microsoft",
+        "podcast-generation",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-ai-contentsafety-ts",
+      "description": "Content safety for text and images",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-ai-contentsafety-ts",
+      "tags": [
+        "microsoft",
+        "azure-ai-contentsafety-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-ai-document-intelligence-ts",
+      "description": "Document text and table extraction",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-ai-document-intelligence-ts",
+      "tags": [
+        "microsoft",
+        "azure-ai-document-intelligence-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-ai-projects-ts",
+      "description": "AI Foundry project client and agents",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-ai-projects-ts",
+      "tags": [
+        "microsoft",
+        "azure-ai-projects-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-ai-translation-ts",
+      "description": "Text and document translation",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-ai-translation-ts",
+      "tags": [
+        "microsoft",
+        "azure-ai-translation-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-ai-voicelive-ts",
+      "description": "Real-time bidirectional voice AI",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-ai-voicelive-ts",
+      "tags": [
+        "microsoft",
+        "azure-ai-voicelive-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-appconfiguration-ts",
+      "description": "App config, feature flags, dynamic refresh",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-appconfiguration-ts",
+      "tags": [
+        "microsoft",
+        "azure-appconfiguration-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-cosmos-ts",
+      "description": "Cosmos DB NoSQL CRUD and queries",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-cosmos-ts",
+      "tags": [
+        "microsoft",
+        "azure-cosmos-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-eventhub-ts",
+      "description": "High-throughput event streaming",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-eventhub-ts",
+      "tags": [
+        "microsoft",
+        "azure-eventhub-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-identity-ts",
+      "description": "Microsoft Entra ID authentication",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-identity-ts",
+      "tags": [
+        "microsoft",
+        "azure-identity-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-keyvault-keys-ts",
+      "description": "Cryptographic key management",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-keyvault-keys-ts",
+      "tags": [
+        "microsoft",
+        "azure-keyvault-keys-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-keyvault-secrets-ts",
+      "description": "Secret storage and retrieval",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-keyvault-secrets-ts",
+      "tags": [
+        "microsoft",
+        "azure-keyvault-secrets-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-microsoft-playwright-testing-ts",
+      "description": "Playwright tests at scale on Azure",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-microsoft-playwright-testing-ts",
+      "tags": [
+        "microsoft",
+        "azure-microsoft-playwright-testing-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-monitor-opentelemetry-ts",
+      "description": "Application Insights tracing and metrics",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-monitor-opentelemetry-ts",
+      "tags": [
+        "microsoft",
+        "azure-monitor-opentelemetry-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-postgres-ts",
+      "description": "PostgreSQL Flexible Server connection",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-postgres-ts",
+      "tags": [
+        "microsoft",
+        "azure-postgres-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-search-documents-ts",
+      "description": "Vector/hybrid search with semantic ranking",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-search-documents-ts",
+      "tags": [
+        "microsoft",
+        "azure-search-documents-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-servicebus-ts",
+      "description": "Messaging with queues and topics",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-servicebus-ts",
+      "tags": [
+        "microsoft",
+        "azure-servicebus-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "azure-storage-blob-ts",
+      "description": "Blob upload, download, and management",
+      "category": "Developer",
+      "author": "microsoft",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/microsoft/skills",
+      "installCommand": "npx skills add https://github.com/microsoft/skills --skill azure-storage-blob-ts",
+      "tags": [
+        "microsoft",
+        "azure-storage-blob-ts",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "imagegen",
+      "description": "Generate and edit images using OpenAI's Image API for projects",
+      "category": "Design",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill imagegen",
+      "tags": [
+        "openai",
+        "imagegen",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "jupyter-notebook",
+      "description": "Create clean, reproducible Jupyter notebooks for experiments and tutorials",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill jupyter-notebook",
+      "tags": [
+        "openai",
+        "jupyter-notebook",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "linear",
+      "description": "Manage issues, projects, and team workflows in Linear",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill linear",
+      "tags": [
+        "openai",
+        "linear",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "notion-knowledge-capture",
+      "description": "Convert conversations into structured, searchable Notion wiki entries",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill notion-knowledge-capture",
+      "tags": [
+        "openai",
+        "notion-knowledge-capture",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "notion-meeting-intelligence",
+      "description": "Prep meetings by pulling Notion context and tailoring agendas",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill notion-meeting-intelligence",
+      "tags": [
+        "openai",
+        "notion-meeting-intelligence",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "notion-research-documentation",
+      "description": "Research Notion content and synthesize findings into structured briefs",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill notion-research-documentation",
+      "tags": [
+        "openai",
+        "notion-research-documentation",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "notion-spec-to-implementation",
+      "description": "Convert Notion specs into linked implementation plans and tasks",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill notion-spec-to-implementation",
+      "tags": [
+        "openai",
+        "notion-spec-to-implementation",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "openai-docs",
+      "description": "Provide authoritative guidance from OpenAI developer documentation",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-docs",
+      "tags": [
+        "openai",
+        "openai-docs",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "screenshot",
+      "description": "Capture desktop, app windows, or pixel regions across OS platforms",
+      "category": "Design",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill screenshot",
+      "tags": [
+        "openai",
+        "screenshot",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "security-best-practices",
+      "description": "Review code for language-specific security vulnerabilities",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill security-best-practices",
+      "tags": [
+        "openai",
+        "security-best-practices",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "security-ownership-map",
+      "description": "Map people-to-file ownership, compute bus factor, and identify risks",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill security-ownership-map",
+      "tags": [
+        "openai",
+        "security-ownership-map",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "security-threat-model",
+      "description": "Generate repo-specific threat models identifying trust boundaries",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill security-threat-model",
+      "tags": [
+        "openai",
+        "security-threat-model",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "sentry",
+      "description": "Inspect Sentry issues, summarize production errors, and pull health data",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill sentry",
+      "tags": [
+        "openai",
+        "sentry",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "speech",
+      "description": "Generate spoken audio from text using OpenAI's API with built-in voices",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill speech",
+      "tags": [
+        "openai",
+        "speech",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "spreadsheet",
+      "description": "Create, edit, analyze, and visualize spreadsheets with formulas",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill spreadsheet",
+      "tags": [
+        "openai",
+        "spreadsheet",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "transcribe",
+      "description": "Transcribe audio files to text with optional speaker diarization",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill transcribe",
+      "tags": [
+        "openai",
+        "transcribe",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "yeet",
+      "description": "Stage, commit, push code, and open a GitHub pull request via CLI",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill yeet",
+      "tags": [
+        "openai",
+        "yeet",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "figma",
+      "description": "Use the Figma MCP server to fetch design context and translate nodes into production code",
+      "category": "Design",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill figma",
+      "tags": [
+        "openai",
+        "figma",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "openai-figma-code-connect-components",
+      "description": "Connect Figma design components to code components using Code Connect",
+      "category": "Design",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-code-connect-components",
+      "tags": [
+        "openai",
+        "figma-code-connect-components",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "openai-figma-create-design-system-rules",
+      "description": "Rules for implementing Figma designs using the Figma MCP server",
+      "category": "Design",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-create-design-system-rules",
+      "tags": [
+        "openai",
+        "figma-create-design-system-rules",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "openai-figma-create-new-file",
+      "description": "Create a new blank Figma file or FigJam file",
+      "category": "Design",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-create-new-file",
+      "tags": [
+        "openai",
+        "figma-create-new-file",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "openai-figma-generate-design",
+      "description": "Translate app pages and layouts into Figma using design system tokens",
+      "category": "Design",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-generate-design",
+      "tags": [
+        "openai",
+        "figma-generate-design",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "openai-figma-generate-library",
+      "description": "Build or update a professional-grade design system in Figma from a codebase",
+      "category": "Design",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-generate-library",
+      "tags": [
+        "openai",
+        "figma-generate-library",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "openai-figma-implement-design",
+      "description": "Translate Figma designs into production-ready code with 1:1 visual fidelity",
+      "category": "Design",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-implement-design",
+      "tags": [
+        "openai",
+        "figma-implement-design",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "openai-figma-use",
+      "description": "Prerequisite skill for every use_figma tool call — write/read actions in Figma context",
+      "category": "Design",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-use",
+      "tags": [
+        "openai",
+        "figma-use",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "slides",
+      "description": "Create and edit .pptx presentation decks with PptxGenJS",
+      "category": "Developer",
+      "author": "openai",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/openai/skills",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill slides",
+      "tags": [
+        "openai",
+        "slides",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "figma-code-connect-components",
+      "description": "Connect Figma design components to code components using Code Connect",
+      "category": "Design",
+      "author": "figma",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-code-connect-components",
+      "tags": [
+        "figma",
+        "figma-code-connect-components",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "figma-create-design-system-rules",
+      "description": "Generate project-specific design system rules for Figma-to-code workflows",
+      "category": "Design",
+      "author": "figma",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-create-design-system-rules",
+      "tags": [
+        "figma",
+        "figma-create-design-system-rules",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "figma-create-new-file",
+      "description": "Create a new blank Figma Design or FigJam file",
+      "category": "Design",
+      "author": "figma",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-create-new-file",
+      "tags": [
+        "figma",
+        "figma-create-new-file",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "figma-generate-design",
+      "description": "Build or update screens in Figma from code or description using design system components",
+      "category": "Design",
+      "author": "figma",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-generate-design",
+      "tags": [
+        "figma",
+        "figma-generate-design",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "figma-generate-library",
+      "description": "Build or update a design system library in Figma from a codebase",
+      "category": "Design",
+      "author": "figma",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-generate-library",
+      "tags": [
+        "figma",
+        "figma-generate-library",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "figma-implement-design",
+      "description": "Translate Figma designs into production-ready application code with 1:1 fidelity",
+      "category": "Design",
+      "author": "figma",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-implement-design",
+      "tags": [
+        "figma",
+        "figma-implement-design",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "figma-use",
+      "description": "Run Figma Plugin API scripts for canvas writes, inspections, variables, and design-system work",
+      "category": "Design",
+      "author": "figma",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/figma/mcp-server-guide",
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-use",
+      "tags": [
+        "figma",
+        "figma-use",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "developing-genkit-dart",
+      "description": "Build AI apps with the Genkit Dart SDK",
+      "category": "Developer",
+      "author": "firebase",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill developing-genkit-dart",
+      "tags": [
+        "firebase",
+        "developing-genkit-dart",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "developing-genkit-go",
+      "description": "Build AI apps with the Genkit Go SDK",
+      "category": "Developer",
+      "author": "firebase",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill developing-genkit-go",
+      "tags": [
+        "firebase",
+        "developing-genkit-go",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "developing-genkit-js",
+      "description": "Build AI-powered apps with Firebase Genkit in Node.js",
+      "category": "Developer",
+      "author": "firebase",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill developing-genkit-js",
+      "tags": [
+        "firebase",
+        "developing-genkit-js",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "firebase-ai-logic-basics",
+      "description": "Call Gemini models from web and mobile apps via Firebase AI Logic",
+      "category": "Developer",
+      "author": "firebase",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-ai-logic-basics",
+      "tags": [
+        "firebase",
+        "firebase-ai-logic-basics",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "firebase-app-hosting-basics",
+      "description": "Deploy and manage full-stack web apps (Next.js, Angular, etc.)",
+      "category": "Developer",
+      "author": "firebase",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-app-hosting-basics",
+      "tags": [
+        "firebase",
+        "firebase-app-hosting-basics",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "firebase-auth-basics",
+      "description": "Set up Firebase Authentication with sign-in providers",
+      "category": "Developer",
+      "author": "firebase",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-auth-basics",
+      "tags": [
+        "firebase",
+        "firebase-auth-basics",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "firebase-basics",
+      "description": "Handle Firebase CLI install, auth, and day-to-day workflow",
+      "category": "Developer",
+      "author": "firebase",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-basics",
+      "tags": [
+        "firebase",
+        "firebase-basics",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "firebase-firestore-standard",
+      "description": "Complete guide for Cloud Firestore Standard Edition",
+      "category": "Developer",
+      "author": "firebase",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-firestore-standard",
+      "tags": [
+        "firebase",
+        "firebase-firestore-standard",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "firebase-hosting-basics",
+      "description": "Deploy static sites, SPAs, and microservices to Firebase Hosting",
+      "category": "Developer",
+      "author": "firebase",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-hosting-basics",
+      "tags": [
+        "firebase",
+        "firebase-hosting-basics",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "firebase-security-rules-auditor",
+      "description": "Audit Firestore security rules and flag risky patterns",
+      "category": "Developer",
+      "author": "firebase",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/firebase/agent-skills",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-security-rules-auditor",
+      "tags": [
+        "firebase",
+        "firebase-security-rules-auditor",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "gsap-core",
+      "description": "Core API with gsap.to(), from(), fromTo(), easing, duration, stagger, and defaults",
+      "category": "Design",
+      "author": "greensock",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-core",
+      "tags": [
+        "greensock",
+        "gsap-core",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "gsap-timeline",
+      "description": "Timelines with sequencing, position parameter, labels, nesting, and playback control",
+      "category": "Design",
+      "author": "greensock",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-timeline",
+      "tags": [
+        "greensock",
+        "gsap-timeline",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "gsap-scrolltrigger",
+      "description": "ScrollTrigger for scroll-linked animations, pinning, scrub, and refresh handling",
+      "category": "Design",
+      "author": "greensock",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-scrolltrigger",
+      "tags": [
+        "greensock",
+        "gsap-scrolltrigger",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "gsap-plugins",
+      "description": "Plugins including ScrollToPlugin, Flip, Draggable, SplitText, SVG, and physics",
+      "category": "Design",
+      "author": "greensock",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-plugins",
+      "tags": [
+        "greensock",
+        "gsap-plugins",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "gsap-utils",
+      "description": "Utility functions like clamp, mapRange, interpolate, snap, selector, and wrap",
+      "category": "Design",
+      "author": "greensock",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-utils",
+      "tags": [
+        "greensock",
+        "gsap-utils",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "gsap-react",
+      "description": "React integration with useGSAP hook, refs, gsap.context(), cleanup, and SSR",
+      "category": "Design",
+      "author": "greensock",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-react",
+      "tags": [
+        "greensock",
+        "gsap-react",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "gsap-performance",
+      "description": "Performance tips for transforms, will-change, batching, and ScrollTrigger optimization",
+      "category": "Design",
+      "author": "greensock",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-performance",
+      "tags": [
+        "greensock",
+        "gsap-performance",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "gsap-frameworks",
+      "description": "Vue, Svelte, and other frameworks with lifecycle, scoping, and cleanup patterns",
+      "category": "Design",
+      "author": "greensock",
+      "license": "See original repository",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "installCommand": "npx skills add https://github.com/greensock/gsap-skills --skill gsap-frameworks",
+      "tags": [
+        "greensock",
+        "gsap-frameworks",
+        "agent-skill",
+        "voltagent"
+      ]
+    },
+    {
+      "name": "hallmark",
+      "description": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex. Enforces design quality standards that prevent generic AI-generated UI patterns.",
+      "category": "Design",
+      "author": "Nutlope",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/Nutlope/hallmark",
+      "installCommand": "npx skills add https://github.com/Nutlope/hallmark",
+      "tags": [
+        "design",
+        "anti-slop",
+        "anti-generic",
+        "ui",
+        "claude-code"
+      ]
+    },
+    {
+      "name": "unslop",
+      "description": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface. Design refinement and anti-slop skill for improving AI-generated interfaces.",
+      "category": "Design",
+      "author": "heydamir",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/heydamir/unslop",
+      "installCommand": "npx skills add https://github.com/heydamir/unslop",
+      "tags": [
+        "design",
+        "anti-slop",
+        "anti-generic",
+        "refinement",
+        "claude-code"
+      ]
+    },
+    {
+      "name": "using-agent-skills",
+      "description": "Maps incoming work to the right skill workflow and defines shared operating rules. Use when starting a session or deciding which skill applies.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/using-agent-skills/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "using-agent-skills",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "interview-me",
+      "description": "One-question-at-a-time interview that extracts what the user actually wants instead of what they think they should want, until ~95% confidence.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/interview-me/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "interview-me",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "idea-refine",
+      "description": "Structured divergent/convergent thinking to turn vague ideas into concrete proposals.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/idea-refine/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "idea-refine",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "constraint-driven-development",
+      "description": "Interviews for a quality bar with sane default thresholds, writes CONSTRAINTS.md, places each check by cost, and catches agents silencing checks.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/constraint-driven-development/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "constraint-driven-development",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "planning-and-task-breakdown",
+      "description": "Decompose specs into small, verifiable tasks with acceptance criteria and dependency ordering.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/planning-and-task-breakdown/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "planning-and-task-breakdown",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "incremental-implementation",
+      "description": "Thin vertical slices - implement, test, verify, commit. Feature flags, safe defaults, rollback-friendly changes.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/incremental-implementation/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "incremental-implementation",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "context-engineering",
+      "description": "Feed agents the right information at the right time - rules files, context packing, MCP integrations.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/context-engineering/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "context-engineering",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "source-driven-development",
+      "description": "Ground every framework decision in official documentation - verify, cite sources, flag what's unverified.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/source-driven-development/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "source-driven-development",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "doubt-driven-development",
+      "description": "Adversarial fresh-context review of every non-trivial decision in-flight - CLAIM → EXTRACT → DOUBT → RECONCILE → STOP.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/doubt-driven-development/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "doubt-driven-development",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "api-and-interface-design",
+      "description": "Contract-first design, Hyrum's Law, One-Version Rule, error semantics, boundary validation.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/api-and-interface-design/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "api-and-interface-design",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "browser-testing-with-devtools",
+      "description": "Chrome DevTools MCP for live runtime data - DOM inspection, console logs, network traces, performance profiling.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/browser-testing-with-devtools/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "browser-testing-with-devtools",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "code-simplification",
+      "description": "Chesterton's Fence, Rule of 500, reduce complexity while preserving exact behavior.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "code-simplification",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "git-workflow-and-versioning",
+      "description": "Trunk-based development, atomic commits, change sizing (~100 lines), the commit-as-save-point pattern.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/git-workflow-and-versioning/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "git-workflow-and-versioning",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "ci-cd-and-automation",
+      "description": "Shift Left, Faster is Safer, feature flags, quality gate pipelines, failure feedback loops.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/ci-cd-and-automation/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "ci-cd-and-automation",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "deprecation-and-migration",
+      "description": "Code-as-liability mindset, compulsory vs advisory deprecation, migration patterns, zombie code removal.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/deprecation-and-migration/SKILL.md",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "tags": [
+        "addyosmani",
+        "deprecation-and-migration",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "grill-me",
+      "description": "Get relentlessly interviewed about a plan or design until every branch of the design tree is resolved.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "grill-me",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "grilling",
+      "description": "Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "grilling",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "improve-codebase-architecture",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "triage",
+      "description": "Move issues through a state machine of triage roles.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/triage/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "triage",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "to-tickets",
+      "description": "Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "to-tickets",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "implement-spec",
+      "description": "Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/implement-spec/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "implement-spec",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "wayfinder",
+      "description": "Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "wayfinder",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "retro",
+      "description": "Suggest improvements to the coding agent's environment after a session, most severe first.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/retro/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "retro",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "prototype",
+      "description": "Build a throwaway prototype to answer a design question, either a single shareable HTML file or several UI variations.",
+      "category": "Design",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "prototype",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "domain-modeling",
+      "description": "Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "domain-modeling",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "description": "Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "codebase-design",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "pr",
+      "description": "The shape a pull request body should take: a summary, before/after evidence, and a merge-danger call.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/pr/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "pr",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "wizard",
+      "description": "Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning, credentials, dashboards.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/wizard/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "wizard",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "handoff",
+      "description": "Compact the current conversation into a handoff document so another agent can continue the work.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "handoff",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "teach",
+      "description": "Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.",
+      "category": "Learn",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/productivity/teach/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "teach",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "writing-for-agents",
+      "description": "Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.",
+      "category": "Developer",
+      "author": "mattpocock",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/writing-for-agents/SKILL.md",
+      "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "tags": [
+        "mattpocock",
+        "writing-for-agents",
+        "agent-skill",
+        "engineering"
+      ]
+    },
+    {
+      "name": "motion-design",
+      "description": "Universal motion design principles for AI agents. Philosophy-first, implementation-agnostic. Teaches agents to think like motion directors — timing, easing, choreography, and emotional intent before writing animation code.",
+      "category": "Design",
+      "author": "LottieFiles",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/LottieFiles/motion-design-skill/tree/main/skills/motion-design/SKILL.md",
+      "installCommand": "npx skills add https://github.com/LottieFiles/motion-design-skill",
+      "tags": [
+        "lottiefiles",
+        "motion-design",
+        "animation",
+        "design"
+      ]
+    },
+    {
+      "name": "video-to-superprompt",
+      "description": "Turns a screen recording of a design, landing page, or animation into a super detailed prompt that an AI model can use to one-shot HTML.",
+      "category": "Design",
+      "author": "MengTo",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/video-to-superprompt/SKILL.md",
+      "installCommand": "npx skills add https://github.com/MengTo/Skills",
+      "tags": [
+        "mengto",
+        "video-to-superprompt",
+        "design",
+        "agent-skill"
+      ]
+    },
+    {
+      "name": "html-to-interaction-prompts",
+      "description": "Turns an existing HTML page into reusable prompts for one section, one animation, one button, one hover state.",
+      "category": "Design",
+      "author": "MengTo",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/html-to-interaction-prompts/SKILL.md",
+      "installCommand": "npx skills add https://github.com/MengTo/Skills",
+      "tags": [
+        "mengto",
+        "html-to-interaction-prompts",
+        "design",
+        "agent-skill"
+      ]
+    },
+    {
+      "name": "docx",
+      "description": "Official Anthropic document skill for creating and editing Word documents — tracked changes, comments, formatting preservation and text extraction.",
+      "category": "AI",
+      "author": "anthropics",
+      "license": "See repo",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill docx",
+      "tags": [
+        "documents",
+        "word",
+        "official"
+      ]
+    },
+    {
+      "name": "pdf",
+      "description": "Official Anthropic PDF skill: text and table extraction, creating new PDFs, merging and splitting documents, and handling forms.",
+      "category": "AI",
+      "author": "anthropics",
+      "license": "See repo",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill pdf",
+      "tags": [
+        "pdf",
+        "documents",
+        "official"
+      ]
+    },
+    {
+      "name": "skill-creator",
+      "description": "Official Anthropic skill for writing and measuring your own agent skills — use it whenever you create a skill to check it is genuinely effective.",
+      "category": "AI",
+      "author": "anthropics",
+      "license": "See repo",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill skill-creator",
+      "tags": [
+        "skill-authoring",
+        "meta",
+        "official"
+      ]
+    },
+    {
+      "name": "mcp-builder",
+      "description": "Official Anthropic skill for building high-quality MCP servers — the authoritative guide for tool design, schemas and server conventions.",
+      "category": "AI",
+      "author": "anthropics",
+      "license": "See repo",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill mcp-builder",
+      "tags": [
+        "mcp",
+        "servers",
+        "official",
+        "tool-design"
+      ]
+    },
+    {
+      "name": "interaction-design",
+      "description": "Design and implement microinteractions, motion design, transitions and feedback patterns that make interfaces feel alive and responsive to the user.",
+      "category": "Design",
+      "author": "wshobson",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/wshobson/agents",
+      "installCommand": "npx skills add https://github.com/wshobson/agents --skill interaction-design",
+      "tags": [
+        "microinteractions",
+        "motion",
+        "feedback"
+      ]
+    },
+    {
+      "name": "frontend-ui-engineering",
+      "description": "Frontend UI engineering guidance from Addy Osmani: component architecture, responsive design, accessibility and maintainable implementation patterns behind a polished interface.",
+      "category": "Developer",
+      "author": "addyosmani",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill frontend-ui-engineering",
+      "tags": [
+        "frontend",
+        "architecture",
+        "accessibility",
+        "responsive"
+      ]
+    },
+    {
+      "name": "gpt-tasteskill",
+      "description": "High-agency UX/UI skill with strict constraints on layout variance, typography and GSAP motion engineering — built to push AI output away from template looks.",
+      "category": "Design",
+      "author": "Leonxlnx",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill",
+      "installCommand": "npx skills add https://github.com/Leonxlnx/taste-skill --skill gpt-taste",
+      "tags": [
+        "layout-variance",
+        "typography",
+        "motion"
+      ]
+    },
+    {
+      "name": "bencium-innovative-ux-designer",
+      "description": "Distinctive, production-grade frontend interface skill: builds web components, pages and applications with creative, polished code that avoids generic AI aesthetics.",
+      "category": "Design",
+      "author": "bencium",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/bencium/bencium-marketplace",
+      "installCommand": "npx skills add https://github.com/bencium/bencium-marketplace --skill bencium-innovative-ux-designer",
+      "tags": [
+        "ui",
+        "ux",
+        "frontend",
+        "anti-generic"
+      ]
+    },
+    {
+      "name": "better-ui",
+      "description": "Design-engineering principles for making interfaces feel polished — micro-interactions, hover states, shadows, borders, stagger and optical alignment. Triggers on any visual detail work.",
+      "category": "Design",
+      "author": "jakubkrehel",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/jakubkrehel/skills",
+      "installCommand": "npx skills add https://github.com/jakubkrehel/skills --skill better-ui",
+      "tags": [
+        "polish",
+        "microinteractions",
+        "design-engineering"
+      ]
+    },
+    {
+      "name": "design-lab",
+      "description": "Interactive design exploration workflow: conducts short design interviews, generates variants, and refines a UI through structured feedback loops instead of one-shot guesses.",
+      "category": "Design",
+      "author": "0xdesign",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/0xdesign/design-plugin",
+      "installCommand": "npx skills add https://github.com/0xdesign/design-plugin --skill design-lab",
+      "tags": [
+        "workflow",
+        "variants",
+        "ux",
+        "exploration"
+      ]
+    },
+    {
+      "name": "interface-design",
+      "description": "Specialized interface design skill for dashboards, admin panels and SaaS apps — focused on craft and consistency rather than decoration.",
+      "category": "Design",
+      "author": "Dammyjay93",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/Dammyjay93/interface-design",
+      "installCommand": "npx skills add https://github.com/Dammyjay93/interface-design --skill interface-design",
+      "tags": [
+        "dashboard",
+        "saas",
+        "admin",
+        "consistency"
+      ]
+    },
+    {
+      "name": "12-principles-of-animation",
+      "description": "Applies Disney's 12 animation principles to web interfaces so motion feels natural, organic and human instead of mechanical.",
+      "category": "Design",
+      "author": "raphaelsalaja",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/raphaelsalaja/skill",
+      "installCommand": "npx skills add https://github.com/raphaelsalaja/skill --skill 12-principles-of-animation",
+      "tags": [
+        "motion",
+        "animation",
+        "principles"
+      ]
+    },
+    {
+      "name": "improve-animations",
+      "description": "Senior motion-advisor skill: surveys a codebase's animation code, then produces a prioritized audit and self-contained implementation plans. Read-only on source.",
+      "category": "Design",
+      "author": "emilkowalski",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "installCommand": "npx skills add https://github.com/emilkowalski/skills --skill improve-animations",
+      "tags": [
+        "motion",
+        "animation",
+        "audit",
+        "read-only"
+      ]
+    },
+    {
+      "name": "improve-react",
+      "description": "Surveys a React codebase and produces prioritized audits and self-contained implementation plans, grounded in React Doctor-style findings — without modifying source.",
+      "category": "Developer",
+      "author": "millionco",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/millionco/react-doctor",
+      "installCommand": "npx skills add https://github.com/millionco/react-doctor --skill improve-react",
+      "tags": [
+        "react",
+        "audit",
+        "review",
+        "read-only"
+      ]
+    },
+    {
+      "name": "improve",
+      "description": "Senior-advisor skill from the shadcn team: surveys any codebase and produces prioritized, self-contained implementation plans for other agents to execute. Strictly read-only.",
+      "category": "Developer",
+      "author": "shadcn",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/shadcn/improve",
+      "installCommand": "npx skills add https://github.com/shadcn/improve --skill improve",
+      "tags": [
+        "audit",
+        "plan",
+        "read-only",
+        "code-quality"
+      ]
+    },
+    {
+      "name": "improve-ui",
+      "description": "Audits an existing product surface against its own design evidence, identifies verified UI problems, and writes self-contained implementation plans without touching product source.",
+      "category": "Design",
+      "author": "ibelick",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/ibelick/skills",
+      "installCommand": "npx skills add https://github.com/ibelick/skills --skill improve-ui",
+      "tags": [
+        "audit",
+        "ux",
+        "review",
+        "read-only"
+      ]
+    },
+    {
+      "name": "ui-skills-root",
+      "description": "Root routing skill for the UI Skills catalog: routes any UI request by topic, stack and intent to the smallest useful set of UI skills.",
+      "category": "Design",
+      "author": "ibelick",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/ibelick/skills",
+      "installCommand": "npx skills add https://github.com/ibelick/skills --skill ui-skills-root",
+      "tags": [
+        "routing",
+        "ui",
+        "catalog"
+      ]
+    },
+    {
+      "name": "impeccable",
+      "description": "Flagship anti-generic design skill by Paul Bakaus. Enforces strict aesthetic guardrails — audits 62 AI UI anti-patterns, normalizes spacing/radii, and polishes until the AI tells are gone.",
+      "category": "Design",
+      "author": "pbakaus",
+      "license": "Free skill",
+      "sourceUrl": "https://impeccable.style",
+      "installCommand": "npx skills add https://github.com/pbakaus/impeccable --skill impeccable",
+      "tags": [
+        "design",
+        "anti-generic",
+        "polish",
+        "audit"
+      ]
+    },
+    {
+      "name": "frontend-design",
+      "description": "Official Anthropic skill for distinctive, production-grade frontend interfaces. Creates polished code and UI design that deliberately avoids generic AI aesthetics.",
+      "category": "Design",
+      "author": "anthropics",
+      "license": "Complete terms in LICENSE.txt",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill frontend-design",
+      "tags": [
+        "frontend",
+        "design",
+        "ui",
+        "anti-generic"
+      ]
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "description": "Comprehensive UI/UX design intelligence: 50+ styles, 97 palettes and 9 technology stacks for building professional interfaces that hold together as a system.",
+      "category": "Design",
+      "author": "nextlevelbuilder",
+      "license": "See skill",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "installCommand": "npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max",
+      "tags": [
+        "ui",
+        "ux",
+        "design-system",
+        "palettes"
+      ]
+    }
+  ]
+}

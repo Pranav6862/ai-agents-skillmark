@@ -1,0 +1,17 @@
+{
+  "name": "Agent Skillmark",
+  "short_name": "Skillmark",
+  "description": "A curated, verified library of AI agent skills, prompts, and tools. Copy-paste ready, no account, no tracking.",
+  "start_url": "/ai-agents-skillmark/",
+  "display": "standalone",
+  "background_color": "#0c0a08",
+  "theme_color": "#0c0a08",
+  "icons": [
+    {
+      "src": "/ai-agents-skillmark/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

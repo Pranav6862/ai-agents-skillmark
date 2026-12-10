@@ -6,3 +6,6 @@ Disallow: /search
 Disallow: /404
 
 Sitemap: https://pranav6862.github.io/ai-agents-skillmark/sitemap.xml
+
+# Skills catalog for AI agents and tools
+Sitemap: https://pranav6862.github.io/ai-agents-skillmark/skills.json

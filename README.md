@@ -4,6 +4,14 @@ A curated, verified library of AI agent skills, prompts, commands and video
 prompts — built to be fast, honest, and copy-paste ready. No account, no
 tracking, no noise.
 
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Astro](https://img.shields.io/badge/Astro-5-2a2a2a?logo=astro&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?logo=tailwindcss&logoColor=white)
+![Types](https://img.shields.io/badge/TypeScript-ready-3178c6?logo=typescript&logoColor=white)
+
+**[Browse the library →](https://pranav6862.github.io/ai-agents-skillmark/)**
+
 ## What's in the library
 
 - **Skills** — production-grade engineering skills for AI coding agents (TDD,
@@ -52,7 +60,7 @@ src/
 ├── components/        # Reusable components (Astro + React)
 │   ├── ParticleIntro.tsx   # Cinematic intro overlay
 │   ├── Workbench.tsx       # Interactive prompt workbench
-│   ├── SearchBar.tsx       # Client-side search
+│   ├── SearchBar.astro     # Client-side search
 │   ├── LibraryBrowser.tsx  # Resource grid with filters
 │   ├── ResourceDetail.astro # Skill/resource detail page
 │   └── ...
@@ -124,6 +132,17 @@ automatically across skills, commands, collections and the search index.
 1. Add an entry to `src/data/briefings.json`
 2. Set `title`, `summary`, `date`, `tag`, `sourceUrl`
 
+## Install as a plugin
+
+Agent Skillmark exposes a Claude Code plugin marketplace. Add it directly:
+
+```
+/plugin marketplace add Pranav6862/ai-agents-skillmark
+```
+
+The marketplace metadata lives in `.claude-plugin/marketplace.json` and
+lists every available skill with its source repository and install path.
+
 ## Licensing & attribution
 
 Third-party skills and resources are hosted under their original MIT
@@ -140,5 +159,3 @@ guidelines.
 ## Contributors
 
 - [Pranav](https://github.com/Pranav6862)
-<!-- contributors reindex trigger -->
-
