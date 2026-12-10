@@ -54,7 +54,7 @@ npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover
 
 Install all 24 Core skills with the full pack command on the
 [Skillmark Core page](https://pranav6862.github.io/ai-agents-skillmark/core).
-Requires Node.js 22.20 or later.
+Requires Node.js 18+.
 
 ## Workbench
 

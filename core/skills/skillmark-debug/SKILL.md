@@ -1,6 +1,6 @@
 ---
 name: skillmark-debug
-description: Diagnose and fix bugs systematically. Use when code is not working as expected, a test is failing, or an error is occurring. Applies a structured debugging process: reproduce, isolate, diagnose, fix, verify. Do not use for code that has not been written yet.
+description: "Diagnose and fix bugs systematically. Use when code is not working as expected, a test is failing, or an error is occurring. Applies a structured debugging process: reproduce, isolate, diagnose, fix, verify. Do not use for code that has not been written yet."
 ---
 
 # Debug

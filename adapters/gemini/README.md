@@ -40,7 +40,7 @@ rm -rf ~/.gemini/skills/<skill-name>
 
 ## Notes
 
-- Requires Node.js 22+ and the `skills` CLI (`npx skills`).
+- Requires Node.js 18+ and the `skills` CLI (`npx skills`).
 - Skills follow the open Agent Skills spec: a folder with `SKILL.md`
   containing `name` and `description` frontmatter.
 - Check [Gemini CLI documentation](https://github.com/google/gemini-cli)

@@ -145,33 +145,11 @@ skills into one installable set.
 
 ### Install the full Core Pack
 
+Installs all 24 skills in one command. Uses the universal
+`npx skills` installer — no plugin required.
+
 ```
-npx skills add Pranav6862/ai-agents-skillmark \
-  --skill skillmark-discover \
-  --skill skillmark-scope \
-  --skill skillmark-design \
-  --skill skillmark-execute \
-  --skill skillmark-validate \
-  --skill skillmark-inspect \
-  --skill skillmark-deliver \
-  --skill skillmark-debug \
-  --skill skillmark-testing \
-  --skill skillmark-review \
-  --skill skillmark-security \
-  --skill skillmark-performance \
-  --skill skillmark-document \
-  --skill skillmark-debt \
-  --skill skillmark-ui-review \
-  --skill skillmark-anti-slop \
-  --skill skillmark-design-system \
-  --skill skillmark-responsive \
-  --skill skillmark-accessibility \
-  --skill skillmark-motion \
-  --skill skillmark-frontend-quality \
-  --skill skillmark-ui-implementation \
-  --skill skillmark-interface-states \
-  --skill skillmark-state-management \
-  -a claude-code
+npx skills add Pranav6862/ai-agents-skillmark --skill '*' -a claude-code
 ```
 
 ### Install the Anti-Slop Pack (10 UI/UX skills)
