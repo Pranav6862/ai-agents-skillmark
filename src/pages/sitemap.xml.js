@@ -23,8 +23,6 @@ export async function GET(context) {
     { loc: url("/blog") },
     { loc: url("/topics") },
     { loc: url("/video-prompts") },
-    { loc: url("/submit") },
-    { loc: url("/report") },
     { loc: url("/commands") },
     { loc: url("/briefings") },
     { loc: url("/collections") },
@@ -35,7 +33,7 @@ export async function GET(context) {
     `/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
 
   for (const r of resources) {
-    if (r.type !== "tool") {
+    if (r.type !== "tool" && r.slug !== "template") {
       urls.push({ loc: url(routeFor(r)), lastmod: r.added });
     }
   }
