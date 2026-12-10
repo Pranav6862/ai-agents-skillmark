@@ -1,0 +1,206 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { resources } from "../../data/resources";
+import { readFileSync } from "fs";
+import { join } from "path";
+
+export function getStaticPaths() {
+  const manifest = JSON.parse(readFileSync(join(process.cwd(), "manifest.json"), "utf8"));
+  const coreSkills = manifest.resources.filter((r) => r.core);
+  return coreSkills.map((r) => ({ params: { slug: r.slug }, props: { skill: r } }));
+}
+
+const { skill } = Astro.props;
+
+// Read core skills for the "other skills" section
+const manifest = JSON.parse(readFileSync(join(process.cwd(), "manifest.json"), "utf8"));
+const coreSkills = manifest.resources.filter((r) => r.core);
+
+// Read the actual SKILL.md content
+const skillMd = readFileSync(
+  join(process.cwd(), "core", "skills", skill.slug, "SKILL.md"),
+  "utf8"
+);
+
+// Extract frontmatter
+const fmMatch = skillMd.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+const frontmatter = fmMatch?.[1] ?? "";
+const body = fmMatch?.[2] ?? skillMd;
+
+const fmName = frontmatter.match(/^name:\s*(.+)$/m)?.[1]?.trim() ?? skill.slug;
+const fmDesc = frontmatter.match(/^description:\s*(.+)$/m)?.[1]?.trim() ?? "";
+
+// Strip frontmatter for display
+const displayBody = body.trim();
+
+// Pre-compute JSON-LD for the layout
+const skillJsonld = {
+  "@type": "TechArticle",
+  name: skill.name,
+  description: skill.description,
+  url: "https://pranav6862.github.io/ai-agents-skillmark/core/" + skill.slug,
+  author: { "@type": "Organization", name: "Agent Skillmark" },
+  isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
+};
+---
+
+<BaseLayout
+  title={skill.slug + " - Skillmark Core"}
+  description={skill.description}
+  resources={resources}
+  jsonld={skillJsonld}
+>
+  <div class="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+      <a href="/ai-agents-skillmark/" class="hover:text-text">Home</a>
+      <span> / </span>
+      <a href="/ai-agents-skillmark/core" class="hover:text-text">Skillmark Core</a>
+      <span> / </span>
+      <span class="text-muted">{skill.slug}</span>
+    </nav>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="mono-label text-accent">Skillmark Core</span>
+      <span class="mono-label text-faint">·</span>
+      <span class="mono-label text-faint">{skill.category}</span>
+    </div>
+
+    <h1 class="display mt-3 text-4xl sm:text-5xl">{skill.name}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted">{fmDesc}</p>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <a
+        href="https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/${skill.slug}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95 no-after"
+      >
+        Open source
+      </a>
+      <button
+        type="button"
+        class="install-copy inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-text transition-colors hover:border-accent"
+        data-copy-install={skill.installCommand}
+      >
+        Copy install command
+      </button>
+    </div>
+
+    <!-- Metadata grid -->
+    <dl class="mt-8 grid grid-cols-2 gap-x-8 gap-y-4 border-y border-line py-6 sm:grid-cols-3">
+      <div>
+        <dt class="mono-label">Type</dt>
+        <dd class="mt-1 text-sm text-text">Original skill</dd>
+      </div>
+      <div>
+        <dt class="mono-label">Author</dt>
+        <dd class="mt-1 text-sm text-text">Agent Skillmark</dd>
+      </div>
+      <div>
+        <dt class="mono-label">License</dt>
+        <dd class="mt-1 text-sm text-text">MIT</dd>
+      </div>
+      <div>
+        <dt class="mono-label">Compatibility</dt>
+        <dd class="mt-1 text-sm text-text">{skill.compatibility.join(", ")}</dd>
+      </div>
+      <div>
+        <dt class="mono-label">Install</dt>
+        <dd class="mt-1 text-sm text-text">
+          <code class="font-mono text-[12px] text-accent">{skill.installCommand}</code>
+        </dd>
+      </div>
+    </dl>
+
+    <!-- Install section -->
+    <section class="mt-8">
+      <div class="mono-label mb-3">Installation</div>
+      <h2 class="display text-2xl sm:text-3xl">Get this skill</h2>
+      <div class="mt-5 inline-flex gap-1 rounded-lg border border-line bg-surface p-1">
+        <button type="button" class="install-tab install-tab--active" data-install-tab="cli">CLI</button>
+      </div>
+      <div class="install-panel" data-install-panel="cli">
+        <p class="mt-4 text-sm text-muted">
+          One command installs the skill into your agent's skills directory.
+        </p>
+        <div class="install-code-wrap">
+          <button type="button" class="install-copy" data-copy-install={skill.installCommand} aria-label="Copy install">Copy</button>
+          <pre class="install-code"><code>{skill.installCommand}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILL.md content -->
+    <section class="mt-10">
+      <div class="mono-label mb-3">Skill content</div>
+      <h2 class="display text-2xl sm:text-3xl">SKILL.md</h2>
+      <p class="mt-2 max-w-2xl text-sm text-muted">
+        The complete skill file. Copy it directly or install via the command above.
+      </p>
+      <pre class="mt-5 overflow-auto rounded-2xl border border-line bg-surface p-5 font-mono text-[12.5px] leading-relaxed text-text"><code>{displayBody}</code></pre>
+    </section>
+
+    <!-- Other core skills -->
+    <section class="mt-16">
+      <div class="mono-label mb-2">Keep exploring</div>
+      <h2 class="display text-2xl sm:text-3xl">Other core skills</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        {coreSkills.filter((s) => s.slug !== skill.slug).slice(0, 6).map((s) => (
+          <a
+            href={`/ai-agents-skillmark/core/${s.slug}`}
+            class="group block rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+          >
+            <div class="mono-label">{s.slug}</div>
+            <p class="mt-2 text-sm text-muted line-clamp-2">{s.description}</p>
+          </a>
+        ))}
+      </div>
+      <a
+        href="/ai-agents-skillmark/core"
+        class="mt-6 inline-block text-sm text-accent hover:underline"
+      >
+        View all core skills →
+      </a>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var copyBtns = document.querySelectorAll("[data-copy-install]");
+      copyBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var cmd = btn.getAttribute("data-copy-install") || "";
+          if (!cmd) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "Copied ✓";
+            setTimeout(function () { btn.textContent = orig; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmd).then(done).catch(function () {
+              var ta = document.createElement("textarea");
+              ta.value = cmd;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              ta.remove();
+              done();
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = cmd;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            ta.remove();
+            done();
+          }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

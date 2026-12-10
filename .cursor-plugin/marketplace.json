@@ -5,13 +5,150 @@
     "url": "https://github.com/Pranav6862"
   },
   "metadata": {
-    "description": "Agent Skillmark — a curated, verified library of AI agent skills, prompts, and tools.",
+    "description": "Agent Skillmark — a curated, verified library of AI agent skills, prompts, and tools. Includes Skillmark Core, an original workflow skill collection.",
     "version": "1.0.0",
     "homepage": "https://pranav6862.github.io/ai-agents-skillmark/",
-    "pluginCount": 31,
-    "skillCount": 184
+    "pluginCount": 32,
+    "skillCount": 198
   },
   "plugins": [
+    {
+      "name": "skillmark-core",
+      "description": "Skillmark Core — original workflow skills for the full development lifecycle.",
+      "source": {
+        "type": "git-subdir",
+        "url": "https://github.com/Pranav6862/ai-agents-skillmark",
+        "path": "core/skills"
+      },
+      "skills": [
+        {
+          "name": "skillmark-debt",
+          "description": "Assess and prioritize technical debt in a codebase. Use when code works but needs a quality assessment, or when planning maintenance work. Identifies debt sources, evaluates their impact, and produces a prioritized improvement plan. Do not use for active feature development — use skillmark-execute for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-debt"
+          }
+        },
+        {
+          "name": "skillmark-debug",
+          "description": "Diagnose and fix bugs systematically. Use when code is not working as expected, a test is failing, or an error is occurring. Applies a structured debugging process: reproduce, isolate, diagnose, fix, verify. Do not use for code that has not been written yet.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-debug"
+          }
+        },
+        {
+          "name": "skillmark-deliver",
+          "description": "Prepare documentation and release-ready output after implementation is complete and verified. Use when code is implemented, validated, and reviewed. Produces a delivery summary with changes, testing, limitations, and remaining actions. Do not use for incomplete or unverified work.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-deliver"
+          }
+        },
+        {
+          "name": "skillmark-design",
+          "description": "Plan architecture and implementation before writing code. Use when scope is defined but the technical approach is unclear. Produces an implementation plan with architecture decisions, interfaces, data flow, and a task breakdown. Do not use for trivial changes where the approach is already obvious.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-design"
+          }
+        },
+        {
+          "name": "skillmark-discover",
+          "description": "Understand a problem before changing anything. Use when starting a new feature, investigating a bug report, or deciding what to build. Explores the problem space, identifies users and their goals, and produces a clear requirements brief. Do not use for tasks where requirements are already fully specified.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-discover"
+          }
+        },
+        {
+          "name": "skillmark-document",
+          "description": "Write clear, useful documentation for code and features. Use when a feature is complete and needs user or developer documentation. Produces documentation that explains what the code does, how to use it, and how to maintain it. Do not use for delivery summaries — use skillmark-deliver for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-document"
+          }
+        },
+        {
+          "name": "skillmark-execute",
+          "description": "Implement a planned task with small, focused changes. Use when you have a design or plan and need to write code. Implements one task at a time, inspects existing code before modifying it, and preserves existing functionality. Do not use for tasks that have not been scoped or designed.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-execute"
+          }
+        },
+        {
+          "name": "skillmark-inspect",
+          "description": "Review code for correctness, security, and maintainability after implementation. Use when code is functionally working and needs a quality review. Examines correctness, potential bugs, security issues, readability, and maintainability. Do not use for functional testing — use skillmark-validate for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-inspect"
+          }
+        },
+        {
+          "name": "skillmark-performance",
+          "description": "Analyze and improve code performance. Use when code is slow, uses excessive resources, or needs performance verification. Measures actual performance, identifies bottlenecks, and suggests targeted improvements. Do not use for code that has not been implemented — use skillmark-execute first.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-performance"
+          }
+        },
+        {
+          "name": "skillmark-review",
+          "description": "Perform a structured code review of changes. Use when code is implemented and needs a quality gate before merging. Reviews correctness, clarity, security, and maintainability with specific, actionable findings. Do not use for functional testing — use skillmark-validate for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-review"
+          }
+        },
+        {
+          "name": "skillmark-scope",
+          "description": "Turn a requirements brief into a defined scope with acceptance criteria and constraints. Use when the problem is understood but the boundaries of work are unclear. Produces a scope document with explicit inclusions, exclusions, and testable acceptance criteria. Do not use for tasks that are already fully scoped.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-scope"
+          }
+        },
+        {
+          "name": "skillmark-security",
+          "description": "Audit code for security vulnerabilities and risky patterns. Use when code handles user input, authentication, data access, or sensitive information. Identifies injection risks, exposed secrets, insecure configurations, and missing validation. Do not use for general code review — use skillmark-review for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-security"
+          }
+        },
+        {
+          "name": "skillmark-testing",
+          "description": "Design and write effective tests for code. Use when implementing features that need automated verification or when existing tests are insufficient. Defines test strategies, writes tests with real verification criteria, and ensures tests test behavior rather than implementation. Do not use for running existing tests — use skillmark-validate for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-testing"
+          }
+        },
+        {
+          "name": "skillmark-validate",
+          "description": "Test functionality and edge cases after implementation. Use when code has been written and needs verification against acceptance criteria. Defines actual test scenarios, runs them, and reports results honestly. Do not use for code that has not been implemented yet.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-validate"
+          }
+        }
+      ]
+    },
     {
       "name": "skillmark-emilkowalski-skills",
       "description": "Agent Skillmark skills from emilkowalski/skills",

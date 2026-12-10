@@ -1,0 +1,218 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { resources } from "../../data/resources";
+import { readFileSync } from "fs";
+import { join } from "path";
+
+// Read core skills from the manifest
+const manifest = JSON.parse(readFileSync(join(process.cwd(), "manifest.json"), "utf8"));
+const coreSkills = manifest.resources.filter((r) => r.core);
+
+const stages = [
+  { name: "Discover", skill: "skillmark-discover", description: "Understand the problem, users, and requirements before changing anything." },
+  { name: "Scope", skill: "skillmark-scope", description: "Define boundaries, acceptance criteria, and constraints." },
+  { name: "Design", skill: "skillmark-design", description: "Plan architecture, interfaces, and data flow before writing code." },
+  { name: "Execute", skill: "skillmark-execute", description: "Implement small, focused changes that preserve existing functionality." },
+  { name: "Validate", skill: "skillmark-validate", description: "Test functionality and edge cases against acceptance criteria." },
+  { name: "Inspect", skill: "skillmark-inspect", description: "Review code for correctness, security, and maintainability." },
+  { name: "Deliver", skill: "skillmark-deliver", description: "Prepare an honest delivery summary with changes and limitations." },
+];
+
+const commands = [
+  { name: "/skillmark discover", desc: "Understand a problem before making changes.", skill: "skillmark-discover" },
+  { name: "/skillmark scope", desc: "Define the boundaries of work.", skill: "skillmark-scope" },
+  { name: "/skillmark design", desc: "Plan the technical approach.", skill: "skillmark-design" },
+  { name: "/skillmark execute", desc: "Implement a planned task.", skill: "skillmark-execute" },
+  { name: "/skillmark validate", desc: "Verify code against acceptance criteria.", skill: "skillmark-validate" },
+  { name: "/skillmark review", desc: "Review code for quality.", skill: "skillmark-review" },
+  { name: "/skillmark deliver", desc: "Prepare a delivery summary.", skill: "skillmark-deliver" },
+];
+---
+
+<BaseLayout
+  title="Skillmark Core"
+  description="Skillmark Core — an original collection of interconnected workflow skills for the full software development lifecycle. From understanding requirements to delivery. Install with npx skills add."
+  resources={resources}
+  jsonld={{
+    "@type": "CollectionPage",
+    name: "Skillmark Core",
+    description: "An original collection of interconnected workflow skills for the full software development lifecycle.",
+    url: "https://pranav6862.github.io/ai-agents-skillmark/core",
+    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
+    numberOfItems: coreSkills.length,
+  }}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="max-w-3xl">
+      <div class="mono-label">Original · Installable</div>
+      <h1 class="display mt-3 text-4xl sm:text-5xl">Skillmark Core</h1>
+      <p class="mt-4 text-lg leading-relaxed text-muted">
+        An original collection of {coreSkills.length} interconnected skills that guide a
+        development workflow from understanding a problem to delivering verified work.
+        Each skill has a clear responsibility and produces useful output for the next stage.
+        Install the whole pack or pick individual skills — no manual copying required.
+      </p>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+      <div class="mono-label mb-4">Engineering philosophy</div>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        <li class="flex gap-3 text-sm text-muted">
+          <span class="text-accent">→</span>
+          <span>Understand before changing anything.</span>
+        </li>
+        <li class="flex gap-3 text-sm text-muted">
+          <span class="text-accent">→</span>
+          <span>Inspect existing implementations before introducing new ones.</span>
+        </li>
+        <li class="flex gap-3 text-sm text-muted">
+          <span class="text-accent">→</span>
+          <span>Prefer the simplest solution that works.</span>
+        </li>
+        <li class="flex gap-3 text-sm text-muted">
+          <span class="text-accent">→</span>
+          <span>Make small, focused changes.</span>
+        </li>
+        <li class="flex gap-3 text-sm text-muted">
+          <span class="text-accent">→</span>
+          <span>Preserve existing functionality.</span>
+        </li>
+        <li class="flex gap-3 text-sm text-muted">
+          <span class="text-accent">→</span>
+          <span>Verify behavior rather than assuming success.</span>
+        </li>
+        <li class="flex gap-3 text-sm text-muted">
+          <span class="text-accent">→</span>
+          <span>Report limitations honestly.</span>
+        </li>
+        <li class="flex gap-3 text-sm text-muted">
+          <span class="text-accent">→</span>
+          <span>Avoid unnecessary dependencies.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Stages -->
+  <section class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+    <div class="mono-label mb-6">Workflow stages</div>
+    <h2 class="display text-2xl sm:text-3xl">How the stages work</h2>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+      The stages follow a natural development lifecycle, but each skill works
+      independently. Use them in order when starting fresh, or jump to the one
+      you need.
+    </p>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {stages.map((stage, i) => (
+        <a
+          href={`/ai-agents-skillmark/core/${stage.skill}`}
+          class="group block rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+        >
+          <div class="flex items-center gap-3">
+            <span class="mono-label text-faint">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="text-lg font-semibold text-text">{stage.name}</h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-muted">{stage.description}</p>
+          <span class="mt-3 inline-block text-xs text-accent opacity-0 transition-opacity group-hover:opacity-100">
+            View skill →
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Commands -->
+  <section class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+    <div class="mono-label mb-6">Command interface</div>
+    <h2 class="display text-2xl sm:text-3xl">Commands</h2>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+      A small set of memorable commands that map to core skills. Each can be
+      used independently — no need to run previous commands in order.
+    </p>
+
+    <div class="mt-8 overflow-hidden rounded-2xl border border-line">
+      <table class="w-full text-sm">
+        <thead class="bg-surface">
+          <tr class="text-left text-faint">
+            <th class="px-4 py-3 font-medium">Command</th>
+            <th class="px-4 py-3 font-medium">Purpose</th>
+            <th class="px-4 py-3 font-medium">Skill</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          {commands.map((cmd) => (
+            <tr class="bg-bg">
+              <td class="px-4 py-3">
+                <code class="rounded bg-surface px-2 py-1 font-mono text-[12.5px] text-accent">
+                  {cmd.name}
+                </code>
+              </td>
+              <td class="px-4 py-3 text-muted">{cmd.desc}</td>
+              <td class="px-4 py-3">
+                <a href={`/ai-agents-skillmark/core/${cmd.skill}`} class="text-accent hover:underline">
+                  {cmd.skill}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+    <div class="mono-label mb-6">Installation</div>
+    <h2 class="display text-2xl sm:text-3xl">Install Skillmark Core</h2>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+      Install the full Core Pack or individual skills using the skills CLI.
+      Requires Node.js 22+.
+    </p>
+
+    <div class="mt-6 space-y-4">
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <div class="mono-label mb-2">Full Core Pack</div>
+        <pre class="install-code"><code>npx skills add Pranav6862/ai-agents-skillmark --skill 'skillmark-*' -a claude-code</code></pre>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <div class="mono-label mb-2">Individual skill</div>
+        <pre class="install-code"><code>npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover</code></pre>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <div class="mono-label mb-2">Claude Code plugin</div>
+        <pre class="install-code"><code>claude plugin marketplace add Pranav6862/ai-agents-skillmark
+claude plugin install skillmark-core@agent-skillmark</code></pre>
+      </div>
+    </div>
+
+    <p class="mt-6 text-xs text-faint">
+      See the <a href="https://github.com/Pranav6862/ai-agents-skillmark" class="text-accent hover:underline">repository README</a>
+      for installation in other supported tools.
+    </p>
+  </section>
+
+  <!-- All skills -->
+  <section class="mx-auto max-w-6xl px-4 pt-16 pb-24 sm:px-6">
+    <div class="mono-label mb-6">All skills</div>
+    <h2 class="display text-2xl sm:text-3xl">Core skills</h2>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {coreSkills.map((skill) => (
+        <a
+          href={`/ai-agents-skillmark/core/${skill.slug}`}
+          class="group block rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+        >
+          <div class="flex items-center gap-2">
+            <span class="mono-label">{skill.slug}</span>
+            <span class="rounded-full bg-accent/10 px-2 py-0.5 text-[10px] text-accent">Core</span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-muted line-clamp-3">{skill.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

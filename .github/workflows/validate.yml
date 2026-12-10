@@ -39,3 +39,6 @@ jobs:
 
       - name: Validate artifacts
         run: node scripts/validate.mjs
+
+      - name: Validate core skills
+        run: node scripts/validate-skills.mjs

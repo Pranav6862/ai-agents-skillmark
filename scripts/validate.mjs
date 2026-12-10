@@ -154,8 +154,12 @@ function main() {
   // ── Install paths ────────────────────────────────────────────
   for (const r of resources) {
     if (!r.installPath) continue;
-    const expected =
-      r.type === "skill" ? `skills/${r.slug}` : `prompts/${r.slug}.md`;
+    let expected;
+    if (r.type === "skill") {
+      expected = r.core ? `core/skills/${r.slug}` : `skills/${r.slug}`;
+    } else {
+      expected = `prompts/${r.slug}.md`;
+    }
     check(
       `${r.slug}: installPath matches expected (${expected})`,
       r.installPath === expected

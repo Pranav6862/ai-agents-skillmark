@@ -5,8 +5,8 @@
   "homepage": "https://pranav6862.github.io/ai-agents-skillmark/",
   "repository": "https://github.com/Pranav6862/ai-agents-skillmark",
   "generatedAt": null,
-  "resourceCount": 254,
-  "installableCount": 185,
+  "resourceCount": 268,
+  "installableCount": 199,
   "resources": [
     {
       "id": "skill-emilkowalski-apple-design",
@@ -8598,6 +8598,538 @@
         "skill-improve-ui",
         "skill-frontend-design"
       ]
+    },
+    {
+      "id": "core-skillmark-debt",
+      "slug": "skillmark-debt",
+      "name": "skillmark-debt",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Assess and prioritize technical debt in a codebase. Use when code works but needs a quality assessment, or when planning maintenance work. Identifies debt sources, evaluates their impact, and produces a prioritized improvement plan. Do not use for active feature development — use skillmark-execute for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-debt",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-debt",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-debt",
+      "installable": true,
+      "installPath": "core/skills/skillmark-debt",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-debug",
+      "slug": "skillmark-debug",
+      "name": "skillmark-debug",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Diagnose and fix bugs systematically. Use when code is not working as expected, a test is failing, or an error is occurring. Applies a structured debugging process: reproduce, isolate, diagnose, fix, verify. Do not use for code that has not been written yet.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-debug",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-debug",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-debug",
+      "installable": true,
+      "installPath": "core/skills/skillmark-debug",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-deliver",
+      "slug": "skillmark-deliver",
+      "name": "skillmark-deliver",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Prepare documentation and release-ready output after implementation is complete and verified. Use when code is implemented, validated, and reviewed. Produces a delivery summary with changes, testing, limitations, and remaining actions. Do not use for incomplete or unverified work.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-deliver",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-deliver",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-deliver",
+      "installable": true,
+      "installPath": "core/skills/skillmark-deliver",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-design",
+      "slug": "skillmark-design",
+      "name": "skillmark-design",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Plan architecture and implementation before writing code. Use when scope is defined but the technical approach is unclear. Produces an implementation plan with architecture decisions, interfaces, data flow, and a task breakdown. Do not use for trivial changes where the approach is already obvious.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-design",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-design",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-design",
+      "installable": true,
+      "installPath": "core/skills/skillmark-design",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-discover",
+      "slug": "skillmark-discover",
+      "name": "skillmark-discover",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Understand a problem before changing anything. Use when starting a new feature, investigating a bug report, or deciding what to build. Explores the problem space, identifies users and their goals, and produces a clear requirements brief. Do not use for tasks where requirements are already fully specified.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-discover",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-discover",
+      "installable": true,
+      "installPath": "core/skills/skillmark-discover",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-document",
+      "slug": "skillmark-document",
+      "name": "skillmark-document",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Write clear, useful documentation for code and features. Use when a feature is complete and needs user or developer documentation. Produces documentation that explains what the code does, how to use it, and how to maintain it. Do not use for delivery summaries — use skillmark-deliver for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-document",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-document",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-document",
+      "installable": true,
+      "installPath": "core/skills/skillmark-document",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-execute",
+      "slug": "skillmark-execute",
+      "name": "skillmark-execute",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Implement a planned task with small, focused changes. Use when you have a design or plan and need to write code. Implements one task at a time, inspects existing code before modifying it, and preserves existing functionality. Do not use for tasks that have not been scoped or designed.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-execute",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-execute",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-execute",
+      "installable": true,
+      "installPath": "core/skills/skillmark-execute",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-inspect",
+      "slug": "skillmark-inspect",
+      "name": "skillmark-inspect",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Review code for correctness, security, and maintainability after implementation. Use when code is functionally working and needs a quality review. Examines correctness, potential bugs, security issues, readability, and maintainability. Do not use for functional testing — use skillmark-validate for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-inspect",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-inspect",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-inspect",
+      "installable": true,
+      "installPath": "core/skills/skillmark-inspect",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-performance",
+      "slug": "skillmark-performance",
+      "name": "skillmark-performance",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Analyze and improve code performance. Use when code is slow, uses excessive resources, or needs performance verification. Measures actual performance, identifies bottlenecks, and suggests targeted improvements. Do not use for code that has not been implemented — use skillmark-execute first.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-performance",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-performance",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-performance",
+      "installable": true,
+      "installPath": "core/skills/skillmark-performance",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-review",
+      "slug": "skillmark-review",
+      "name": "skillmark-review",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Perform a structured code review of changes. Use when code is implemented and needs a quality gate before merging. Reviews correctness, clarity, security, and maintainability with specific, actionable findings. Do not use for functional testing — use skillmark-validate for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-review",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-review",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-review",
+      "installable": true,
+      "installPath": "core/skills/skillmark-review",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-scope",
+      "slug": "skillmark-scope",
+      "name": "skillmark-scope",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Turn a requirements brief into a defined scope with acceptance criteria and constraints. Use when the problem is understood but the boundaries of work are unclear. Produces a scope document with explicit inclusions, exclusions, and testable acceptance criteria. Do not use for tasks that are already fully scoped.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-scope",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-scope",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-scope",
+      "installable": true,
+      "installPath": "core/skills/skillmark-scope",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-security",
+      "slug": "skillmark-security",
+      "name": "skillmark-security",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Audit code for security vulnerabilities and risky patterns. Use when code handles user input, authentication, data access, or sensitive information. Identifies injection risks, exposed secrets, insecure configurations, and missing validation. Do not use for general code review — use skillmark-review for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-security",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-security",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-security",
+      "installable": true,
+      "installPath": "core/skills/skillmark-security",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-testing",
+      "slug": "skillmark-testing",
+      "name": "skillmark-testing",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Design and write effective tests for code. Use when implementing features that need automated verification or when existing tests are insufficient. Defines test strategies, writes tests with real verification criteria, and ensures tests test behavior rather than implementation. Do not use for running existing tests — use skillmark-validate for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-testing",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-testing",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-testing",
+      "installable": true,
+      "installPath": "core/skills/skillmark-testing",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-validate",
+      "slug": "skillmark-validate",
+      "name": "skillmark-validate",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Test functionality and edge cases after implementation. Use when code has been written and needs verification against acceptance criteria. Defines actual test scenarios, runs them, and reports results honestly. Do not use for code that has not been implemented yet.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-validate",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-validate",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-validate",
+      "installable": true,
+      "installPath": "core/skills/skillmark-validate",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
     }
   ],
   "collections": [

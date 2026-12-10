@@ -18,7 +18,7 @@ interface WorkbenchProps {
   formats: string[];
 }
 
-type Format = "preview" | "skillmd" | "install";
+type Format = "preview" | "skillmd" | "install" | "engineering";
 
 function buildSkillMd(
   name: string,
@@ -27,6 +27,80 @@ function buildSkillMd(
 ): string {
   const desc = description.trim() || "Use when the task matches this skill.";
   return `---\nname: ${name}\ndescription: ${toYamlString(desc)}\n---\n\n${filledBody}\n`;
+}
+
+/**
+ * Build a structured skill body with the recommended anatomy.
+ * Generates sections based on the purpose, inputs, and process provided.
+ * Missing sections are skipped — not forced into every skill.
+ */
+function buildStructuredBody(opts: {
+  purpose: string;
+  activation: string;
+  inputs: string;
+  process: string;
+  guardrails: string;
+  verification: string;
+  completion: string;
+}): string {
+  const sections: string[] = [];
+
+  if (opts.purpose?.trim()) {
+    sections.push(`## Purpose\n\n${opts.purpose.trim()}\n`);
+  }
+
+  if (opts.activation?.trim()) {
+    sections.push(`## Activation\n\n${opts.activation.trim()}\n`);
+  }
+
+  if (opts.inputs?.trim()) {
+    sections.push(`## Inputs and Context\n\n${opts.inputs.trim()}\n`);
+  }
+
+  if (opts.process?.trim()) {
+    sections.push(`## Execution Process\n\n${opts.process.trim()}\n`);
+  }
+
+  if (opts.guardrails?.trim()) {
+    sections.push(`## Quality Guardrails\n\n${opts.guardrails.trim()}\n`);
+  }
+
+  if (opts.verification?.trim()) {
+    sections.push(`## Verification\n\n${opts.verification.trim()}\n`);
+  }
+
+  if (opts.completion?.trim()) {
+    sections.push(`## Completion Report\n\n${opts.completion.trim()}\n`);
+  }
+
+  return sections.join("\n");
+}
+
+/**
+ * Validate a skill body for required structure.
+ * Returns a list of issues found (empty if valid).
+ */
+function validateSkillStructure(body: string): string[] {
+  const issues: string[] = [];
+  const lower = body.toLowerCase();
+
+  if (!lower.includes("## activation")) {
+    issues.push("Missing Activation section — define when the skill should be used.");
+  }
+  if (!lower.includes("## purpose") && !lower.includes("## what")) {
+    issues.push("Missing Purpose section — state what the skill accomplishes.");
+  }
+  if (!lower.includes("## execution") && !lower.includes("## process") && !lower.includes("## steps")) {
+    issues.push("Missing Execution Process section — define ordered steps.");
+  }
+  if (!lower.includes("## verification") && !lower.includes("## checking")) {
+    issues.push("Missing Verification section — define how to confirm completion.");
+  }
+  if (!lower.includes("## completion") && !lower.includes("## report")) {
+    issues.push("Missing Completion Report section — define what to report when done.");
+  }
+
+  return issues;
 }
 
 /**
@@ -86,6 +160,15 @@ export default function Workbench({
   const [copied, setCopied] = useState(false);
   const [resetFlash, setResetFlash] = useState(false);
 
+  // Structured engineering mode fields
+  const [engPurpose, setEngPurpose] = useState("");
+  const [engActivation, setEngActivation] = useState("");
+  const [engInputs, setEngInputs] = useState("");
+  const [engProcess, setEngProcess] = useState("");
+  const [engGuardrails, setEngGuardrails] = useState("");
+  const [engVerification, setEngVerification] = useState("");
+  const [engCompletion, setEngCompletion] = useState("");
+
   const varKeys = Object.keys(allVars).join("|");
   const [synced, setSynced] = useState(varKeys);
   if (synced !== varKeys) {
@@ -114,12 +197,37 @@ export default function Workbench({
   const offerInstall = formats.includes("install") && !!installGuide;
   const isSkill = offerSkillMd;
 
+  // Derived: structured engineering body
+  const engBody = useMemo(
+    () =>
+      buildStructuredBody({
+        purpose: engPurpose,
+        activation: engActivation,
+        inputs: engInputs,
+        process: engProcess,
+        guardrails: engGuardrails,
+        verification: engVerification,
+        completion: engCompletion,
+      }),
+    [engPurpose, engActivation, engInputs, engProcess, engGuardrails, engVerification, engCompletion]
+  );
+
+  // Derived: engineering SKILL.md (full file with frontmatter)
+  const engSkillMd = useMemo(
+    () => buildSkillMd(slugify(localName || slug), localDesc || "", engBody),
+    [localName, localDesc, engBody, slug]
+  );
+
+  // Derived: structure validation issues
+  const engIssues = useMemo(() => validateSkillStructure(engBody), [engBody]);
+
   // Output per format — the "currently selected output"
   const output = useMemo(() => {
     if (format === "skillmd") return skillMd;
+    if (format === "engineering") return engSkillMd;
     if (format === "install") return installGuide || "";
     return filled; // preview
-  }, [format, skillMd, installGuide, filled]);
+  }, [format, skillMd, engSkillMd, installGuide, filled]);
 
   // Readable markdown rendering for the Preview view
   const renderedHtml = useMemo(() => {
@@ -159,7 +267,8 @@ export default function Workbench({
   };
 
   const download = () => {
-    const blob = new Blob([skillMd], { type: "text/markdown;charset=utf-8" });
+    const content = format === "engineering" ? engSkillMd : skillMd;
+    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -205,6 +314,7 @@ export default function Workbench({
   }
   if (offerSkillMd) {
     toolbarTabs.push({ id: "skillmd", label: "Raw SKILL.md" });
+    toolbarTabs.push({ id: "engineering", label: "Engineering" });
   }
   if (offerInstall) {
     toolbarTabs.push({ id: "install", label: "Install Guide" });
@@ -312,6 +422,123 @@ export default function Workbench({
               spellCheck={false}
               className="w-full resize-y rounded-xl border border-line bg-surface2 p-4 font-mono text-[12px] leading-relaxed text-text outline-none focus:border-accent"
             />
+          )}
+
+          {validFormat === "engineering" && (
+            <div className="space-y-4">
+              <div className="rounded-xl border border-line bg-surface2 p-4">
+                <p className="mb-4 text-sm text-muted">
+                  Fill in each section to build a structured skill. Sections you
+                  leave empty are skipped in the output — the generated SKILL.md
+                  only includes what you provide.
+                </p>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="mono-label mb-1 block">Purpose</span>
+                    <textarea
+                      value={engPurpose}
+                      onChange={(e) => setEngPurpose(e.target.value)}
+                      rows={2}
+                      placeholder="What the skill accomplishes and the problem it addresses"
+                      className="w-full resize-none rounded-lg border border-line bg-bg px-3 py-2 text-sm text-text outline-none placeholder:text-faint focus:border-accent"
+                    />
+                  </label>
+
+                  <label className="block">
+                    <span className="mono-label mb-1 block">Activation conditions</span>
+                    <textarea
+                      value={engActivation}
+                      onChange={(e) => setEngActivation(e.target.value)}
+                      rows={2}
+                      placeholder="When to use the skill, triggers, when not to use it"
+                      className="w-full resize-none rounded-lg border border-line bg-bg px-3 py-2 text-sm text-text outline-none placeholder:text-faint focus:border-accent"
+                    />
+                  </label>
+
+                  <label className="block sm:col-span-2">
+                    <span className="mono-label mb-1 block">Inputs and context</span>
+                    <textarea
+                      value={engInputs}
+                      onChange={(e) => setEngInputs(e.target.value)}
+                      rows={2}
+                      placeholder="Required information, optional context, missing information"
+                      className="w-full resize-none rounded-lg border border-line bg-bg px-3 py-2 text-sm text-text outline-none placeholder:text-faint focus:border-accent"
+                    />
+                  </label>
+
+                  <label className="block sm:col-span-2">
+                    <span className="mono-label mb-1 block">Execution process</span>
+                    <textarea
+                      value={engProcess}
+                      onChange={(e) => setEngProcess(e.target.value)}
+                      rows={3}
+                      placeholder="Ordered steps, how to inspect existing code, how to handle uncertainty"
+                      className="w-full resize-none rounded-lg border border-line bg-bg px-3 py-2 text-sm text-text outline-none placeholder:text-faint focus:border-accent"
+                    />
+                  </label>
+
+                  <label className="block sm:col-span-2">
+                    <span className="mono-label mb-1 block">Quality guardrails</span>
+                    <textarea
+                      value={engGuardrails}
+                      onChange={(e) => setEngGuardrails(e.target.value)}
+                      rows={2}
+                      placeholder="Common mistakes, dangerous assumptions, shortcuts to avoid"
+                      className="w-full resize-none rounded-lg border border-line bg-bg px-3 py-2 text-sm text-text outline-none placeholder:text-faint focus:border-accent"
+                    />
+                  </label>
+
+                  <label className="block">
+                    <span className="mono-label mb-1 block">Verification</span>
+                    <textarea
+                      value={engVerification}
+                      onChange={(e) => setEngVerification(e.target.value)}
+                      rows={2}
+                      placeholder="Checks to perform, expected results, failure conditions"
+                      className="w-full resize-none rounded-lg border border-line bg-bg px-3 py-2 text-sm text-text outline-none placeholder:text-faint focus:border-accent"
+                    />
+                  </label>
+
+                  <label className="block">
+                    <span className="mono-label mb-1 block">Completion report</span>
+                    <textarea
+                      value={engCompletion}
+                      onChange={(e) => setEngCompletion(e.target.value)}
+                      rows={2}
+                      placeholder="What to report when done — changes, tests, limitations"
+                      className="w-full resize-none rounded-lg border border-line bg-bg px-3 py-2 text-sm text-text outline-none placeholder:text-faint focus:border-accent"
+                    />
+                  </label>
+                </div>
+
+                {engIssues.length > 0 ? (
+                  <div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
+                    <div className="mono-label mb-1 text-amber-600">Structure warnings</div>
+                    <ul className="space-y-1 text-xs text-amber-700">
+                      {engIssues.map((issue, i) => (
+                        <li key={i}>{issue}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : engBody.trim() ? (
+                  <div className="mt-4 rounded-lg border border-green-500/30 bg-green-500/5 p-3">
+                    <span className="text-xs text-green-600">Structure looks complete ✓</span>
+                  </div>
+                ) : null}
+
+                <div className="mt-4">
+                  <div className="mono-label mb-2">Generated SKILL.md</div>
+                  <textarea
+                    value={engSkillMd}
+                    rows={8}
+                    spellCheck={false}
+                    readOnly
+                    className="w-full resize-y rounded-xl border border-line bg-surface2 p-4 font-mono text-[12px] leading-relaxed text-text"
+                  />
+                </div>
+              </div>
+            </div>
           )}
 
           {validFormat === "install" && (
