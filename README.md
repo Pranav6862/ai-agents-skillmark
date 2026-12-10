@@ -136,3 +136,7 @@ This project's own code is released under the MIT License.
 
 Contributions are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for
 guidelines.
+
+## Contributors
+
+- [Pranav](https://github.com/Pranav6862)
