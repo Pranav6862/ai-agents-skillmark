@@ -23,6 +23,8 @@ export async function GET(context) {
     { loc: url("/blog") },
     { loc: url("/topics") },
     { loc: url("/video-prompts") },
+    { loc: url("/core") },
+    { loc: url("/anti-slop-pack") },
     { loc: url("/commands") },
     { loc: url("/briefings") },
     { loc: url("/collections") },

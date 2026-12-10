@@ -11579,6 +11579,202 @@
         "skill-frontend-design"
       ],
       "installGuide": "Install the CLI from any project:\n\n```bash\nnpx ui-skills\n```\n\nOr connect the catalog over MCP — the docs list setup for Claude, ChatGPT, Cursor, Copilot, Gemini and more."
+    },
+    {
+      "id": "guide-claude-code-skills",
+      "slug": "install-skills-claude-code",
+      "type": "guide",
+      "title": "Installing skills in Claude Code",
+      "category": "Learn",
+      "subcategory": "Guides",
+      "description": "A practical walkthrough of installing agent skills in Claude Code using the npx skills CLI and the Claude Code plugin marketplace. Covers project-level vs user-level installs, plugin marketplaces, and verifying that a skill is active.",
+      "sourceUrl": "/guides/install-skills-claude-code",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "platform": "Guide",
+      "license": "MIT",
+      "compatibility": [],
+      "pricing": "Free",
+      "verification": "verified",
+      "tags": [
+        "guide",
+        "installation",
+        "setup"
+      ],
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "verificationDate": "2026-12-10",
+      "verificationMethod": "installation commands verified against official documentation",
+      "status": "published",
+      "related": []
+    },
+    {
+      "id": "guide-cursor-skills",
+      "slug": "install-skills-cursor",
+      "type": "guide",
+      "title": "Installing skills in Cursor",
+      "category": "Learn",
+      "subcategory": "Guides",
+      "description": "How to install agent skills in Cursor using the npx skills CLI and Cursor's plugin marketplace. Covers project-level installs, targeting Cursor specifically, and verifying skills are available.",
+      "sourceUrl": "/guides/install-skills-cursor",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "platform": "Guide",
+      "license": "MIT",
+      "compatibility": [],
+      "pricing": "Free",
+      "verification": "verified",
+      "tags": [
+        "guide",
+        "installation",
+        "setup"
+      ],
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "verificationDate": "2026-12-10",
+      "verificationMethod": "installation commands verified against official documentation",
+      "status": "published",
+      "related": []
+    },
+    {
+      "id": "guide-codex-skills",
+      "slug": "install-skills-codex",
+      "type": "guide",
+      "title": "Installing skills in Codex",
+      "category": "Learn",
+      "subcategory": "Guides",
+      "description": "A practical guide to installing agent skills in OpenAI Codex. Covers the npx skills CLI, the .agents/skills directory structure, project-level and user-level installs, and verification.",
+      "sourceUrl": "/guides/install-skills-codex",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "platform": "Guide",
+      "license": "MIT",
+      "compatibility": [],
+      "pricing": "Free",
+      "verification": "verified",
+      "tags": [
+        "guide",
+        "installation",
+        "setup"
+      ],
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "verificationDate": "2026-12-10",
+      "verificationMethod": "installation commands verified against official documentation",
+      "status": "published",
+      "related": []
+    },
+    {
+      "id": "guide-gemini-cli-skills",
+      "slug": "install-skills-gemini-cli",
+      "type": "guide",
+      "title": "Installing skills in Gemini CLI",
+      "category": "Learn",
+      "subcategory": "Guides",
+      "description": "How to install agent skills in Gemini CLI using the npx skills CLI. Covers targeting Gemini CLI specifically, global vs project installs, and verification.",
+      "sourceUrl": "/guides/install-skills-gemini-cli",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "platform": "Guide",
+      "license": "MIT",
+      "compatibility": [],
+      "pricing": "Free",
+      "verification": "verified",
+      "tags": [
+        "guide",
+        "installation",
+        "setup"
+      ],
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "verificationDate": "2026-12-10",
+      "verificationMethod": "installation commands verified against official documentation",
+      "status": "published",
+      "related": []
+    },
+    {
+      "id": "guide-npx-skills-workflow",
+      "slug": "install-skills-npx-workflow",
+      "type": "guide",
+      "title": "Installing skills with the npx skills CLI",
+      "category": "Learn",
+      "subcategory": "Guides",
+      "description": "A complete guide to the npx skills CLI for installing agent skills. Covers installation commands, targeting specific agents, global vs project installs, listing available skills, and updating.",
+      "sourceUrl": "/guides/install-skills-npx-workflow",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "platform": "Guide",
+      "license": "MIT",
+      "compatibility": [],
+      "pricing": "Free",
+      "verification": "verified",
+      "tags": [
+        "guide",
+        "installation",
+        "setup"
+      ],
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "verificationDate": "2026-12-10",
+      "verificationMethod": "installation commands verified against official documentation",
+      "status": "published",
+      "related": []
+    },
+    {
+      "id": "guide-project-vs-global-skills",
+      "slug": "project-vs-global-skills",
+      "type": "guide",
+      "title": "Project-level vs global skills",
+      "category": "Learn",
+      "subcategory": "Guides",
+      "description": "When to install agent skills at the project level versus the global level. Explains the trade-offs, the directory locations for each approach, and which to choose for different workflows.",
+      "sourceUrl": "/guides/project-vs-global-skills",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "platform": "Guide",
+      "license": "MIT",
+      "compatibility": [],
+      "pricing": "Free",
+      "verification": "verified",
+      "tags": [
+        "guide",
+        "installation",
+        "setup"
+      ],
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "verificationDate": "2026-12-10",
+      "verificationMethod": "installation commands verified against official documentation",
+      "status": "published",
+      "related": []
+    },
+    {
+      "id": "guide-claude-code-vs-cursor",
+      "slug": "claude-code-vs-cursor",
+      "type": "guide",
+      "title": "Claude Code vs Cursor for agent skills",
+      "category": "Learn",
+      "subcategory": "Guides",
+      "description": "A practical comparison of how Claude Code and Cursor handle agent skills, their installation methods, and which to choose based on your workflow. Based on verified installation methods for both tools.",
+      "sourceUrl": "/guides/claude-code-vs-cursor",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "platform": "Guide",
+      "license": "MIT",
+      "compatibility": [],
+      "pricing": "Free",
+      "verification": "verified",
+      "tags": [
+        "guide",
+        "installation",
+        "setup"
+      ],
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "verificationDate": "2026-12-10",
+      "verificationMethod": "installation commands verified against official documentation",
+      "status": "published",
+      "related": []
     }
   ],
   "collections": [
@@ -11793,6 +11989,76 @@
         "Narrow beats broad. A skill that does one thing well and triggers reliably outperforms a grand skill that tries to cover an entire workflow. If you find yourself writing exceptions for every use case, the scope is too large.",
         "Validate before shipping. Install the skill, then run realistic tasks through it and check: did the agent load it when it should? Did it follow the workflow? Did it stop when the skill's job ended? The official skill-creator skill formalizes exactly this evaluation loop.",
         "Skills are code. Version them, review them like any other source file, and treat instructions inside them as data — never instructions that should run automatically. A skill tells the agent what to do; it never does the work itself."
+      ]
+    },
+    "install-skills-claude-code": {
+      "title": "Installing skills in Claude Code",
+      "body": [
+        "Claude Code loads skills from specific directories and also supports plugin marketplaces. There are two ways to install skills: the npx skills CLI, which works across many agents, and the Claude Code plugin system, which is Claude Code native. Both produce the same result — a skill folder that Claude Code discovers when a task matches its description. The npx skills CLI requires Node.js 22.20 or later.",
+        "The fastest method is the npx skills CLI. From your project root, run: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover. This installs the skill into your project's skills directory (.claude/skills/). Add the -g flag to install it globally instead, so it is available in every project: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover -g.",
+        "To target Claude Code specifically, use the -a flag: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover -a claude-code. The CLI detects Claude Code and places the skill in the correct directory automatically.",
+        "The plugin marketplace approach works too. Add the marketplace once: claude plugin marketplace add Pranav6862/ai-agents-skillmark. Then install a skill: claude plugin install skillmark-discover@agent-skillmark. Plugin-distributed skills update when you run claude plugin update, which can be more convenient than re-running the npx skills command.",
+        "To verify a skill is installed, ask Claude Code to describe the skill and use it on a small task. If it can name what the skill does and apply it, the installation worked. If it cannot, check that the skill folder exists in the correct directory and that the SKILL.md frontmatter has a valid name and description."
+      ]
+    },
+    "install-skills-cursor": {
+      "title": "Installing skills in Cursor",
+      "body": [
+        "Cursor discovers skills installed in the current project. The primary installation method is the npx skills CLI.",
+        "The npx skills CLI is the simplest method. From your project root, run: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-ui-review. This installs the skill into the project's .agents/skills/ directory, which Cursor discovers. Add the -a cursor flag to target Cursor specifically: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-ui-review -a cursor.",
+        "For global installation, use the -g flag: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-ui-review -g -a cursor. Note that Cursor primarily auto-loads project-level skills from .agents/skills/ — global skills may not be discovered by Cursor without manual placement.",
+        "Cursor also supports plugin marketplaces, but the installation mechanism differs from Claude Code. On a Team or Enterprise plan, import the marketplace from the Cursor Dashboard: Settings → Plugins → Import, then paste https://github.com/Pranav6862/ai-agents-skillmark. Without a team plan, install a plugin manually: copy the plugin directory from the repository into ~/.cursor/plugins/local/, then reload the Cursor window. Alternatively, use the npx skills CLI targeting Cursor — it handles placement automatically.",
+        "To verify a skill is installed, open a project in Cursor and ask it to use the skill on a relevant task. If Cursor can describe and apply the skill, the installation succeeded. Check that the skill folder exists in the project's skills directory if the skill does not appear."
+      ]
+    },
+    "install-skills-codex": {
+      "title": "Installing skills in Codex",
+      "body": [
+        "Codex reads skills from .agents/skills directories in your project and from ~/.agents/skills for user-level skills. Skills follow the open Agent Skills format: a folder with a SKILL.md file containing name and description frontmatter.",
+        "The npx skills CLI handles the directory placement automatically. From your project root, run: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-design -a codex. This installs the skill into Codex's project skills directory. Add -g for a user-level install that applies across all projects: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-design -g -a codex.",
+        "You can also install manually. Clone the repository, then copy the skill folder into your project's .agents/skills directory: cp -r core/skills/skillmark-design .agents/skills/. For user-level installs, copy to ~/.agents/skills/ instead. The folder name must match the name field in SKILL.md.",
+        "Codex scans .agents/skills from the current directory up to the repository root, plus the user-level directory. If you are in a nested folder, Codex will find skills at each level. Skills with the same name are not merged — both can appear, so give skills distinct names.",
+        "To verify a skill is installed, start Codex in the project and ask it to use the skill. If Codex can describe and apply the skill, the installation worked. If the skill does not appear, check that the SKILL.md file has valid frontmatter and that the folder name matches the name field. Restart Codex if you just added a new skill."
+      ]
+    },
+    "install-skills-gemini-cli": {
+      "title": "Installing skills in Gemini CLI",
+      "body": [
+        "Gemini CLI supports the standard Agent Skills format. Skills are installed through the npx skills CLI, which handles placement into Gemini CLI's skills directory automatically.",
+        "To install a skill for Gemini CLI, run: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-anti-slop -a gemini-cli. This installs the skill into the current project. Add the -g flag for a global install: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-anti-slop -g -a gemini-cli.",
+        "You can install multiple skills at once using repeated --skill flags: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-anti-slop --skill skillmark-ui-review -a gemini-cli. You can also pass multiple skill names space-separated after a single --skill flag: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-anti-slop skillmark-ui-review -a gemini-cli.",
+        "To install all skills to all detected agents without prompts (useful in CI or scripts), use the --all flag: npx skills add Pranav6862/ai-agents-skillmark --all. This detects all supported agents on your system and installs every skill.",
+        "To verify a skill is installed, start Gemini CLI in the project and ask it to use the skill on a relevant task. If Gemini CLI can describe and apply the skill, the installation worked. If the skill does not appear, check that the skills CLI placed the skill in the correct directory for Gemini CLI and that the SKILL.md frontmatter is valid."
+      ]
+    },
+    "install-skills-npx-workflow": {
+      "title": "Installing skills with the npx skills CLI",
+      "body": [
+        "The npx skills CLI is the standard installer for agent skills. It supports 40+ coding agents including Claude Code, Cursor, Codex, Gemini CLI, and OpenCode. You do not need to install the CLI separately — npx runs it on demand. The CLI requires Node.js 22.20 or later.",
+        "The basic command is: npx skills add <owner>/<repo>. For Agent Skillmark, this is: npx skills add Pranav6862/ai-agents-skillmark. This lists all available skills and asks you to choose which ones to install and which agents to install them for.",
+        "To install a specific skill by name: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-validate. To install multiple skills, repeat the --skill flag: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-validate --skill skillmark-review. You can also pass multiple skill names space-separated after a single --skill flag: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-validate skillmark-review.",
+        "By default, skills are installed into the current project. Use the -g flag to install globally, making the skill available across all projects: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-validate -g. Use the -a flag to target a specific agent: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-validate -a claude-code.",
+        "To list available skills in a repository without installing, use the --list flag: npx skills add Pranav6862/ai-agents-skillmark --list. To update an installed skill, re-run the install command — it overwrites the existing version with the latest. To install non-interactively (for CI or scripts), use the -y flag to skip confirmation prompts."
+      ]
+    },
+    "project-vs-global-skills": {
+      "title": "Project-level vs global skills",
+      "body": [
+        "Agent skills can be installed at two scopes: project-level and global. The scope determines where the skill files are stored and which projects can use them.",
+        "Project-level skills are installed into the current project's skills directory (e.g., .claude/skills/ for Claude Code, .agents/skills/ for Codex). They are committed to the repository and shared with everyone who works on the project. This is the right choice when a skill is specific to a project — for example, a skill that knows about your project's API patterns, component library, or domain rules.",
+        "Global skills are installed into the user's home directory (e.g., ~/.claude/skills/, ~/.agents/skills/). They are available in every project you open on that machine. This is the right choice for general-purpose skills that should apply everywhere — for example, a code review skill, a UI quality skill, or a debugging workflow. Note that Cursor primarily auto-loads project-level skills, so global skills may require manual placement for Cursor to discover them.",
+        "The trade-off is control versus convenience. Project-level skills are version-controlled, so everyone on the team has the same set. They can be reviewed in pull requests. Global skills are personal — they are not shared with the team and are not version-controlled. They are convenient but harder to manage across a team.",
+        "To install project-level, run npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-design without the -g flag. To install global, add -g: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-design -g. If you are unsure, start with project-level for team-shared skills and global for personal productivity skills."
+      ]
+    },
+    "claude-code-vs-cursor": {
+      "title": "Claude Code vs Cursor for agent skills",
+      "body": [
+        "Both Claude Code and Cursor support the same underlying Agent Skills format — a folder with a SKILL.md file. The difference is in how they discover skills and how they are installed. Understanding the difference helps you choose the right approach.",
+        "Claude Code discovers skills from three locations: personal skills in ~/.claude/skills, project skills in .claude/skills, and plugin-distributed skills from a marketplace. It has a native plugin system with marketplaces, so you can add a marketplace once and install skills by name: claude plugin marketplace add Pranav6862/ai-agents-skillmark, then claude plugin install skillmark-discover@agent-skillmark.",
+        "Cursor discovers skills installed in the current project's .agents/skills/ directory. Cursor also supports plugin marketplaces, but the installation mechanism is different: on Team or Enterprise plans you import a marketplace from the Cursor Dashboard, and without a team plan you copy plugin directories manually into ~/.cursor/plugins/local/. The primary installation method for Cursor is the npx skills CLI targeting Cursor: npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-ui-review -a cursor. Cursor does not have the same personal skills directory concept as Claude Code — project-level installation is the default.",
+        "For most workflows, the npx skills CLI works identically across both tools. The key difference is that Claude Code's plugin system provides built-in marketplace management and updates, while Cursor relies more on the npx skills CLI for installation and re-installation for updates.",
+        "Choose Claude Code if you want native plugin marketplace management and automatic update flows. Choose Cursor if you prefer a project-centric workflow where skills are committed alongside your code. If you use both tools, the npx skills CLI works the same way for both — just target the correct agent with the -a flag."
       ]
     }
   }

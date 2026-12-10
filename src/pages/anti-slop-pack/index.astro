@@ -1,0 +1,259 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { resources } from "../../data/resources";
+import { readFileSync } from "fs";
+import { join } from "path";
+
+// Read all core skills from the manifest
+const manifest = JSON.parse(readFileSync(join(process.cwd(), "manifest.json"), "utf8"));
+const coreSkills = manifest.resources.filter((r) => r.core);
+
+// Anti-Slop Pack skills — curated subset focused on UI/UX quality
+const packSkillSlugs = [
+  "skillmark-ui-review",
+  "skillmark-anti-slop",
+  "skillmark-design-system",
+  "skillmark-responsive",
+  "skillmark-accessibility",
+  "skillmark-motion",
+  "skillmark-frontend-quality",
+  "skillmark-ui-implementation",
+  "skillmark-interface-states",
+  "skillmark-state-management",
+];
+
+const packSkills = packSkillSlugs
+  .map((slug) => coreSkills.find((s) => s.slug === slug))
+  .filter(Boolean);
+
+const installCommand = `npx skills add Pranav6862/ai-agents-skillmark \
+  --skill skillmark-ui-review \
+  --skill skillmark-anti-slop \
+  --skill skillmark-design-system \
+  --skill skillmark-responsive \
+  --skill skillmark-accessibility \
+  --skill skillmark-motion \
+  --skill skillmark-frontend-quality \
+  --skill skillmark-ui-implementation \
+  --skill skillmark-interface-states \
+  --skill skillmark-state-management \
+  -a claude-code`;
+const packUrl = "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills";
+---
+
+<BaseLayout
+  title="Skillmark Anti-Slop Pack"
+  description="A flagship collection of original, installable UI/UX and anti-slop skills for AI coding agents. One command installs all 10 skills. Covers design review, accessibility, responsive design, motion, and frontend quality."
+  resources={resources}
+  jsonld={{
+    "@type": "CollectionPage",
+    name: "Skillmark Anti-Slop Pack",
+    description: "A flagship collection of original, installable UI/UX and anti-slop skills for AI coding agents.",
+    url: "https://pranav6862.github.io/ai-agents-skillmark/anti-slop-pack",
+    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
+    numberOfItems: packSkills.length,
+  }}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="max-w-3xl">
+      <div class="mono-label">Flagship pack · 10 skills</div>
+      <h1 class="display mt-3 text-4xl sm:text-5xl">Skillmark Anti-Slop Pack</h1>
+      <p class="mt-4 text-lg leading-relaxed text-muted">
+        Ten original, installable skills that work together to keep AI-built
+        interfaces from looking generic. Each skill has a clear job — design
+        review, anti-slop detection, accessibility, responsive design, motion,
+        and frontend quality. Install them all with one command or pick the
+        ones you need.
+      </p>
+    </div>
+  </section>
+
+  <!-- What the pack does -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <div class="mono-label mb-3">What the pack does</div>
+        <ul class="space-y-2 text-sm text-muted">
+          <li>→ Audits interfaces for design quality and generic patterns</li>
+          <li>→ Detects and removes AI-generated design slop</li>
+          <li>→ Verifies responsive layouts across breakpoints</li>
+          <li>→ Checks accessibility: contrast, keyboard, screen readers</li>
+          <li>→ Evaluates and improves animation and interaction</li>
+          <li>→ Reviews frontend code for structure and performance</li>
+          <li>→ Ensures consistency with existing design systems</li>
+          <li>→ Guides UI implementation from inspection to verification</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <div class="mono-label mb-3">What the pack does not do</div>
+        <ul class="space-y-2 text-sm text-muted">
+          <li>→ Does not generate designs from scratch — it reviews and improves</li>
+          <li>→ Does not replace your existing design system — it checks against it</li>
+          <li>→ Does not add dependencies — it uses your existing stack</li>
+          <li>→ Does not promise a specific aesthetic — it removes generic patterns</li>
+          <li>→ Does not fabricate features or content</li>
+          <li>→ Does not claim tests passed without running them</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+    <div class="mono-label mb-6">Installation</div>
+    <h2 class="display text-2xl sm:text-3xl">Install the pack</h2>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+      One command installs all 10 Anti-Slop skills. Requires Node.js 22+ and
+      the skills CLI.
+    </p>
+
+    <div class="mt-6 rounded-2xl border border-line bg-surface p-5">
+      <div class="mono-label mb-2">Full pack</div>
+      <div class="install-code-wrap">
+        <button
+          type="button"
+          class="install-copy"
+          data-copy-install={installCommand}
+          aria-label="Copy install"
+        >
+          Copy
+        </button>
+        <pre class="install-code"><code>{installCommand}</code></pre>
+      </div>
+    </div>
+
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <div class="mono-label mb-2">Individual skill</div>
+        <pre class="install-code"><code>npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-anti-slop</code></pre>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <div class="mono-label mb-2">Claude Code plugin</div>
+        <pre class="install-code"><code>claude plugin marketplace add Pranav6862/ai-agents-skillmark
+claude plugin install skillmark-core@agent-skillmark</code></pre>
+      </div>
+    </div>
+
+    <p class="mt-6 text-xs text-faint">
+      See the <a href="https://github.com/Pranav6862/ai-agents-skillmark" class="text-accent hover:underline">repository README</a>
+      for installation in Codex, Cursor, and Gemini CLI.
+    </p>
+  </section>
+
+  <!-- Skills in the pack -->
+  <section class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+    <div class="mono-label mb-6">Included skills</div>
+    <h2 class="display text-2xl sm:text-3xl">What's in the pack</h2>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+      Each skill works independently. The pack groups them so you can install
+      all of them at once. Use the ones you need.
+    </p>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      {packSkills.map((skill, i) => (
+        <a
+          href={`/ai-agents-skillmark/core/${skill.slug}`}
+          class="group block rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+        >
+          <div class="flex items-center gap-3">
+            <span class="mono-label text-faint">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="text-lg font-semibold text-text">{skill.slug.replace("skillmark-", "")}</h3>
+          </div>
+          <p class="mt-2 text-sm leading-relaxed text-muted line-clamp-3">{skill.description}</p>
+          <span class="mt-3 inline-block text-xs text-accent opacity-0 transition-opacity group-hover:opacity-100">
+            View skill →
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Source files -->
+  <section class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+    <div class="rounded-2xl border border-line bg-surface p-6">
+      <div class="mono-label mb-3">Source files</div>
+      <p class="text-sm text-muted">
+        All skills are original content, distributed under the MIT license.
+        The source files are in the repository:
+      </p>
+      <a
+        href={packUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 inline-flex items-center gap-2 text-sm text-accent hover:underline"
+      >
+        View skill source files on GitHub →
+      </a>
+    </div>
+  </section>
+
+  <!-- Workbench connection -->
+  <section class="mx-auto max-w-6xl px-4 pt-16 pb-24 sm:px-6">
+    <div class="mono-label mb-6">Web Workbench vs. installed pack</div>
+    <h2 class="display text-2xl sm:text-3xl">Workbench or pack?</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <h3 class="text-lg font-semibold text-text">Web Workbench</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Use the browser-based Workbench when you want to create, edit, and
+          preview skills without installing anything. Good for authoring a
+          custom skill or tweaking an existing one. No installation needed.
+        </p>
+        <a href="/ai-agents-skillmark/skills" class="mt-4 inline-block text-sm text-accent hover:underline">
+          Browse skills →
+        </a>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <h3 class="text-lg font-semibold text-text">Anti-Slop Pack</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Install the pack when you want the skills available directly inside
+          your coding agent. The agent loads them automatically when a task
+          matches. Best for ongoing development work where you want the
+          quality guardrails always active.
+        </p>
+        <a href={packUrl} target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-sm text-accent hover:underline">
+          Install the pack →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  (function () {
+    var copyBtn = document.querySelector("[data-copy-install]");
+    if (!copyBtn) return;
+    copyBtn.addEventListener("click", function () {
+      var cmd = copyBtn.getAttribute("data-copy-install") || "";
+      if (!cmd) return;
+      var done = function () {
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(function () { copyBtn.textContent = orig; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(done).catch(function () {
+          var ta = document.createElement("textarea");
+          ta.value = cmd;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          ta.remove();
+          done();
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = cmd;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        done();
+      }
+    });
+  })();
+</script>

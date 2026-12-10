@@ -5,8 +5,8 @@
   "homepage": "https://pranav6862.github.io/ai-agents-skillmark/",
   "repository": "https://github.com/Pranav6862/ai-agents-skillmark",
   "generatedAt": null,
-  "resourceCount": 268,
-  "installableCount": 199,
+  "resourceCount": 285,
+  "installableCount": 209,
   "resources": [
     {
       "id": "skill-emilkowalski-apple-design",
@@ -8600,6 +8600,236 @@
       ]
     },
     {
+      "id": "guide-claude-code-skills",
+      "slug": "install-skills-claude-code",
+      "name": "Installing skills in Claude Code",
+      "type": "guide",
+      "category": "Learn",
+      "description": "A practical walkthrough of installing agent skills in Claude Code using the npx skills CLI and the Claude Code plugin marketplace. Covers project-level vs user-level installs, plugin marketplaces, and verifying that a skill is active.",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "sourceUrl": "/guides/install-skills-claude-code",
+      "license": "MIT",
+      "pricing": "Free",
+      "compatibility": [],
+      "verification": "verified",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/guides/install-skills-claude-code",
+      "source": {
+        "type": "internal",
+        "path": "/guides/install-skills-claude-code"
+      }
+    },
+    {
+      "id": "guide-cursor-skills",
+      "slug": "install-skills-cursor",
+      "name": "Installing skills in Cursor",
+      "type": "guide",
+      "category": "Learn",
+      "description": "How to install agent skills in Cursor using the npx skills CLI and Cursor's plugin marketplace. Covers project-level installs, targeting Cursor specifically, and verifying skills are available.",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "sourceUrl": "/guides/install-skills-cursor",
+      "license": "MIT",
+      "pricing": "Free",
+      "compatibility": [],
+      "verification": "verified",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/guides/install-skills-cursor",
+      "source": {
+        "type": "internal",
+        "path": "/guides/install-skills-cursor"
+      }
+    },
+    {
+      "id": "guide-codex-skills",
+      "slug": "install-skills-codex",
+      "name": "Installing skills in Codex",
+      "type": "guide",
+      "category": "Learn",
+      "description": "A practical guide to installing agent skills in OpenAI Codex. Covers the npx skills CLI, the .agents/skills directory structure, project-level and user-level installs, and verification.",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "sourceUrl": "/guides/install-skills-codex",
+      "license": "MIT",
+      "pricing": "Free",
+      "compatibility": [],
+      "verification": "verified",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/guides/install-skills-codex",
+      "source": {
+        "type": "internal",
+        "path": "/guides/install-skills-codex"
+      }
+    },
+    {
+      "id": "guide-gemini-cli-skills",
+      "slug": "install-skills-gemini-cli",
+      "name": "Installing skills in Gemini CLI",
+      "type": "guide",
+      "category": "Learn",
+      "description": "How to install agent skills in Gemini CLI using the npx skills CLI. Covers targeting Gemini CLI specifically, global vs project installs, and verification.",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "sourceUrl": "/guides/install-skills-gemini-cli",
+      "license": "MIT",
+      "pricing": "Free",
+      "compatibility": [],
+      "verification": "verified",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/guides/install-skills-gemini-cli",
+      "source": {
+        "type": "internal",
+        "path": "/guides/install-skills-gemini-cli"
+      }
+    },
+    {
+      "id": "guide-npx-skills-workflow",
+      "slug": "install-skills-npx-workflow",
+      "name": "Installing skills with the npx skills CLI",
+      "type": "guide",
+      "category": "Learn",
+      "description": "A complete guide to the npx skills CLI for installing agent skills. Covers installation commands, targeting specific agents, global vs project installs, listing available skills, and updating.",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "sourceUrl": "/guides/install-skills-npx-workflow",
+      "license": "MIT",
+      "pricing": "Free",
+      "compatibility": [],
+      "verification": "verified",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/guides/install-skills-npx-workflow",
+      "source": {
+        "type": "internal",
+        "path": "/guides/install-skills-npx-workflow"
+      }
+    },
+    {
+      "id": "guide-project-vs-global-skills",
+      "slug": "project-vs-global-skills",
+      "name": "Project-level vs global skills",
+      "type": "guide",
+      "category": "Learn",
+      "description": "When to install agent skills at the project level versus the global level. Explains the trade-offs, the directory locations for each approach, and which to choose for different workflows.",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "sourceUrl": "/guides/project-vs-global-skills",
+      "license": "MIT",
+      "pricing": "Free",
+      "compatibility": [],
+      "verification": "verified",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/guides/project-vs-global-skills",
+      "source": {
+        "type": "internal",
+        "path": "/guides/project-vs-global-skills"
+      }
+    },
+    {
+      "id": "guide-claude-code-vs-cursor",
+      "slug": "claude-code-vs-cursor",
+      "name": "Claude Code vs Cursor for agent skills",
+      "type": "guide",
+      "category": "Learn",
+      "description": "A practical comparison of how Claude Code and Cursor handle agent skills, their installation methods, and which to choose based on your workflow. Based on verified installation methods for both tools.",
+      "author": "Agent Skillmark",
+      "authorUrl": "/about",
+      "sourceUrl": "/guides/claude-code-vs-cursor",
+      "license": "MIT",
+      "pricing": "Free",
+      "compatibility": [],
+      "verification": "verified",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/guides/claude-code-vs-cursor",
+      "source": {
+        "type": "internal",
+        "path": "/guides/claude-code-vs-cursor"
+      }
+    },
+    {
+      "id": "core-skillmark-accessibility",
+      "slug": "skillmark-accessibility",
+      "name": "skillmark-accessibility",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Audit and fix accessibility issues in a user interface. Use when a UI needs to be checked for contrast, keyboard navigation, focus states, semantic markup, or screen reader compatibility. Produces specific, actionable fixes. Do not use for general UI quality — use skillmark-ui-review for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-accessibility",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-accessibility",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-accessibility",
+      "installable": true,
+      "installPath": "core/skills/skillmark-accessibility",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-anti-slop",
+      "slug": "skillmark-anti-slop",
+      "name": "skillmark-anti-slop",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Detect and eliminate generic AI-generated design patterns. Use when an interface has the tell-tale signs of AI-generated UI — generic gradients, glassmorphism, excessive shadows, repetitive card layouts, arbitrary typography — and needs to be made distinctive and purposeful. Do not use for general UI review — use skillmark-ui-review for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-anti-slop",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-anti-slop",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-anti-slop",
+      "installable": true,
+      "installPath": "core/skills/skillmark-anti-slop",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
       "id": "core-skillmark-debt",
       "slug": "skillmark-debt",
       "name": "skillmark-debt",
@@ -8752,6 +8982,44 @@
       "core": true
     },
     {
+      "id": "core-skillmark-design-system",
+      "slug": "skillmark-design-system",
+      "name": "skillmark-design-system",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Ensure interface consistency with an existing design system. Use when building or modifying UI components that must follow established design tokens, spacing, typography, and component patterns. Preserves design system integrity while allowing necessary extensions. Do not use for general UI review — use skillmark-ui-review for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-design-system",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-design-system",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-design-system",
+      "installable": true,
+      "installPath": "core/skills/skillmark-design-system",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
       "id": "core-skillmark-discover",
       "slug": "skillmark-discover",
       "name": "skillmark-discover",
@@ -8866,6 +9134,44 @@
       "core": true
     },
     {
+      "id": "core-skillmark-frontend-quality",
+      "slug": "skillmark-frontend-quality",
+      "name": "skillmark-frontend-quality",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Review frontend code for quality across component structure, state management, dependencies, and rendering. Use when reviewing frontend code changes or auditing an existing frontend implementation. Focuses on maintainability, performance, and correctness of rendered output. Do not use for backend code review — use skillmark-review for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-frontend-quality",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-frontend-quality",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-frontend-quality",
+      "installable": true,
+      "installPath": "core/skills/skillmark-frontend-quality",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
       "id": "core-skillmark-inspect",
       "slug": "skillmark-inspect",
       "name": "skillmark-inspect",
@@ -8904,6 +9210,82 @@
       "core": true
     },
     {
+      "id": "core-skillmark-interface-states",
+      "slug": "skillmark-interface-states",
+      "name": "skillmark-interface-states",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Design and implement loading, empty, error, and success states for user interfaces. Use when a UI feature needs to communicate async progress, handle missing data, report failures, or confirm success. Focuses on clear state communication and graceful degradation. Do not use for general UI implementation — use skillmark-ui-implementation for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-interface-states",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-interface-states",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-interface-states",
+      "installable": true,
+      "installPath": "core/skills/skillmark-interface-states",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-motion",
+      "slug": "skillmark-motion",
+      "name": "skillmark-motion",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Evaluate and improve animation and interaction patterns in a user interface. Use when a UI has motion that feels generic, unnecessary, or jarring, or when you need to add purposeful animation. Focuses on animations that improve understanding or interaction. Do not use for general UI review — use skillmark-ui-review for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-motion",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-motion",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-motion",
+      "installable": true,
+      "installPath": "core/skills/skillmark-motion",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
       "id": "core-skillmark-performance",
       "slug": "skillmark-performance",
       "name": "skillmark-performance",
@@ -8934,6 +9316,44 @@
       "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-performance",
       "installable": true,
       "installPath": "core/skills/skillmark-performance",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-responsive",
+      "slug": "skillmark-responsive",
+      "name": "skillmark-responsive",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Design and verify responsive layouts across desktop, tablet and mobile. Use when building or reviewing a UI that must work across viewport sizes. Inspects breakpoints, layout behavior, and touch targets. Do not use for general UI quality — use skillmark-ui-review for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-responsive",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-responsive",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-responsive",
+      "installable": true,
+      "installPath": "core/skills/skillmark-responsive",
       "source": {
         "type": "github",
         "owner": "Pranav6862",
@@ -9056,6 +9476,44 @@
       "core": true
     },
     {
+      "id": "core-skillmark-state-management",
+      "slug": "skillmark-state-management",
+      "name": "skillmark-state-management",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Manage frontend state predictably and maintainably. Use when a component or application has state that is becoming complex, causing bugs, or hard to reason about. Covers state placement, derived state, synchronization, and avoiding unnecessary re-renders. Do not use for general frontend review — use skillmark-frontend-quality for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-state-management",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-state-management",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-state-management",
+      "installable": true,
+      "installPath": "core/skills/skillmark-state-management",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
       "id": "core-skillmark-testing",
       "slug": "skillmark-testing",
       "name": "skillmark-testing",
@@ -9086,6 +9544,82 @@
       "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-testing",
       "installable": true,
       "installPath": "core/skills/skillmark-testing",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-ui-implementation",
+      "slug": "skillmark-ui-implementation",
+      "name": "skillmark-ui-implementation",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Implement UI components with quality guardrails for design, accessibility, and maintainability. Use when building a new UI component or page and you need to ensure it is well-structured, accessible, and consistent. Covers the implementation process from inspection to verification. Do not use for reviewing existing code — use skillmark-frontend-quality for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-ui-implementation",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-ui-implementation",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-ui-implementation",
+      "installable": true,
+      "installPath": "core/skills/skillmark-ui-implementation",
+      "source": {
+        "type": "github",
+        "owner": "Pranav6862",
+        "repo": "ai-agents-skillmark"
+      },
+      "core": true
+    },
+    {
+      "id": "core-skillmark-ui-review",
+      "slug": "skillmark-ui-review",
+      "name": "skillmark-ui-review",
+      "type": "skill",
+      "category": "Skillmark Core",
+      "subcategory": "Original workflow skill",
+      "description": "Review a user interface for quality across hierarchy, spacing, typography, states and responsiveness. Use when a UI has been built or modified and needs a structured quality audit. Identifies specific issues with actionable fixes. Do not use for code quality review — use skillmark-frontend-quality for that.",
+      "author": "Pranav6862",
+      "authorUrl": "https://github.com/Pranav6862",
+      "sourceUrl": "https://github.com/Pranav6862/ai-agents-skillmark/tree/main/core/skills/skillmark-ui-review",
+      "installCommand": "npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-ui-review",
+      "license": "MIT",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "verification": "official",
+      "pricing": "Free",
+      "added": "2026-12-10",
+      "updated": "2026-12-10",
+      "tags": [
+        "skillmark-core",
+        "original"
+      ],
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-ui-review",
+      "installable": true,
+      "installPath": "core/skills/skillmark-ui-review",
       "source": {
         "type": "github",
         "owner": "Pranav6862",

@@ -9,7 +9,7 @@
     "version": "1.0.0",
     "homepage": "https://pranav6862.github.io/ai-agents-skillmark/",
     "pluginCount": 32,
-    "skillCount": 198
+    "skillCount": 208
   },
   "plugins": [
     {
@@ -21,6 +21,24 @@
         "path": "core/skills"
       },
       "skills": [
+        {
+          "name": "skillmark-accessibility",
+          "description": "Audit and fix accessibility issues in a user interface. Use when a UI needs to be checked for contrast, keyboard navigation, focus states, semantic markup, or screen reader compatibility. Produces specific, actionable fixes. Do not use for general UI quality — use skillmark-ui-review for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-accessibility"
+          }
+        },
+        {
+          "name": "skillmark-anti-slop",
+          "description": "Detect and eliminate generic AI-generated design patterns. Use when an interface has the tell-tale signs of AI-generated UI — generic gradients, glassmorphism, excessive shadows, repetitive card layouts, arbitrary typography — and needs to be made distinctive and purposeful. Do not use for general UI review — use skillmark-ui-review for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-anti-slop"
+          }
+        },
         {
           "name": "skillmark-debt",
           "description": "Assess and prioritize technical debt in a codebase. Use when code works but needs a quality assessment, or when planning maintenance work. Identifies debt sources, evaluates their impact, and produces a prioritized improvement plan. Do not use for active feature development — use skillmark-execute for that.",
@@ -58,6 +76,15 @@
           }
         },
         {
+          "name": "skillmark-design-system",
+          "description": "Ensure interface consistency with an existing design system. Use when building or modifying UI components that must follow established design tokens, spacing, typography, and component patterns. Preserves design system integrity while allowing necessary extensions. Do not use for general UI review — use skillmark-ui-review for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-design-system"
+          }
+        },
+        {
           "name": "skillmark-discover",
           "description": "Understand a problem before changing anything. Use when starting a new feature, investigating a bug report, or deciding what to build. Explores the problem space, identifies users and their goals, and produces a clear requirements brief. Do not use for tasks where requirements are already fully specified.",
           "source": {
@@ -85,6 +112,15 @@
           }
         },
         {
+          "name": "skillmark-frontend-quality",
+          "description": "Review frontend code for quality across component structure, state management, dependencies, and rendering. Use when reviewing frontend code changes or auditing an existing frontend implementation. Focuses on maintainability, performance, and correctness of rendered output. Do not use for backend code review — use skillmark-review for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-frontend-quality"
+          }
+        },
+        {
           "name": "skillmark-inspect",
           "description": "Review code for correctness, security, and maintainability after implementation. Use when code is functionally working and needs a quality review. Examines correctness, potential bugs, security issues, readability, and maintainability. Do not use for functional testing — use skillmark-validate for that.",
           "source": {
@@ -94,12 +130,39 @@
           }
         },
         {
+          "name": "skillmark-interface-states",
+          "description": "Design and implement loading, empty, error, and success states for user interfaces. Use when a UI feature needs to communicate async progress, handle missing data, report failures, or confirm success. Focuses on clear state communication and graceful degradation. Do not use for general UI implementation — use skillmark-ui-implementation for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-interface-states"
+          }
+        },
+        {
+          "name": "skillmark-motion",
+          "description": "Evaluate and improve animation and interaction patterns in a user interface. Use when a UI has motion that feels generic, unnecessary, or jarring, or when you need to add purposeful animation. Focuses on animations that improve understanding or interaction. Do not use for general UI review — use skillmark-ui-review for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-motion"
+          }
+        },
+        {
           "name": "skillmark-performance",
           "description": "Analyze and improve code performance. Use when code is slow, uses excessive resources, or needs performance verification. Measures actual performance, identifies bottlenecks, and suggests targeted improvements. Do not use for code that has not been implemented — use skillmark-execute first.",
           "source": {
             "type": "github",
             "repo": "Pranav6862/ai-agents-skillmark",
             "path": "core/skills/skillmark-performance"
+          }
+        },
+        {
+          "name": "skillmark-responsive",
+          "description": "Design and verify responsive layouts across desktop, tablet and mobile. Use when building or reviewing a UI that must work across viewport sizes. Inspects breakpoints, layout behavior, and touch targets. Do not use for general UI quality — use skillmark-ui-review for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-responsive"
           }
         },
         {
@@ -130,12 +193,39 @@
           }
         },
         {
+          "name": "skillmark-state-management",
+          "description": "Manage frontend state predictably and maintainably. Use when a component or application has state that is becoming complex, causing bugs, or hard to reason about. Covers state placement, derived state, synchronization, and avoiding unnecessary re-renders. Do not use for general frontend review — use skillmark-frontend-quality for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-state-management"
+          }
+        },
+        {
           "name": "skillmark-testing",
           "description": "Design and write effective tests for code. Use when implementing features that need automated verification or when existing tests are insufficient. Defines test strategies, writes tests with real verification criteria, and ensures tests test behavior rather than implementation. Do not use for running existing tests — use skillmark-validate for that.",
           "source": {
             "type": "github",
             "repo": "Pranav6862/ai-agents-skillmark",
             "path": "core/skills/skillmark-testing"
+          }
+        },
+        {
+          "name": "skillmark-ui-implementation",
+          "description": "Implement UI components with quality guardrails for design, accessibility, and maintainability. Use when building a new UI component or page and you need to ensure it is well-structured, accessible, and consistent. Covers the implementation process from inspection to verification. Do not use for reviewing existing code — use skillmark-frontend-quality for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-ui-implementation"
+          }
+        },
+        {
+          "name": "skillmark-ui-review",
+          "description": "Review a user interface for quality across hierarchy, spacing, typography, states and responsiveness. Use when a UI has been built or modified and needs a structured quality audit. Identifies specific issues with actionable fixes. Do not use for code quality review — use skillmark-frontend-quality for that.",
+          "source": {
+            "type": "github",
+            "repo": "Pranav6862/ai-agents-skillmark",
+            "path": "core/skills/skillmark-ui-review"
           }
         },
         {
