@@ -1,0 +1,41 @@
+name: Validate resources
+
+on:
+  pull_request:
+    paths:
+      - 'src/data/resources.json'
+      - 'src/data/resources.ts'
+      - 'scripts/**'
+      - '.claude-plugin/**'
+      - '.cursor-plugin/**'
+      - 'manifest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Regenerate artifacts
+        run: node scripts/sync.mjs
+
+      - name: Check for uncommitted changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Generated artifacts are out of sync with source data."
+            echo "Run 'node scripts/sync.mjs' and commit the results."
+            git diff --stat
+            exit 1
+          fi
+
+      - name: Validate artifacts
+        run: node scripts/validate.mjs
