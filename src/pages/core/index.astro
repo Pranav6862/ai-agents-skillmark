@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { resources } from "../../data/resources";
 import { readFileSync } from "fs";
 import { join } from "path";
+import { readableTitle } from "../../lib/utils";
 
 // Read core skills from the manifest
 const manifest = JSON.parse(readFileSync(join(process.cwd(), "manifest.json"), "utf8"));
@@ -110,16 +111,11 @@ const commands = [
       {stages.map((stage, i) => (
         <a
           href={`/ai-agents-skillmark/core/${stage.skill}`}
-          class="group block rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+          class="skill-card"
         >
-          <div class="flex items-center gap-3">
-            <span class="mono-label text-faint">{String(i + 1).padStart(2, "0")}</span>
-            <h3 class="text-lg font-semibold text-text">{stage.name}</h3>
-          </div>
-          <p class="mt-3 text-sm leading-relaxed text-muted">{stage.description}</p>
-          <span class="mt-3 inline-block text-xs text-accent opacity-0 transition-opacity group-hover:opacity-100">
-            View skill →
-          </span>
+          <span class="skill-card__tag">Stage {String(i + 1).padStart(2, "0")}</span>
+          <h3 class="skill-card__title">{stage.name}</h3>
+          <p class="skill-card__desc">{stage.description}</p>
         </a>
       ))}
     </div>
@@ -235,13 +231,12 @@ claude plugin install skillmark-core@agent-skillmark</code></pre>
       {coreSkills.map((skill) => (
         <a
           href={`/ai-agents-skillmark/core/${skill.slug}`}
-          class="group block rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+          class="skill-card"
         >
-          <div class="flex items-center gap-2">
-            <span class="mono-label">{skill.slug}</span>
-            <span class="rounded-full bg-accent/10 px-2 py-0.5 text-[10px] text-accent">Core</span>
-          </div>
-          <p class="mt-3 text-sm leading-relaxed text-muted line-clamp-3">{skill.description}</p>
+          <span class="skill-card__tag">Core skill</span>
+          <span class="skill-card__slug">{skill.slug}</span>
+          <h3 class="skill-card__title">{readableTitle(skill.slug)}</h3>
+          <p class="skill-card__desc line-clamp-2">{skill.description}</p>
         </a>
       ))}
     </div>

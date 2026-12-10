@@ -60,6 +60,26 @@ export function fillPrompt(body: string, values: Record<string, string>): string
   });
 }
 
+/** Convert a kebab-case slug into a readable title with acronym handling.
+ *  Strips a leading prefix (e.g. "skillmark-"), uppercases known
+ *  acronyms (UI, API, CSS, HTML, UX), and capitalises other words. */
+const ACRONYMS: Record<string, string> = {
+  ui: "UI",
+  api: "API",
+  css: "CSS",
+  html: "HTML",
+  ux: "UX",
+  a11y: "a11y",
+};
+
+export function readableTitle(slug: string, prefix = "skillmark-"): string {
+  const base = slug.replace(new RegExp(`^${prefix}`), "");
+  return base
+    .split("-")
+    .map((part) => ACRONYMS[part.toLowerCase()] ?? part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
 export function toYamlString(s: string): string {
   return '"' + s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n") + '"';
 }

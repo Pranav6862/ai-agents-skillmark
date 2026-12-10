@@ -1035,7 +1035,78 @@ a[target="_blank"]::after {
   color: var(--c-muted);
 }
 
-/* ---------- Commands page ---------- */
+/* ============================================================
+   Skill cards — left accent rail
+   A distinct card anatomy from the standard bordered grid:
+   a vertical copper rail on the left edge (no full border),
+   serif title as the primary element, mono slug as a secondary
+   label. Reads as editorial, not terminal.
+   ============================================================ */
+.skill-card {
+  position: relative;
+  display: block;
+  padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+  background: var(--c-surface);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.skill-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--c-line);
+  transition: background-color 0.2s ease;
+}
+.skill-card:hover {
+  background: var(--c-surface2);
+}
+.skill-card:hover::before {
+  background: var(--c-accent);
+}
+.skill-card:hover {
+  transform: translateY(-2px);
+}
+.skill-card__slug {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--c-faint);
+  display: block;
+  margin-bottom: 0.35rem;
+  word-break: break-word;
+}
+.skill-card__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--c-text);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin-bottom: 0.5rem;
+}
+.skill-card__desc {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--c-muted);
+  text-wrap: pretty;
+}
+.skill-card__tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-accent);
+  margin-bottom: 0.6rem;
+}
+
+/* ============================================================
+   Commands page ---------- */
 .cmd-chip {
   font-family: var(--font-sans);
   font-size: 0.75rem;

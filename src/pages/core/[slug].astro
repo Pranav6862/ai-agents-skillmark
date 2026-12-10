@@ -5,6 +5,7 @@ import { PLATFORMS } from "../../data/platforms";
 import { TOPICS } from "../../data/topics";
 import { readFileSync } from "fs";
 import { join } from "path";
+import { readableTitle } from "../../lib/utils";
 
 export function getStaticPaths() {
   const manifest = JSON.parse(readFileSync(join(process.cwd(), "manifest.json"), "utf8"));
@@ -303,10 +304,11 @@ const breadcrumbJsonld = {
         {relatedCore.concat(otherCore).slice(0, 6).map((s) => (
           <a
             href={`/ai-agents-skillmark/core/${s.slug}`}
-            class="group block rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+            class="skill-card"
           >
-            <div class="mono-label">{s.slug}</div>
-            <p class="mt-2 text-sm text-muted line-clamp-2">{s.description}</p>
+            <span class="skill-card__slug">{s.slug}</span>
+            <h3 class="skill-card__title">{readableTitle(s.slug)}</h3>
+            <p class="skill-card__desc line-clamp-2">{s.description}</p>
           </a>
         ))}
       </div>
