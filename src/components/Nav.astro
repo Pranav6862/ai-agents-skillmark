@@ -177,8 +177,15 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="absolute inset-0 block">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linejoin="round" />
           </svg>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="star-fill absolute inset-0 block">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" class="star-fill absolute inset-0 block">
+            <defs>
+              <clipPath id="nav-star-clip">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#nav-star-clip)">
+              <rect class="star-fill-rect" x="0" y="0" width="24" height="24" fill="currentColor" />
+            </g>
           </svg>
         </span>
         <span class="hidden sm:inline">Star</span>
@@ -423,23 +430,23 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
 
 <style>
   /* Star icon: outline always visible, fill sweeps in from bottom on hover.
-     Pixelated fill via @keyframes with steps() — the fill jumps in chunky
-     horizontal bands instead of sliding smoothly, matching the "pixel fill"
-     aesthetic. */
+     The fill rect is clipped to the star shape via SVG clipPath, so the
+     fill rises inside the star — not as rectangular blocks over the bounding
+     box. steps() makes the rise jump in chunky bands (pixelated), not slide. */
   @keyframes star-fill-up {
     from {
-      clip-path: inset(100% 0 0 0);
+      transform: translateY(100%);
     }
     to {
-      clip-path: inset(0% 0 0 0);
+      transform: translateY(0);
     }
   }
-  .star-fill {
-    clip-path: inset(100% 0 0 0);
+  .star-fill-rect {
+    transform: translateY(100%);
   }
-  .group:hover .star-fill,
-  .group:focus-visible .star-fill {
-    animation: star-fill-up 420ms steps(5, end) forwards;
+  .group:hover .star-fill-rect,
+  .group:focus-visible .star-fill-rect {
+    animation: star-fill-up 420ms steps(6, end) forwards;
   }
   .star-wrap {
     transition: transform 200ms ease-out;
