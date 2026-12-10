@@ -55,7 +55,7 @@ const total = withCommands.length;
         <div class="reveal cmd-row bg-surface border border-line text-text flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 py-[0.85rem] px-[1.1rem] rounded-xl transition-colors hover:border-accent/50" data-platforms={(r.compatibility || []).join(",")}>
           <div class="cmd-row__info flex items-center gap-[0.6rem] min-w-0">
             <a
-              href={r.type === "tool" ? r.sourceUrl : `${import.meta.env.BASE_URL}${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`}
+              href={r.type === "tool" ? r.sourceUrl : `${import.meta.env.BASE_URL}/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`}
               class="cmd-row__title text-sm font-medium whitespace-nowrap overflow-hidden text-ellipsis hover:text-accent"
               target={r.type === "tool" ? "_blank" : undefined}
               rel={r.type === "tool" ? "noopener noreferrer" : undefined}

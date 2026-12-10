@@ -11425,7 +11425,7 @@
       "description": "The catalog behind this library: a curated, community-verified index of UI/UX skills for design engineers, installable via CLI or MCP across every major agent.",
       "sourceUrl": "https://github.com/ibelick/ui-skills",
       "author": "UI Skills",
-      "authorUrl": "https://www.ui-skills.com",
+      "authorUrl": "https://github.com/ibelick",
       "platform": "Web + CLI + MCP",
       "license": "See site",
       "compatibility": [
@@ -11445,13 +11445,14 @@
         "ui-skills"
       ],
       "added": "2026-11-20",
-      "updated": "2026-12-05",
+      "updated": "2026-12-09",
       "verificationDate": "2026-11-30",
       "verificationMethod": "site reviewed",
       "status": "published",
       "changelog": [
         "Initial publication.",
-        "2026-12-05: Edited field \"sourceUrl\"."
+        "2026-12-05: Edited field \"sourceUrl\".",
+        "2026-12-09: Edited field \"authorUrl\"."
       ],
       "related": [
         "skill-ui-skills-root",

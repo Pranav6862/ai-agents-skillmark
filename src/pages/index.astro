@@ -70,6 +70,25 @@ const quickActions = [
   description="A curated, verified library of AI skills, prompts, UI/UX knowledge, GitHub repositories and MCP servers. No account, no tracking — find something useful, copy it, and go."
   resources={resources}
 >
+  <!-- Static intro overlay: rendered in the initial HTML so the intro appears
+       instantly on page load, before the React/Three.js bundle mounts. The
+       ParticleIntro component removes this when it takes over with the canvas.
+       CSS safety-net fade after 12s ensures it can never trap the user if JS
+       fails entirely. -->
+  <div id="intro-static-overlay" class="fixed inset-0 z-[60]" aria-hidden="true" style="background:#0c0a08;animation:intro-static-fade 12s ease forwards">
+    <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+      <div class="display text-[15vw] leading-none sm:text-[10vw] md:text-[7.5vw]" style="color:#f5e8d4;textShadow:0 0 18px rgba(232,160,78,0.25);fontWeight:300;letterSpacing:0.12em">SKILLMARK</div>
+      <div class="mono-label mt-6 max-w-md px-6 text-center" style="color:#c4b8a4">A curated library of AI skills, prompts & tools</div>
+    </div>
+  </div>
+
+  <style is:global>
+    @keyframes intro-static-fade {
+      0%, 92% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+  </style>
+
   <ParticleIntro client:only="react" />
 
   <!-- Hero -->

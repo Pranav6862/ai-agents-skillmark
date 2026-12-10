@@ -18,7 +18,7 @@ const related = resources
   .slice(0, 3);
 
 const routeFor = (r: (typeof resources)[number]) =>
-  `/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
+  `${import.meta.env.BASE_URL}/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
 ---
 
 <BaseLayout title={guide.title} description={`${guide.title} — a practical, verified guide from Agent Skillmark's curated library.`} resources={resources}>
@@ -26,7 +26,7 @@ const routeFor = (r: (typeof resources)[number]) =>
     <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
       <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>
       <span> / </span>
-      <a href={import.meta.env.BASE_URL + "/collections"} class="hover:text-text">Guides</a>
+      <a href={import.meta.env.BASE_URL + "/guides"} class="hover:text-text">Guides</a>
       <span> / </span>
       <span class="text-muted">{guide.title}</span>
     </nav>

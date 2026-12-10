@@ -348,7 +348,13 @@ export default function ParticleIntro() {
   }, [finish]);
 
   useEffect(() => {
-    if (gated) return; // not shown this entry — nothing to do
+    // Remove the static SSR overlay immediately — either the canvas version
+    // is mounting (intro playing) or the intro is gated off (in-site nav)
+    // and the overlay should never have shown.
+    const staticOverlay = document.getElementById("intro-static-overlay");
+    if (staticOverlay) staticOverlay.remove();
+
+    if (gated) return; // not shown this entry — nothing else to do
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

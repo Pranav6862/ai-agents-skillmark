@@ -49,10 +49,13 @@ const isSkill = r.type === "skill";
 
 // Build a link to the upstream LICENSE file for MIT/Apache-licensed resources.
 function licenseUrl(sourceUrl: string): string {
-  if (!sourceUrl) return "";
+  if (!sourceUrl || sourceUrl.startsWith("/")) return "";
   const gh = sourceUrl.match(/github\.com\/([^/]+)\/([^/]+)/);
   if (gh) {
-    return "https://github.com/" + gh[1] + "/" + gh[2] + "/blob/main/LICENSE";
+    // Link to the repo root — always valid, and GitHub surfaces the
+    // license prominently there. A hardcoded /blob/main/LICENSE 404s for
+    // repos on master/dev branches or with LICENSE.md / subdirectory-only licenses.
+    return `https://github.com/${gh[1]}/${gh[2]}`;
   }
   return sourceUrl;
 }
@@ -87,14 +90,16 @@ const licenseHref = licenseUrl(r.sourceUrl);
     <p class="mt-4 text-lg leading-relaxed text-muted">{r.description}</p>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <a
-        href={r.sourceUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95 no-after"
-      >
-        Open original source
-      </a>
+      {r.sourceUrl && !r.sourceUrl.startsWith("/") && (
+        <a
+          href={r.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-[#15120e] transition-transform hover:scale-[1.02] active:scale-95 no-after"
+        >
+          Open original source
+        </a>
+      )}
       <BookmarkButton client:visible slug={r.slug} title={r.title} />
     </div>
 
@@ -361,7 +366,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
     "@type": r.type === "repo" ? "SoftwareSourceCode" : r.type === "mcp" ? "SoftwareApplication" : r.type === "tool" ? "SoftwareApplication" : "TechArticle",
     name: r.title,
     description: r.description,
-    url: r.type === "tool" ? r.sourceUrl : routeMap[r.type],
+    url: r.type === "tool" ? r.sourceUrl : "https://pranav6862.github.io" + routeMap[r.type],
     author: { "@type": "Organization", name: r.author, url: r.authorUrl },
     license: r.license,
     inLanguage: "en",

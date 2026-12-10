@@ -14,7 +14,9 @@ const entries = c.resourceIds
   .filter(Boolean) as (typeof resources)[number][];
 
 const routeFor = (r: (typeof resources)[number]) =>
-  r.type === "tool" ? r.sourceUrl : `/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
+  r.type === "tool"
+    ? r.sourceUrl
+    : `${import.meta.env.BASE_URL}/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
 ---
 
 <BaseLayout

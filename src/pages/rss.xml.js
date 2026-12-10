@@ -4,7 +4,12 @@ import blogData from "../data/blog.json";
 import briefingsData from "../data/briefings.json";
 
 export async function GET(context) {
-  const site = context.site ?? "https://agent-skillmark.example";
+  const site = context.site ?? "https://pranav6862.github.io";
+  // The site is served from a GitHub Pages subpath (base: '/ai-agents-skillmark'),
+  // so every link must include BASE_URL — otherwise the links 404.
+  const base = import.meta.env.BASE_URL;
+  const baseWithSlash = base.endsWith("/") ? base : base + "/";
+  const abs = (path) => new URL(baseWithSlash + path.replace(/^\/+/, ""), site).href;
 
   // Build items in reverse-chronological order across all content types,
   // so the feed reads like news: newest first, mixed content.
@@ -16,7 +21,7 @@ export async function GET(context) {
       title: b.title,
       description: b.summary,
       pubDate: new Date(b.date + "T00:00:00Z"),
-      link: new URL(`/briefings`, site).href,
+      link: abs("/briefings"),
       categories: [b.tag, "Briefing"],
     });
   }
@@ -27,7 +32,7 @@ export async function GET(context) {
       title: post.title,
       description: post.description,
       pubDate: new Date(post.updated + "T00:00:00Z"),
-      link: new URL(`/blog/${post.slug}`, site).href,
+      link: abs(`/blog/${post.slug}`),
       categories: post.tags,
     });
   }
@@ -43,7 +48,7 @@ export async function GET(context) {
       title: `${r.title} — ${r.category}`,
       description: r.description,
       pubDate: new Date(r.added + "T00:00:00Z"),
-      link: route ? new URL(route, site).href : new URL(r.sourceUrl, site).href,
+      link: route ? abs(route) : r.sourceUrl,
       categories: [r.type, r.category],
     });
   }
@@ -54,7 +59,7 @@ export async function GET(context) {
       title: `Collection: ${c.title}`,
       description: c.description,
       pubDate: new Date(c.updated + "T00:00:00Z"),
-      link: new URL(`/collections/${c.slug}`, site).href,
+      link: abs(`/collections/${c.slug}`),
       categories: ["collection"],
     });
   }
@@ -65,7 +70,7 @@ export async function GET(context) {
   return rss({
     title: "Agent Skillmark — agent skills, news & updates",
     description: "New briefings, guides and verified resources from the Agent Skillmark library. No account, no tracking.",
-    site,
+    site: abs("/"),
     items: items.slice(0, 50),
     customData: `<language>en-us</language>`,
   });
