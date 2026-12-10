@@ -210,6 +210,61 @@ const licenseHref = licenseUrl(r.sourceUrl);
       ) : null}
     </dl>
 
+    <!-- Tags — text pills for crawler context; topic links live on listing pages -->
+    {r.tags && r.tags.length > 0 && (
+      <section class="mt-8">
+        <div class="mono-label mb-3">Topics</div>
+        <div class="flex flex-wrap gap-2">
+          {r.tags.map((tag) => (
+            <span class="rounded-full border border-line px-3 py-1 text-xs text-muted">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Overview — expands on the description using real category data -->
+    {(r.subcategory || r.platform) && (
+      <section class="mt-8">
+        <div class="mono-label mb-3">Overview</div>
+        <div class="space-y-3 text-sm leading-relaxed text-muted">
+          <p>
+            This is a <strong class="text-text">{typeLabel(r.type)}</strong> in the
+            <strong class="text-text"> {r.category}</strong> category
+            {r.subcategory ? `, specifically focused on <strong class="text-text">${r.subcategory}</strong>` : ""}.
+            It is maintained by <strong class="text-text">{r.author}</strong> and is
+            {r.verification === "official" ? "an official resource" : r.verification === "verified" ? "source-verified" : r.verification === "tested" ? "tested and working" : "community-recommended"} on Agent Skillmark.
+          </p>
+          <p>
+            {r.pricing === "Free" ? "It is free to use." : r.pricing ? `It is priced as: ${r.pricing}.` : "Check the original source for pricing details."}
+            {r.license ? ` Licensed under ${r.license}.` : ""}
+          </p>
+          {r.compatibility && r.compatibility.length > 0 && (
+            <p>
+              It works with <strong class="text-text">{r.compatibility.join(", ")}</strong>
+              {r.platform && r.platform !== "Multi-platform" ? ` and is tagged for the ${r.platform} platform.` : " across multiple AI coding agents."}
+            </p>
+          )}
+        </div>
+      </section>
+    )}
+
+    <!-- Changelog — real history from the resource record -->
+    {r.changelog && r.changelog.length > 0 && (
+      <section class="mt-8">
+        <div class="mono-label mb-3">Changelog</div>
+        <ul class="space-y-2">
+          {r.changelog.map((entry, i) => (
+            <li class="flex gap-3 text-sm text-muted">
+              <span class="text-faint">{String(i + 1).padStart(2, "0")}</span>
+              <span>{entry}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <!-- For skills: Workbench (copy-first) appears right after metadata -->
     {isSkill && r.workbench && (
       <section class="mt-10 scroll-mt-24">
