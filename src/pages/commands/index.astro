@@ -26,6 +26,14 @@ const total = withCommands.length;
   title="Commands"
   description="Every install command for AI agent skills, prompts and tools — one page, filterable by platform, one-click copy. Faster than opening each skill individually."
   resources={resources}
+  jsonld={{
+    "@type": "CollectionPage",
+    name: "Commands",
+    description: "Every install command for AI agent skills, prompts and tools — one page, filterable by platform, one-click copy.",
+    url: "https://pranav6862.github.io/ai-agents-skillmark/commands",
+    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
+    numberOfItems: withCommands.length,
+  }}
 >
   <section class="mx-auto max-w-5xl px-4 pt-14 pb-10 sm:px-6">
     <div class="mono-label">Commands</div>

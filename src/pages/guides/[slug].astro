@@ -49,6 +49,15 @@ const routeFor = (r: (typeof resources)[number]) =>
       author: { "@type": "Organization", name: "Agent Skillmark" },
       datePublished: meta?.added,
     })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Agent Skillmark", item: "https://pranav6862.github.io/ai-agents-skillmark" },
+        { "@type": "ListItem", position: 2, name: "Guides", item: "https://pranav6862.github.io/ai-agents-skillmark/guides" },
+        { "@type": "ListItem", position: 3, name: guide.title, item: "https://pranav6862.github.io/ai-agents-skillmark/guides/" + meta?.slug },
+      ],
+    })} />
 
     {related.length > 0 && (
       <section class="mt-14">

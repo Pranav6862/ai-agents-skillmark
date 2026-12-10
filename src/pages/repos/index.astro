@@ -10,6 +10,14 @@ const repos = resources.filter((r) => r.type === "repo");
   title="GitHub Repositories"
   description="A curated, verified collection of GitHub repositories — official agent skills, MCP servers, component libraries, animation and framework tools. Star counts verified from the GitHub API."
   resources={resources}
+  jsonld={{
+    "@type": "CollectionPage",
+    name: "GitHub Repositories",
+    description: "A curated, verified collection of GitHub repositories — official agent skills, MCP servers, component libraries and more.",
+    url: "https://pranav6862.github.io/ai-agents-skillmark/repos",
+    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
+    numberOfItems: repos.length,
+  }}
 >
   <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
     <div class="max-w-2xl">

@@ -10,6 +10,14 @@ const skills = resources.filter((r) => r.type === "skill");
   title="AI Skills"
   description="A curated, verified library of AI agent skills — UI/UX, frontend design, coding workflows, document skills and more. Copy, install or open the original source. No account required."
   resources={resources}
+  jsonld={{
+    "@type": "CollectionPage",
+    name: "AI Skills",
+    description: "A curated, verified library of AI agent skills — UI/UX, frontend design, coding workflows, document skills and more.",
+    url: "https://pranav6862.github.io/ai-agents-skillmark/skills",
+    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
+    numberOfItems: skills.length,
+  }}
 >
   <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
     <div class="max-w-2xl">

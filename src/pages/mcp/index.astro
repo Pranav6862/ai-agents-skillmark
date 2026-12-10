@@ -10,6 +10,14 @@ const mcp = resources.filter((r) => r.type === "mcp");
   title="MCP Servers"
   description="The best MCP servers to connect your AI agents to real tools and data — official reference servers plus the standards agents converge on. Verified sources, safe defaults."
   resources={resources}
+  jsonld={{
+    "@type": "CollectionPage",
+    name: "MCP Servers",
+    description: "The best MCP servers to connect your AI agents to real tools and data — official reference servers plus community standards.",
+    url: "https://pranav6862.github.io/ai-agents-skillmark/mcp",
+    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
+    numberOfItems: mcp.length,
+  }}
 >
   <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
     <div class="max-w-2xl">

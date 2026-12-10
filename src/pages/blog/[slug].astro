@@ -39,6 +39,15 @@ const routeFor = (r: (typeof resources)[number]) =>
     keywords: post.tags.join(", "),
     isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
   })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Agent Skillmark", item: "https://pranav6862.github.io/ai-agents-skillmark" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: "https://pranav6862.github.io/ai-agents-skillmark/blog" },
+      { "@type": "ListItem", position: 3, name: post.title, item: "https://pranav6862.github.io/ai-agents-skillmark/blog/" + post.slug },
+    ],
+  })} />
   <article class="mx-auto max-w-3xl px-4 pt-12 pb-20 sm:px-6">
     <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
       <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>

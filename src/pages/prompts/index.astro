@@ -10,6 +10,14 @@ const prompts = resources.filter((r) => r.type === "prompt");
   title="AI Prompts"
   description="Working prompt templates for UI design, code review, debugging, research and more. Fill the variables in the Workbench, preview, copy or download — no signup."
   resources={resources}
+  jsonld={{
+    "@type": "CollectionPage",
+    name: "AI Prompts",
+    description: "Working prompt templates for UI design, code review, debugging, research and more. Copy and use instantly.",
+    url: "https://pranav6862.github.io/ai-agents-skillmark/prompts",
+    isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
+    numberOfItems: prompts.length,
+  }}
 >
   <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
     <div class="max-w-2xl">
