@@ -423,24 +423,28 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
 
 <style>
   /* Star icon: outline always visible, fill sweeps in from bottom on hover.
-     Pixelated fill via steps() — the fill jumps in discrete bands instead
-     of sliding smoothly, matching the "pixel fill" aesthetic. */
+     Pixelated fill via @keyframes with steps() — the fill jumps in chunky
+     horizontal bands instead of sliding smoothly, matching the "pixel fill"
+     aesthetic. */
+  @keyframes star-fill-up {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0% 0 0 0);
+    }
+  }
   .star-fill {
     clip-path: inset(100% 0 0 0);
-    transition: clip-path 420ms steps(10) linear;
-    will-change: clip-path;
   }
-  .group:hover .star-fill {
-    clip-path: inset(0% 0 0 0);
+  .group:hover .star-fill,
+  .group:focus-visible .star-fill {
+    animation: star-fill-up 420ms steps(5, end) forwards;
   }
   .star-wrap {
     transition: transform 200ms ease-out;
   }
   .group:hover .star-wrap {
     transform: scale(1.25);
-  }
-  /* Keyboard focus should trigger the same fill animation */
-  .group:focus-visible .star-fill {
-    clip-path: inset(0% 0 0 0);
   }
 </style>
