@@ -27,7 +27,7 @@ const isDark = false; // Always false server-side; corrected by inline script on
   class="inline-flex h-9 items-center gap-2 rounded-full border border-line px-4 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
 >
   <span class="theme-icon-wrap relative inline-block w-[15px] h-[15px] shrink-0">
-    <!-- Moon icon (shown in light mode — fill rises with dark color) -->
+    <!-- Moon icon (shown in dark mode — fill rises with light color) -->
     <span class="theme-icon theme-moon">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="absolute inset-0 block">
         <circle cx="12" cy="12" r="4" />
@@ -44,7 +44,7 @@ const isDark = false; // Always false server-side; corrected by inline script on
         </g>
       </svg>
     </span>
-    <!-- Sun icon (shown in dark mode — fill rises with light color) -->
+    <!-- Sun icon (shown in light mode — fill rises with dark color) -->
     <span class="theme-icon theme-sun">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="absolute inset-0 block">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linecap="round" stroke-linejoin="round" />
@@ -65,11 +65,11 @@ const isDark = false; // Always false server-side; corrected by inline script on
 </button>
 
 <style>
-  /* Show moon in light mode, sun in dark mode */
-  .theme-moon { display: block; }
-  .theme-sun { display: none; }
-  html[data-theme="ink"] .theme-moon { display: none; }
-  html[data-theme="ink"] .theme-sun { display: block; }
+  /* Show sun in light mode, moon in dark mode */
+  .theme-sun { display: block; }
+  .theme-moon { display: none; }
+  html[data-theme="ink"] .theme-sun { display: none; }
+  html[data-theme="ink"] .theme-moon { display: block; }
 
   /* Same pixelated bottom-up fill animation as the GitHub star button.
      The fill rect is clipped to the icon shape via SVG clipPath, so the
