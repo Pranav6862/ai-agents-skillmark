@@ -51,7 +51,7 @@ export async function GET(context) {
     "opencode", "copilot",
   ];
   for (const p of platforms) {
-    urls.push({ loc: url(`/platforms/${p}`) });
+    urls.push({ loc: url(`/platforms/${p}`), lastmod: "2026-12-10" });
   }
 
   // Blog posts.
@@ -65,7 +65,7 @@ export async function GET(context) {
     "anti-generic", "prompts", "mcp",
   ];
   for (const t of topics) {
-    urls.push({ loc: url(`/topics/${t}`) });
+    urls.push({ loc: url(`/topics/${t}`), lastmod: "2026-12-10" });
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

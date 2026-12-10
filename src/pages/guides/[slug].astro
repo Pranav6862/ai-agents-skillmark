@@ -17,11 +17,22 @@ const related = resources
   .filter((r) => r.related.includes(meta?.id ?? "") && r.id !== meta?.id)
   .slice(0, 3);
 
+// Pre-compute JSON-LD for the layout
+const guideUrl = "https://pranav6862.github.io/ai-agents-skillmark/guides/" + guide.slug;
+const guideJsonld = {
+  "@type": "TechArticle",
+  name: guide.title,
+  description: meta?.description ?? "",
+  url: guideUrl,
+  author: { "@type": "Organization", name: "Agent Skillmark" },
+  isPartOf: { "@type": "WebSite", name: "Agent Skillmark", url: "https://pranav6862.github.io/ai-agents-skillmark" },
+};
+
 const routeFor = (r: (typeof resources)[number]) =>
   `${import.meta.env.BASE_URL}/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
 ---
 
-<BaseLayout title={guide.title} description={`${guide.title} — a practical, verified guide from Agent Skillmark's curated library.`} resources={resources}>
+<BaseLayout title={guide.title} description={`${guide.title} — a practical, verified guide from Agent Skillmark's curated library.`} resources={resources} jsonld={guideJsonld}>
   <article class="mx-auto max-w-3xl px-4 pt-12 pb-20 sm:px-6">
     <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
       <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>

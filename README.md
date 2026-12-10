@@ -132,6 +132,81 @@ automatically across skills, commands, collections and the search index.
 1. Add an entry to `src/data/briefings.json`
 2. Set `title`, `summary`, `date`, `tag`, `sourceUrl`
 
+## Skillmark Core
+
+Agent Skillmark ships an original collection of interconnected workflow
+skills — **Skillmark Core** — covering the full software development
+lifecycle: Discover → Scope → Design → Execute → Validate → Inspect →
+Deliver, plus standalone skills for debugging, testing, review, security,
+performance, documentation and technical debt.
+
+A separate **Anti-Slop Pack** collects the UI/UX and design-quality
+skills into one installable set.
+
+### Install the full Core Pack
+
+```
+npx skills add Pranav6862/ai-agents-skillmark \
+  --skill skillmark-discover \
+  --skill skillmark-scope \
+  --skill skillmark-design \
+  --skill skillmark-execute \
+  --skill skillmark-validate \
+  --skill skillmark-inspect \
+  --skill skillmark-deliver \
+  --skill skillmark-debug \
+  --skill skillmark-testing \
+  --skill skillmark-review \
+  --skill skillmark-security \
+  --skill skillmark-performance \
+  --skill skillmark-document \
+  --skill skillmark-debt \
+  --skill skillmark-ui-review \
+  --skill skillmark-anti-slop \
+  --skill skillmark-design-system \
+  --skill skillmark-responsive \
+  --skill skillmark-accessibility \
+  --skill skillmark-motion \
+  --skill skillmark-frontend-quality \
+  --skill skillmark-ui-implementation \
+  --skill skillmark-interface-states \
+  --skill skillmark-state-management \
+  -a claude-code
+```
+
+### Install the Anti-Slop Pack (10 UI/UX skills)
+
+```
+npx skills add Pranav6862/ai-agents-skillmark \
+  --skill skillmark-ui-review \
+  --skill skillmark-anti-slop \
+  --skill skillmark-design-system \
+  --skill skillmark-responsive \
+  --skill skillmark-accessibility \
+  --skill skillmark-motion \
+  --skill skillmark-frontend-quality \
+  --skill skillmark-ui-implementation \
+  --skill skillmark-interface-states \
+  --skill skillmark-state-management \
+  -a claude-code
+```
+
+### Install a single skill
+
+```
+npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover
+```
+
+### Claude Code plugin
+
+```
+/plugin marketplace add Pranav6862/ai-agents-skillmark
+/plugin install skillmark-core@agent-skillmark
+```
+
+The skill source files live in `core/skills/<slug>/SKILL.md`. Each skill
+follows the Agent Skills format with `name` and `description` frontmatter.
+
 ## Install as a plugin
 
 Agent Skillmark exposes a Claude Code plugin marketplace. Add it directly:

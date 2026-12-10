@@ -1,54 +1,101 @@
 # Agent Skillmark
 
-> Agent Skillmark is a curated, verified directory of AI agent skills, prompts, tools, MCP servers and guides. Each entry links to its original source, shows GitHub stars and verification status, and offers one-click copy-paste install. No account, no tracking.
+Agent Skillmark is a curated, verified library of AI agent skills, prompts,
+and tools — built to be fast, honest, and copy-paste ready. It also ships
+an original collection of interconnected workflow skills (Skillmark Core)
+and a UI/UX quality pack (Anti-Slop Pack), all installable via the
+standard `npx skills` CLI.
 
-## What's here
+## Skillmark Core (original workflow skills)
 
-Agent Skillmark organizes AI agent capabilities into six resource types:
+A connected development workflow: Discover → Scope → Design → Execute →
+Validate → Inspect → Deliver, plus standalone debugging, testing, review,
+security, performance, documentation and technical-debt skills.
 
-- **Skills** — SKILL.md files you install into an AI agent (Claude Code, Cursor, Codex, and more) with copy-paste install commands.
-- **Prompts** — ready-to-use prompts for UI review, code review, design systems, motion audits and more.
-- **Repos** — the underlying open-source repositories behind popular skills and tools.
-- **MCP Servers** — Model Context Protocol servers that extend what agents can do (fetch, filesystem, git, browser, docs).
-- **Tools** — standalone developer tools and utilities.
-- **Guides** — practical, Skillmark-authored walkthroughs on installing skills, using MCP, and building design systems with AI.
+- [Skillmark Core landing page](https://pranav6862.github.io/ai-agents-skillmark/core)
+- [Discover — understand a problem before changing anything](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-discover)
+- [Scope — turn requirements into defined scope](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-scope)
+- [Design — plan architecture and implementation](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-design)
+- [Execute — implement with small, focused changes](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-execute)
+- [Validate — test against acceptance criteria](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-validate)
+- [Inspect — review correctness, security, maintainability](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-inspect)
+- [Deliver — prepare release-ready output](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-deliver)
+- [Debug — systematic bug diagnosis](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-debug)
+- [Testing — design and write effective tests](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-testing)
+- [Review — structured code review](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-review)
+- [Security — audit for vulnerabilities](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-security)
+- [Performance — measure and optimize](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-performance)
+- [Document — write clear documentation](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-document)
+- [Debt — assess and prioritize technical debt](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-debt)
 
-## Highlights
+## Anti-Slop Pack (UI/UX quality skills)
 
-- 20 verified skills across design, frontend engineering, animation and document workflows.
-- One-command install: `npx skills add owner/repo@skill-name`
-- Per-skill pages with GitHub star counts, license, compatibility and verification metadata.
-- Platform-specific indexes for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and more.
-- Privacy-first: all copy-paste and Workbench processing runs locally in your browser. Nothing is uploaded or logged.
+Ten original skills for detecting and removing generic AI-generated design
+patterns, reviewing UI quality, and maintaining accessibility and
+responsiveness.
 
-## Browse by platform
+- [Anti-Slop Pack landing page](https://pranav6862.github.io/ai-agents-skillmark/anti-slop-pack)
+- [UI Review](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-ui-review)
+- [Anti-Slop](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-anti-slop)
+- [Design System](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-design-system)
+- [Responsive](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-responsive)
+- [Accessibility](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-accessibility)
+- [Motion](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-motion)
+- [Frontend Quality](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-frontend-quality)
+- [UI Implementation](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-ui-implementation)
+- [Interface States](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-interface-states)
+- [State Management](https://pranav6862.github.io/ai-agents-skillmark/core/skillmark-state-management)
 
-- [Claude Code skills](https://pranav6862.github.io/ai-agents-skillmark/platforms/claude-code)
-- [Cursor skills](https://pranav6862.github.io/ai-agents-skillmark/platforms/cursor)
-- [Codex skills](https://pranav6862.github.io/ai-agents-skillmark/platforms/codex)
-- [Gemini CLI skills](https://pranav6862.github.io/ai-agents-skillmark/platforms/gemini-cli)
-- [GitHub Copilot skills](https://pranav6862.github.io/ai-agents-skillmark/platforms/github-copilot)
+## Installation
 
-## Browse by type
+```
+npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover
+```
 
-- [Skills](https://pranav6862.github.io/ai-agents-skillmark/skills)
-- [Prompts](https://pranav6862.github.io/ai-agents-skillmark/prompts)
-- [Repositories](https://pranav6862.github.io/ai-agents-skillmark/repos)
-- [MCP servers](https://pranav6862.github.io/ai-agents-skillmark/mcp)
-- [Tools](https://pranav6862.github.io/ai-agents-skillmark/tools)
-- [Guides](https://pranav6862.github.io/ai-agents-skillmark/guides)
+Install all 24 Core skills with the full pack command on the
+[Skillmark Core page](https://pranav6862.github.io/ai-agents-skillmark/core).
+Requires Node.js 22.20 or later.
+
+## Workbench
+
+A browser-based skill builder for creating, editing, and previewing skills
+with a structured engineering mode. No installation needed.
+
+- [Workbench](https://pranav6862.github.io/ai-agents-skillmark/skills)
+
+## Platforms
+
+- [Claude Code](https://pranav6862.github.io/ai-agents-skillmark/platforms/claude-code)
+- [Cursor](https://pranav6862.github.io/ai-agents-skillmark/platforms/cursor)
+- [Codex](https://pranav6862.github.io/ai-agents-skillmark/platforms/codex)
+- [Gemini CLI](https://pranav6862.github.io/ai-agents-skillmark/platforms/gemini-cli)
+
+## Topics
+
+- [Accessibility](https://pranav6862.github.io/ai-agents-skillmark/topics/accessibility)
+- [Motion & Animation](https://pranav6862.github.io/ai-agents-skillmark/topics/motion)
+- [Design Systems](https://pranav6862.github.io/ai-agents-skillmark/topics/design-systems)
+- [Frontend Engineering](https://pranav6862.github.io/ai-agents-skillmark/topics/frontend)
 
 ## Collections
 
-- [Design skills for Claude Code](https://pranav6862.github.io/ai-agents-skillmark/collections/design-skills-claude-code)
-- [UI/UX skills](https://pranav6862.github.io/ai-agents-skillmark/ui-ux)
-- [All collections](https://pranav6862.github.io/ai-agents-skillmark/collections)
+- [Best UI/UX skills](https://pranav6862.github.io/ai-agents-skillmark/collections/best-ui-ux-skills)
+- [Anti-generic design](https://pranav6862.github.io/ai-agents-skillmark/collections/anti-generic-design)
+- [Essential Claude Code skills](https://pranav6862.github.io/ai-agents-skillmark/collections/essential-claude-code-skills)
 
-## Feeds
+## Developer guides
 
-- [RSS feed](https://pranav6862.github.io/ai-agents-skillmark/rss.xml)
-- [Sitemap](https://pranav6862.github.io/ai-agents-skillmark/sitemap.xml)
+- [Installing skills in Claude Code](https://pranav6862.github.io/ai-agents-skillmark/guides/install-skills-claude-code)
+- [Installing skills in Cursor](https://pranav6862.github.io/ai-agents-skillmark/guides/install-skills-cursor)
+- [Installing skills in Codex](https://pranav6862.github.io/ai-agents-skillmark/guides/install-skills-codex)
+- [Installing skills in Gemini CLI](https://pranav6862.github.io/ai-agents-skillmark/guides/install-skills-gemini-cli)
+- [Installing skills with the npx skills CLI](https://pranav6862.github.io/ai-agents-skillmark/guides/install-skills-npx-workflow)
+- [Project-level vs global skills](https://pranav6862.github.io/ai-agents-skillmark/guides/project-vs-global-skills)
+- [Claude Code vs Cursor for agent skills](https://pranav6862.github.io/ai-agents-skillmark/guides/claude-code-vs-cursor)
 
-## Verification
+## GitHub repository
 
-Every resource is verified against its source. Skillmark displays the verification date, verification method, and a changelog for each entry. Discoveries never auto-publish — they go through a private curator review before appearing in the library.
+- [github.com/Pranav6862/ai-agents-skillmark](https://github.com/Pranav6862/ai-agents-skillmark)
+
+Source files for all original skills are in `core/skills/<slug>/SKILL.md`.
+Third-party resources are linked to their original repositories.

@@ -176,16 +176,72 @@ const commands = [
     <div class="mt-6 space-y-4">
       <div class="rounded-2xl border border-line bg-surface p-5">
         <div class="mono-label mb-2">Full Core Pack</div>
-        <pre class="install-code"><code>npx skills add Pranav6862/ai-agents-skillmark --skill 'skillmark-*' -a claude-code</code></pre>
+        <div class="install-code-wrap">
+          <button
+            type="button"
+            class="install-copy"
+            data-copy-install="npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover --skill skillmark-scope --skill skillmark-design --skill skillmark-execute --skill skillmark-validate --skill skillmark-inspect --skill skillmark-deliver --skill skillmark-debug --skill skillmark-testing --skill skillmark-review --skill skillmark-security --skill skillmark-performance --skill skillmark-document --skill skillmark-debt --skill skillmark-ui-review --skill skillmark-anti-slop --skill skillmark-design-system --skill skillmark-responsive --skill skillmark-accessibility --skill skillmark-motion --skill skillmark-frontend-quality --skill skillmark-ui-implementation --skill skillmark-interface-states --skill skillmark-state-management -a claude-code"
+            aria-label="Copy install"
+          >
+            Copy
+          </button>
+          <pre class="install-code"><code>npx skills add Pranav6862/ai-agents-skillmark \
+  --skill skillmark-discover \
+  --skill skillmark-scope \
+  --skill skillmark-design \
+  --skill skillmark-execute \
+  --skill skillmark-validate \
+  --skill skillmark-inspect \
+  --skill skillmark-deliver \
+  --skill skillmark-debug \
+  --skill skillmark-testing \
+  --skill skillmark-review \
+  --skill skillmark-security \
+  --skill skillmark-performance \
+  --skill skillmark-document \
+  --skill skillmark-debt \
+  --skill skillmark-ui-review \
+  --skill skillmark-anti-slop \
+  --skill skillmark-design-system \
+  --skill skillmark-responsive \
+  --skill skillmark-accessibility \
+  --skill skillmark-motion \
+  --skill skillmark-frontend-quality \
+  --skill skillmark-ui-implementation \
+  --skill skillmark-interface-states \
+  --skill skillmark-state-management \
+  -a claude-code</code></pre>
+        </div>
       </div>
       <div class="rounded-2xl border border-line bg-surface p-5">
         <div class="mono-label mb-2">Individual skill</div>
-        <pre class="install-code"><code>npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover</code></pre>
+        <div class="install-code-wrap">
+          <button
+            type="button"
+            class="install-copy"
+            data-copy-install="npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover"
+            aria-label="Copy install"
+          >
+            Copy
+          </button>
+          <pre class="install-code"><code>npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover</code></pre>
+        </div>
       </div>
       <div class="rounded-2xl border border-line bg-surface p-5">
         <div class="mono-label mb-2">Claude Code plugin</div>
-        <pre class="install-code"><code>claude plugin marketplace add Pranav6862/ai-agents-skillmark
+        <div class="install-code-wrap">
+          <button
+            type="button"
+            class="install-copy"
+            data-copy-install="claude plugin marketplace add Pranav6862/ai-agents-skillmark
+claude plugin install skillmark-core@agent-skillmark"
+            aria-label="Copy install"
+          >
+            Copy
+          </button>
+          <pre class="install-code"><code>claude plugin marketplace add Pranav6862/ai-agents-skillmark
 claude plugin install skillmark-core@agent-skillmark</code></pre>
+        </div>
       </div>
     </div>
 
@@ -215,4 +271,44 @@ claude plugin install skillmark-core@agent-skillmark</code></pre>
       ))}
     </div>
   </section>
+
+  <script>
+    (function () {
+      var copyBtns = document.querySelectorAll("[data-copy-install]");
+      copyBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var cmd = btn.getAttribute("data-copy-install") || "";
+          if (!cmd) return;
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = "Copied \u2713";
+            setTimeout(function () { btn.textContent = orig; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmd).then(done).catch(function () {
+              var ta = document.createElement("textarea");
+              ta.value = cmd;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              ta.remove();
+              done();
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = cmd;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            ta.remove();
+            done();
+          }
+        });
+      });
+    })();
+  </script>
 </BaseLayout>
