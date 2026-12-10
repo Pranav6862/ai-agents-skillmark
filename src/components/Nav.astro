@@ -439,25 +439,8 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
   .group:hover .star-wrap {
     transform: scale(1.25);
   }
-  /* Edge cases: keyboard focus should trigger the same fill animation */
+  /* Keyboard focus should trigger the same fill animation */
   .group:focus-visible .star-fill {
     clip-path: inset(0% 0 0 0);
-  }
-  /* Respect reduced-motion: skip the animation, show final state instantly */
-  @media (prefers-reduced-motion: reduce) {
-    .star-fill {
-      transition: none;
-    }
-    .group:hover .star-fill,
-    .group:focus-visible .star-fill {
-      clip-path: inset(0% 0 0 0);
-    }
-    .star-wrap {
-      transition: none;
-    }
-    .group:hover .star-wrap,
-    .group:focus-visible .star-wrap {
-      transform: scale(1.25);
-    }
   }
 </style>
