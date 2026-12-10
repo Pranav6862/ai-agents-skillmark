@@ -166,78 +166,76 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         <span class="hidden sm:inline">Saved</span>
       </a>
       <ThemeToggle />
+      <!-- Mobile hamburger — opens the collapsible drawer below -->
+      <button
+        type="button"
+        class="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:bg-surface2 hover:text-text md:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        onclick="window.__toggleMobileNav(this)"
+      >
+        <svg id="mobile-menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+        </svg>
+        <svg id="mobile-close-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="hidden">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
     </div>
   </div>
 
-  <!-- Mobile: collapsible nav menu -->
-  <div class="md:hidden">
-    <div class="border-t border-line px-4 pt-2 sm:px-6">
-      <SearchBar resources={resources} compact placeholder="Search the library…" />
+  <!-- Mobile: collapsible nav drawer (hidden by default, toggled by hamburger) -->
+  <div id="mobile-nav-drawer" class="hidden border-t border-line bg-bg/95 backdrop-blur-md md:hidden">
+    <div class="px-4 pt-3 sm:px-6">
+      <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+        {primaryLinks.map((l) => (
+          <a
+            href={l.href}
+            aria-current={isActive(l.href) ? "page" : undefined}
+            class={`block rounded-lg border px-3 py-2.5 text-sm transition-colors ${
+              isActive(l.href)
+                ? "border border-line bg-surface text-text font-medium dark:bg-white/15 dark:text-white dark:border-white/20"
+                : "border-transparent text-muted hover:bg-surface2 hover:text-text"
+            }`}
+          >
+            {l.label}
+          </a>
+        ))}
+
+        <div class="my-1 h-px bg-line" />
+
+        {promptLinks.map((l) => (
+          <a
+            href={l.href}
+            aria-current={isActive(l.href) ? "page" : undefined}
+            class={`block rounded-lg px-3 py-2.5 text-sm transition-colors ${
+              isActive(l.href)
+                ? "font-medium text-accent"
+                : "text-muted hover:bg-surface2 hover:text-text"
+            }`}
+          >
+            {l.label}
+          </a>
+        ))}
+
+        <div class="my-1 h-px bg-line" />
+
+        {secondaryLinks.map((l) => (
+          <a
+            href={l.href}
+            aria-current={isActive(l.href) ? "page" : undefined}
+            class={`block rounded-lg px-3 py-2.5 text-sm transition-colors ${
+              isActive(l.href)
+                ? "border border-line bg-surface text-text font-medium dark:bg-white/15 dark:text-white dark:border-white/20"
+                : "border-transparent text-muted hover:bg-surface2 hover:text-text"
+            }`}
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
     </div>
-    <nav class="flex flex-wrap gap-1 px-4 py-2 sm:px-6" aria-label="Mobile">
-      {primaryLinks.map((l) => (
-        <a
-          href={l.href}
-          aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-lg border px-3 py-2 text-xs transition-colors ${
-            isActive(l.href)
-              ? "border border-line bg-surface text-text font-medium dark:bg-white/15 dark:text-white dark:border-white/20"
-              : "border-line text-muted hover:bg-surface2 hover:text-text"
-          }`}
-        >
-          {l.label}
-        </a>
-      ))}
-
-      <!-- Mobile Prompts expander -->
-      <div class="w-full">
-        <button
-          type="button"
-          aria-expanded={promptActive ? "true" : "false"}
-          aria-controls="mobile-prompts-menu"
-          class={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs transition-colors ${
-            promptActive
-              ? "border border-line bg-surface text-text font-medium dark:bg-white/15 dark:text-white dark:border-white/20"
-              : "border-line text-muted hover:bg-surface2 hover:text-text"
-          }`}
-          onclick="window.__toggleMobilePrompts(this)"
-        >
-          Prompts
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" class="transition-transform">
-            <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-        <div id="mobile-prompts-menu" class="hidden flex-wrap gap-1 pt-2">
-          {promptLinks.map((l) => (
-            <a
-              href={l.href}
-              aria-current={isActive(l.href) ? "page" : undefined}
-              class={`rounded-lg px-3 py-2 text-xs transition-colors ${
-                isActive(l.href)
-                  ? "bg-surface font-medium text-accent"
-                  : "border border-line text-muted"
-              }`}
-            >
-              {l.label}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {secondaryLinks.map((l) => (
-        <a
-          href={l.href}
-          aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-lg border px-3 py-2 text-xs transition-colors ${
-            isActive(l.href)
-              ? "border border-line bg-surface text-text font-medium dark:bg-white/15 dark:text-white dark:border-white/20"
-              : "border-line text-muted hover:bg-surface2 hover:text-text"
-          }`}
-        >
-          {l.label}
-        </a>
-      ))}
-    </nav>
   </div>
 </header>
 
@@ -317,15 +315,21 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
     // Expose for inline onclick handlers on triggers
     window.__toggleDropdown = toggleDropdown;
 
-    // Mobile Prompts expander — toggles the sibling menu and aria-expanded
-    window.__toggleMobilePrompts = function (btn) {
-      var menu = document.getElementById("mobile-prompts-menu");
-      if (!menu) return;
-      menu.classList.toggle("hidden");
-      btn.setAttribute("aria-expanded", menu.classList.contains("hidden") ? "false" : "true");
+    // Mobile nav drawer — toggles the drawer visibility and swaps the icon
+    window.__toggleMobileNav = function (btn) {
+      var drawer = document.getElementById("mobile-nav-drawer");
+      if (!drawer) return;
+      var isOpen = drawer.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+      var openIcon = document.getElementById("mobile-menu-icon");
+      var closeIcon = document.getElementById("mobile-close-icon");
+      if (openIcon && closeIcon) {
+        openIcon.classList.toggle("hidden", !isOpen);
+        closeIcon.classList.toggle("hidden", isOpen);
+      }
     };
 
-    // Click outside — close the active dropdown
+    // Click outside — close the active dropdown and the mobile nav drawer
     document.addEventListener("click", function (e) {
       // If the click is inside any dropdown wrapper, let it pass through
       var wrappers = document.querySelectorAll("[data-dropdown-wrapper]");
@@ -338,6 +342,13 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         return;
       }
       if (activeDropdown) closeAll();
+      // Close mobile nav drawer if clicking outside it
+      var drawer = document.getElementById("mobile-nav-drawer");
+      var hamburger = document.querySelector('[aria-label="Open menu"]');
+      if (drawer && !drawer.classList.contains("hidden") && !drawer.contains(e.target) && !(hamburger && hamburger.contains(e.target))) {
+        var btn = hamburger;
+        if (btn) window.__toggleMobileNav(btn);
+      }
     });
 
     // Escape — close the active dropdown and return focus to its trigger
