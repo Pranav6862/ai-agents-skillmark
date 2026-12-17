@@ -5,8 +5,8 @@
   "homepage": "https://pranav6862.github.io/ai-agents-skillmark/",
   "repository": "https://github.com/Pranav6862/ai-agents-skillmark",
   "generatedAt": null,
-  "resourceCount": 285,
-  "installableCount": 209,
+  "resourceCount": 290,
+  "installableCount": 214,
   "resources": [
     {
       "id": "skill-emilkowalski-apple-design",
@@ -8752,6 +8752,174 @@
         "type": "internal",
         "path": "/guides/claude-code-vs-cursor"
       }
+    },
+    {
+      "id": "repo-google-skills",
+      "slug": "google-skills",
+      "name": "Google Official Agent Skills",
+      "type": "repo",
+      "category": "Developer",
+      "description": "Google’s official Agent Skills repository, launched at Cloud Next 2026. Covers Google Cloud products (AlloyDB, BigQuery, Cloud Run, Cloud SQL, Firebase, Gemini API, GKE), Well-Architected Pillar skills (Security, Reliability, Cost Optimization), and Recipe skills for onboarding, authentication, and network observability. Install with npx skills install github.com/google/skills.",
+      "author": "Google",
+      "authorUrl": "https://github.com/google",
+      "sourceUrl": "https://github.com/google/skills",
+      "license": "Apache 2.0",
+      "pricing": "Free",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Gemini CLI",
+        "Cursor"
+      ],
+      "verification": "unverified",
+      "added": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/repos/google-skills",
+      "installable": true,
+      "installCommand": "npx skills add google/skills --skill google-skills",
+      "installPath": ".",
+      "source": {
+        "type": "github",
+        "owner": "google",
+        "repo": "skills"
+      },
+      "related": [
+        "repo-microsoft-skills",
+        "repo-anthropics-skills"
+      ]
+    },
+    {
+      "id": "skill-tt-a1i-archify",
+      "slug": "archify",
+      "name": "Archify",
+      "type": "skill",
+      "category": "Developer",
+      "description": "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. Accepts requirements or Mermaid and traces repository evidence for code-backed diagrams. Use when visualizing systems, API calls, pipelines, schemas, histories, timings, or everyday steps and relationships.",
+      "author": "tt-a1i",
+      "authorUrl": "https://github.com/tt-a1i",
+      "sourceUrl": "https://github.com/tt-a1i/archify",
+      "license": "Apache 2.0",
+      "pricing": "Free",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "verification": "unverified",
+      "added": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/skills/archify",
+      "installable": true,
+      "installCommand": "npx skills add tt-a1i/archify --skill archify",
+      "installPath": "skills/archify",
+      "source": {
+        "type": "github",
+        "owner": "tt-a1i",
+        "repo": "archify"
+      },
+      "related": [
+        "skill-tt-a1i-archify-pr"
+      ]
+    },
+    {
+      "id": "repo-heygen-hyperframes",
+      "slug": "hyperframes",
+      "name": "HyperFrames",
+      "type": "repo",
+      "category": "Design",
+      "description": "AI video editing from HTML. The agent writes HTML and renders it to MP4. Includes skills for Wrapped videos, Figma-to-video, and brand-quality product visuals. An open-source AI video editor from HeyGen.",
+      "author": "HeyGen",
+      "authorUrl": "https://github.com/heygen-com",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes",
+      "license": "Apache 2.0",
+      "pricing": "Free",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "verification": "unverified",
+      "added": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/repos/hyperframes",
+      "installable": true,
+      "installCommand": "npx skills add heygen-com/hyperframes --skill hyperframes",
+      "installPath": ".",
+      "source": {
+        "type": "github",
+        "owner": "heygen-com",
+        "repo": "hyperframes"
+      },
+      "related": [
+        "repo-vercel-agent-skills"
+      ]
+    },
+    {
+      "id": "skill-mvanhorn-last30days",
+      "slug": "last30days",
+      "name": "Last 30 Days",
+      "type": "skill",
+      "category": "Research",
+      "description": "Research the last 30 days across social platforms including Reddit, X, YouTube, TikTok, Hacker News and other sources. The skill doctor diagnoses broken sources and ensures reliable research output.",
+      "author": "mvanhorn",
+      "authorUrl": "https://github.com/mvanhorn",
+      "sourceUrl": "https://github.com/mvanhorn/last30days-skill",
+      "license": "MIT",
+      "pricing": "Free",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "verification": "unverified",
+      "added": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/skills/last30days",
+      "installable": true,
+      "installCommand": "npx skills add mvanhorn/last30days-skill --skill last30days",
+      "installPath": "skills/last30days",
+      "source": {
+        "type": "github",
+        "owner": "mvanhorn",
+        "repo": "last30days-skill"
+      }
+    },
+    {
+      "id": "skill-tt-a1i-archify-pr",
+      "slug": "archify-pr",
+      "name": "Archify PR",
+      "type": "skill",
+      "category": "Developer",
+      "description": "Explain git branch changes, diffs, and GitHub pull requests or GitLab merge requests with visual architecture, workflow, sequence, ERD, or lifecycle walkthroughs. Builds and attaches dual-theme story or static diagrams when the user agrees or explicitly asks. Requires the companion archify core skill.",
+      "author": "tt-a1i",
+      "authorUrl": "https://github.com/tt-a1i",
+      "sourceUrl": "https://github.com/tt-a1i/archify",
+      "license": "Apache 2.0",
+      "pricing": "Free",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "verification": "verified",
+      "added": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/skills/archify-pr",
+      "installable": true,
+      "installCommand": "npx skills add tt-a1i/archify --skill archify-pr",
+      "installPath": "skills/archify-pr",
+      "source": {
+        "type": "github",
+        "owner": "tt-a1i",
+        "repo": "archify"
+      },
+      "related": [
+        "skill-tt-a1i-archify"
+      ]
     },
     {
       "id": "core-skillmark-accessibility",

@@ -157,6 +157,8 @@ function main() {
     let expected;
     if (r.type === "skill") {
       expected = r.core ? `core/skills/${r.slug}` : `skills/${r.slug}`;
+    } else if (r.type === "repo") {
+      expected = `.`;
     } else {
       expected = `prompts/${r.slug}.md`;
     }

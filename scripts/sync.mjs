@@ -60,6 +60,7 @@ function buildInstallCommand(r) {
 function installPath(r) {
   if (r.type === "skill") return `skills/${r.slug}`;
   if (r.type === "prompt") return `prompts/${r.slug}.md`;
+  if (r.type === "repo") return `.`;
   return null;
 }
 

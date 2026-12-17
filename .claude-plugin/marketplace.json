@@ -9,8 +9,8 @@
     "description": "Agent Skillmark — a curated, verified library of AI agent skills, prompts, and tools. Includes Skillmark Core, an original workflow skill collection.",
     "version": "1.0.0",
     "homepage": "https://pranav6862.github.io/ai-agents-skillmark/",
-    "pluginCount": 32,
-    "skillCount": 208
+    "pluginCount": 34,
+    "skillCount": 211
   },
   "plugins": [
     {
@@ -2233,6 +2233,55 @@
             "type": "github",
             "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
             "path": "skills/ui-ux-pro-max"
+          }
+        }
+      ]
+    },
+    {
+      "name": "skillmark-tt-a1i-archify",
+      "description": "Agent Skillmark skills from tt-a1i/archify",
+      "source": {
+        "type": "git-subdir",
+        "url": "https://github.com/tt-a1i/archify",
+        "path": "skills"
+      },
+      "skills": [
+        {
+          "name": "archify",
+          "description": "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. Accepts requirements or Mermaid and traces repository evidence for code-backed diagrams. Use when visualizing systems, API calls, pipelines, schemas, histories, timings, or everyday steps and relationships.",
+          "source": {
+            "type": "github",
+            "repo": "tt-a1i/archify",
+            "path": "skills/archify"
+          }
+        },
+        {
+          "name": "archify-pr",
+          "description": "Explain git branch changes, diffs, and GitHub pull requests or GitLab merge requests with visual architecture, workflow, sequence, ERD, or lifecycle walkthroughs. Builds and attaches dual-theme story or static diagrams when the user agrees or explicitly asks. Requires the companion archify core skill.",
+          "source": {
+            "type": "github",
+            "repo": "tt-a1i/archify",
+            "path": "skills/archify-pr"
+          }
+        }
+      ]
+    },
+    {
+      "name": "skillmark-mvanhorn-last30days-skill",
+      "description": "Agent Skillmark skills from mvanhorn/last30days-skill",
+      "source": {
+        "type": "git-subdir",
+        "url": "https://github.com/mvanhorn/last30days-skill",
+        "path": "skills"
+      },
+      "skills": [
+        {
+          "name": "last30days",
+          "description": "Research the last 30 days across social platforms including Reddit, X, YouTube, TikTok, Hacker News and other sources. The skill doctor diagnoses broken sources and ensures reliable research output.",
+          "source": {
+            "type": "github",
+            "repo": "mvanhorn/last30days-skill",
+            "path": "skills/last30days"
           }
         }
       ]
