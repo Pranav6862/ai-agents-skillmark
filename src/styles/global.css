@@ -191,38 +191,6 @@ body {
   100% { background-position: -200% 0; }
 }
 
-/* Magnetic hover on interactive cards: a subtle lift that responds to
-   pointer position. Respects reduced-motion via the global guard. */
-@media (hover: hover) and (pointer: fine) {
-  .sm-lift {
-    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
-                box-shadow 0.25s ease;
-  }
-  .sm-lift:hover {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -10px, 0); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes cursorPulse {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.35); opacity: 0.5; }
-}
-
-/* Liquid cursor reveal — a soft radial mask follows the pointer */
-.cursor-reveal {
-  position: relative;
-}
-
 /* Clip-path reveal used on section images */
 .clip-reveal {
   clip-path: none;
@@ -516,19 +484,40 @@ html[data-intro="off"] #intro-overlay {
     animation: none !important;
     transition: none !important;
   }
+  .enter-btn__text::after {
+    transform: scaleX(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .clip-reveal, .genie, .heading-sweep, .sm-cascade, .sm-scale-up, .sm-slide-in, .sm-glow {
+  .js .reveal, .js .clip-reveal, .js .genie, .js .heading-sweep,
+  .js .sm-cascade > *, .js .sm-cascade.in > *,
+  .js .sm-scale-up, .js .sm-slide-in,
+  .js .sm-glow, .js .sm-glow.in, .js .sm-glow.in::after {
     transition: none;
     animation: none;
     opacity: 1;
     transform: none;
     clip-path: none;
   }
+  .js .sm-glow.in::after {
+    opacity: 0;
+  }
   .fade-up { animation: none; }
-  .marquee-track { animation: none; }
+  .skill-card, .skill-card::before {
+    transition: none;
+  }
+  .skill-card:hover {
+    transform: none;
+  }
+  /* Neutralise hover-lift and hover-scale utilities on cards and buttons
+     (hover:-translate-y-0.5, hover:scale-[1.02], etc.) */
+  .reveal:hover,
+  .cmd-row:hover,
+  .group:hover {
+    transform: none;
+  }
 }
 
 /* Focus visibility */
@@ -1069,6 +1058,10 @@ a[target="_blank"]::after {
 }
 .skill-card:hover {
   transform: translateY(-2px);
+}
+.skill-card:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
 }
 .skill-card__slug {
   font-family: var(--font-mono);
