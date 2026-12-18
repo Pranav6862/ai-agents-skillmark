@@ -311,7 +311,14 @@ html[data-intro="off"] #intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: var(--c-bg);
+  /* Warm atmospheric glow — never dead black. The radial gradient gives
+     the screen presence before particles render, and stays subtle behind
+     the canvas (which is transparent) so the whole scene feels like one
+     cohesive space rather than a black void. */
+  background:
+    radial-gradient(120% 90% at 50% 45%, rgba(232, 160, 78, 0.06) 0%, transparent 50%),
+    radial-gradient(80% 70% at 50% 50%, rgba(245, 232, 212, 0.025) 0%, transparent 60%),
+    var(--c-bg);
   pointer-events: none;
   animation: introExit 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 10s forwards;
 }
