@@ -269,8 +269,18 @@ const licenseHref = licenseUrl(r.sourceUrl);
 
     {r.workbench && r.workbench.body && (
       <section class="mt-10 scroll-mt-24" data-static-body>
-        <div class="mono-label mb-3">
-          {isSkill ? "Skill definition" : r.type === "prompt" ? "Prompt template" : "Resource content"}
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="mono-label">
+            {isSkill ? "Skill definition" : r.type === "prompt" ? "Prompt template" : "Resource content"}
+          </div>
+          <button
+            type="button"
+            class="copy-all-btn"
+            data-copy-all={r.workbench.body}
+            aria-label="Copy all content"
+          >
+            Copy all
+          </button>
         </div>
         {(() => {
       const rendered = marked.parse(r.workbench.body);
@@ -532,6 +542,30 @@ compatibility:
             });
           } else {
             fallbackCopy(cmd, done);
+          }
+        });
+      }
+
+      var copyAllBtn = document.querySelector("[data-copy-all]");
+      if (copyAllBtn) {
+        copyAllBtn.addEventListener("click", function () {
+          var text = copyAllBtn.getAttribute("data-copy-all") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = copyAllBtn.textContent;
+            copyAllBtn.textContent = "Copied ✓";
+            copyAllBtn.classList.add("copy-all-btn--done");
+            setTimeout(function () {
+              copyAllBtn.textContent = orig;
+              copyAllBtn.classList.remove("copy-all-btn--done");
+            }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+              fallbackCopy(text, done);
+            });
+          } else {
+            fallbackCopy(text, done);
           }
         });
       }

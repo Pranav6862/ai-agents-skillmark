@@ -1045,6 +1045,33 @@ html[data-theme="ink"] .copy-sticky {
   color: var(--c-text);
 }
 
+/* Copy all button — prominent button at top of skill body section */
+.copy-all-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  border: 1px solid var(--c-line);
+  border-radius: 0.5rem;
+  background: var(--c-surface);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.copy-all-btn:hover,
+.copy-all-btn:focus-visible {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+.copy-all-btn--done {
+  border-color: var(--c-accent) !important;
+  color: var(--c-accent) !important;
+}
+
 /* Code block copy buttons — float above pre blocks in skill body */
 .code-block-wrap {
   position: relative;
