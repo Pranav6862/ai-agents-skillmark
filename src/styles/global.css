@@ -1045,6 +1045,14 @@ html[data-theme="ink"] .copy-sticky {
   color: var(--c-text);
 }
 
+/* Copy all sticky button — stays pinned while scrolling skill body */
+.copy-all-sticky {
+  position: sticky;
+  top: 4rem;
+  z-index: 10;
+  margin: 0 0 1rem;
+}
+
 /* Copy all button — prominent button at top of skill body section */
 .copy-all-btn {
   display: inline-flex;

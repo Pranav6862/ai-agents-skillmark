@@ -269,10 +269,12 @@ const licenseHref = licenseUrl(r.sourceUrl);
 
     {r.workbench && r.workbench.body && (
       <section class="mt-10 scroll-mt-24" data-static-body>
-        <div class="flex items-center justify-between gap-3 mb-3">
-          <div class="mono-label">
+        <div class="mb-3">
+          <span class="mono-label">
             {isSkill ? "Skill definition" : r.type === "prompt" ? "Prompt template" : "Resource content"}
-          </div>
+          </span>
+        </div>
+        <div class="copy-all-sticky">
           <button
             type="button"
             class="copy-all-btn"
