@@ -1070,8 +1070,8 @@ html[data-theme="ink"] .copy-sticky {
   right: 0.5rem;
   display: inline-flex;
   align-items: center;
-  height: 1.6rem;
-  padding: 0 0.55rem;
+  height: 1.75rem;
+  padding: 0 0.6rem;
   font-size: 0.72rem;
   font-weight: 500;
   font-family: var(--font-sans);
@@ -1080,21 +1080,16 @@ html[data-theme="ink"] .copy-sticky {
   background: var(--c-surface);
   color: var(--c-muted);
   cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.15s, color 0.15s, border-color 0.15s, background 0.15s;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
   white-space: nowrap;
   z-index: 1;
 }
-.code-block-wrap:hover .code-block-copy,
+.code-block-copy:hover,
 .code-block-copy:focus-visible {
-  opacity: 1;
-}
-.code-block-copy:hover {
   color: var(--c-text);
   border-color: var(--c-accent);
 }
 .code-block-copy--done {
-  opacity: 1 !important;
   color: var(--c-accent) !important;
   border-color: var(--c-accent) !important;
 }
