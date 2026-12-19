@@ -419,7 +419,7 @@
       "pricing": "Free",
       "verification": "verified",
       "featured": true,
-      "trending": true,
+      "trending": false,
       "stars": 0,
       "tags": [
         "agent-skills",
