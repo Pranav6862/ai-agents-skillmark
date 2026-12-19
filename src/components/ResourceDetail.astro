@@ -107,66 +107,26 @@ const licenseHref = licenseUrl(r.sourceUrl);
     <!-- Install section: CLI one-liner + manual setup, our own pattern -->
     {r.installCommand && (
       <section class="mt-8 scroll-mt-24 sm-scale-up" id="install">
-        <div class="mono-label mb-3">Installation</div>
-        <h2 class="display text-2xl sm:text-3xl">Get this skill</h2>
+        <div class="mono-label mb-3">Install</div>
 
-        <div class="mt-5 inline-flex gap-1 rounded-lg border border-line bg-surface p-1">
+        <p class="mt-4 text-sm text-muted">
+          One command installs the skill into your agent's skills directory.
+        </p>
+        <div class="install-code-wrap">
           <button
             type="button"
-            class="install-tab install-tab--active"
-            data-install-tab="cli"
+            class="install-copy"
+            data-copy-install={r.installCommand}
+            aria-label="Copy install"
           >
-            CLI
+            Copy
           </button>
-          <button
-            type="button"
-            class="install-tab"
-            data-install-tab="manual"
-          >
-            Manual
-          </button>
-        </div>
-
-        <div class="install-panel" data-install-panel="cli">
-          <p class="mt-4 text-sm text-muted">
-            One command installs the skill into your agent's skills directory.
-            Works across any agent that reads SKILL.md files.
-          </p>
-          <div class="install-code-wrap">
-            <button
-              type="button"
-              class="install-copy"
-              data-copy-install={r.installCommand}
-              aria-label="Copy install"
-            >
-              Copy
-            </button>
-            <pre class="install-code"><code>{r.installCommand}</code></pre>
-          </div>
-        </div>
-
-        <div class="install-panel hidden" data-install-panel="manual">
-          <p class="mt-4 text-sm text-muted">
-            Prefer to set it up yourself? Copy the SKILL.md into your agent's
-            skills folder — the exact path depends on which agent you use.
-          </p>
-          <ol class="install-steps">
-            <li>Open the original source linked above.</li>
-            <li>
-              Copy the <code class="install-inline-code">SKILL.md</code> content
-              from the skill directory.
-            </li>
-            <li>
-              Create a folder named after the skill inside your agent's skills
-              directory (e.g. <code class="install-inline-code">~/.claude/skills/{r.slug}/</code>).
-            </li>
-            <li>Paste the <code class="install-inline-code">SKILL.md</code> into that folder.</li>
-            <li>Restart or refresh your agent — it picks up the new skill.</li>
-          </ol>
+          <pre class="install-code"><code>{r.installCommand}</code></pre>
         </div>
       </section>
     )}
 
+    <div class="seo-only">
     <!-- Meta grid -->
     <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-4 border-y border-line py-6 sm:grid-cols-3">
       <div>
@@ -268,9 +228,19 @@ const licenseHref = licenseUrl(r.sourceUrl);
     )}
 
     {r.workbench && r.workbench.body && (
-      <section class="mt-10 scroll-mt-24" data-static-body>
-        <div class="mono-label mb-3">
-          {isSkill ? "Skill definition" : r.type === "prompt" ? "Prompt template" : "Resource content"}
+      <section class="mt-8 scroll-mt-24" data-static-body>
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="mono-label">
+            {isSkill ? "SKILL.md" : r.type === "prompt" ? "Prompt" : "Content"}
+          </div>
+          <button
+            type="button"
+            class="copy-all-btn"
+            data-copy-all={r.workbench.body}
+            aria-label="Copy all content"
+          >
+            Copy all
+          </button>
         </div>
         {(() => {
       const rendered = marked.parse(r.workbench.body);
@@ -288,7 +258,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
       }
       return (
         <div
-          class="mt-5 skill-body-static prose-skillmark"
+          class="skill-body-static prose-skillmark"
           set:html={html}
         />
       );
@@ -312,6 +282,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
       </section>
     )}
 
+    <div class="seo-only">
     <!-- File path matrix — exact project & global skill directories per agent,
          sourced from the official vercel-labs/skills agents documentation.
          Only shows agents listed in this resource's verified compatibility. -->
@@ -457,6 +428,10 @@ compatibility:
       })();
     </script>
 
+    </div>
+
+    </div>
+
     <!-- Related -->
     {related.length > 0 && (
       <section class="mt-16">
@@ -532,6 +507,30 @@ compatibility:
             });
           } else {
             fallbackCopy(cmd, done);
+          }
+        });
+      }
+
+      var copyAllBtn = document.querySelector("[data-copy-all]");
+      if (copyAllBtn) {
+        copyAllBtn.addEventListener("click", function () {
+          var text = copyAllBtn.getAttribute("data-copy-all") || "";
+          if (!text) return;
+          var done = function () {
+            var orig = copyAllBtn.textContent;
+            copyAllBtn.textContent = "Copied ✓";
+            copyAllBtn.classList.add("copy-all-btn--done");
+            setTimeout(function () {
+              copyAllBtn.textContent = orig;
+              copyAllBtn.classList.remove("copy-all-btn--done");
+            }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+              fallbackCopy(text, done);
+            });
+          } else {
+            fallbackCopy(text, done);
           }
         });
       }

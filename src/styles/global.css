@@ -1045,7 +1045,7 @@ html[data-theme="ink"] .copy-sticky {
   color: var(--c-text);
 }
 
-/* Code block copy buttons — float above pre blocks in skill body */
+/* Code block copy buttons — always visible, float above pre blocks in skill body */
 .code-block-wrap {
   position: relative;
   margin: 1rem 0;
@@ -1070,8 +1070,8 @@ html[data-theme="ink"] .copy-sticky {
   right: 0.5rem;
   display: inline-flex;
   align-items: center;
-  height: 1.6rem;
-  padding: 0 0.55rem;
+  height: 1.75rem;
+  padding: 0 0.6rem;
   font-size: 0.72rem;
   font-weight: 500;
   font-family: var(--font-sans);
@@ -1080,23 +1080,58 @@ html[data-theme="ink"] .copy-sticky {
   background: var(--c-surface);
   color: var(--c-muted);
   cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.15s, color 0.15s, border-color 0.15s, background 0.15s;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
   white-space: nowrap;
   z-index: 1;
 }
-.code-block-wrap:hover .code-block-copy,
+.code-block-copy:hover,
 .code-block-copy:focus-visible {
-  opacity: 1;
-}
-.code-block-copy:hover {
   color: var(--c-text);
   border-color: var(--c-accent);
 }
 .code-block-copy--done {
-  opacity: 1 !important;
   color: var(--c-accent) !important;
   border-color: var(--c-accent) !important;
+}
+
+/* Copy all button — prominent button at top of skill body */
+.copy-all-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  border: 1px solid var(--c-line);
+  border-radius: 0.5rem;
+  background: var(--c-surface);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.copy-all-btn:hover,
+.copy-all-btn:focus-visible {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+.copy-all-btn--done {
+  border-color: var(--c-accent) !important;
+  color: var(--c-accent) !important;
+}
+
+/* SEO-only content: in the DOM for crawlers, visually hidden from users */
+.seo-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ============================================================
