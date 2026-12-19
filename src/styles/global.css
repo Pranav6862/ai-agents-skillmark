@@ -1045,12 +1045,24 @@ html[data-theme="ink"] .copy-sticky {
   color: var(--c-text);
 }
 
-/* Copy all sticky button — stays pinned while scrolling skill body */
+/* Copy all floating button — pinned right side, only shows when skill body is in view */
 .copy-all-sticky {
-  position: sticky;
-  top: 4rem;
-  z-index: 10;
-  margin: 0 0 1rem;
+  position: fixed;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+@media (max-width: 768px) {
+  .copy-all-sticky {
+    right: 1rem;
+    top: auto;
+    bottom: 5rem;
+    transform: none;
+  }
 }
 
 /* Copy all button — prominent button at top of skill body section */

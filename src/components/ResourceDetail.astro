@@ -572,6 +572,22 @@ compatibility:
         });
       }
 
+      // Show floating Copy all button only when skill body is in viewport
+      var copyAllSticky = document.querySelector(".copy-all-sticky");
+      var staticBody = document.querySelector("[data-static-body]");
+      if (copyAllSticky && staticBody) {
+        var fadeBtn = function () {
+          var rect = staticBody.getBoundingClientRect();
+          var visible = rect.top < window.innerHeight && rect.bottom > 0;
+          copyAllSticky.style.opacity = visible ? "1" : "0";
+          copyAllSticky.style.pointerEvents = visible ? "auto" : "none";
+          copyAllSticky.style.transition = "opacity 0.2s ease";
+        };
+        window.addEventListener("scroll", fadeBtn, { passive: true });
+        window.addEventListener("resize", fadeBtn);
+        fadeBtn();
+      }
+
       var codeCopyBtns = document.querySelectorAll("[data-copy-code]");
       if (codeCopyBtns.length) {
         codeCopyBtns.forEach(function (btn) {
