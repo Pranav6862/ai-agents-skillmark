@@ -20,9 +20,9 @@ import * as THREE from "three";
 
 const TITLE = "SKILLMARK";
 const SUB = "A curated library of AI skills, prompts & tools";
-const CONVERGE_MS = 3500; // particle convergence time
+const CONVERGE_MS = 4200; // particle convergence time
 const SETTLE_MS = 0; // control appears immediately when convergence completes
-const BUTTON_AT = 0.5; // show the button at 50% through the convergence
+const BUTTON_AT = 0.15; // show the button at 15% through the convergence (~0.63s)
 const SAFETY_MS = 12000; // hard exit only if the intro never completes
 const REPLAY_EVENT = "skillmark:replay-intro";
 // Compiled Rust → wasm32 particle-math module (~6.5 KB). Per-frame position
@@ -72,7 +72,7 @@ function makeGeometry(count: number) {
       Math.random() * 2 - 1,
       Math.random() * 2 - 1
     ).normalize();
-    const push = 2 + Math.random() * 5;
+    const push = 3 + Math.random() * 7;
     scatter[i * 3] = targets[i * 3] + dir.x * push;
     scatter[i * 3 + 1] = targets[i * 3 + 1] + dir.y * push;
     scatter[i * 3 + 2] = targets[i * 3 + 2] + dir.z * push;
@@ -208,7 +208,7 @@ function ParticleField({ progressRef }: { progressRef: React.MutableRefObject<nu
           sizeAttenuation
           vertexColors
           transparent
-          opacity={0.85}
+          opacity={0.9}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />
@@ -240,7 +240,6 @@ export default function ParticleIntro() {
   const progressRef = useRef(0);
   const buttonWrapRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
-  const titleGlowRef = useRef<HTMLDivElement>(null);
   const subRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>(0);
@@ -298,33 +297,18 @@ export default function ParticleIntro() {
         const e = 1 - Math.pow(1 - t, 3);
         progressRef.current = t;
 
-        // Title: emerges FROM the particle convergence. Starts invisible,
-        // then resolves as particles converge toward it. The blur clears
-        // and the glow intensifies in sync, so the logo feels like it's
-        // being formed by the converging particles, not fading in separately.
+        // Title: blur -> focus as particles converge
         if (titleRef.current) {
-          // Logo appears from 15% onward, fully resolved by 65%
-          const logoT = Math.max(0, Math.min(1, (e - 0.15) / 0.5));
-          const logoE = 1 - Math.pow(1 - logoT, 3);
-          const blur = 16 * (1 - logoE);
-          const op = logoE;
+          const blur = 22 * (1 - e);
+          const op = Math.min(1, e * 2.2);
           titleRef.current.style.filter = `blur(${blur}px)`;
           titleRef.current.style.opacity = String(op);
-          titleRef.current.style.transform = `translateY(${(1 - logoE) * 14}px)`;
+          titleRef.current.style.transform = `translateY(${(1 - e) * 18}px)`;
         }
-        // Glow: builds behind the title as particles converge
-        if (titleGlowRef.current) {
-          const glowT = Math.max(0, Math.min(1, (e - 0.1) / 0.6));
-          const glowOp = Math.min(0.5, glowT * 0.5);
-          titleGlowRef.current.style.opacity = String(glowOp);
-          titleGlowRef.current.style.transform = `scale(${1 + glowT * 0.3})`;
-        }
-        // Subtitle: appears after the logo is mostly resolved
         if (subRef.current) {
-          const subT = Math.max(0, (e - 0.55) * 2.5);
-          const subE = 1 - Math.pow(1 - Math.min(1, subT), 2);
-          subRef.current.style.opacity = String(subE);
-          subRef.current.style.transform = `translateY(${(1 - subE) * 12}px)`;
+          const op = Math.max(0, (e - 0.45) * 2.6);
+          subRef.current.style.opacity = String(Math.min(1, op));
+          subRef.current.style.transform = `translateY(${(0.45 - e) * 14}px)`;
         }
 
         // Button: fades in smoothly midway through convergence, synced with the animation
@@ -447,35 +431,21 @@ export default function ParticleIntro() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(120% 90% at 50% 45%, rgba(232,160,78,0.12) 0%, rgba(245,232,212,0.03) 30%, #0c0a08 65%)",
+              "radial-gradient(120% 90% at 50% 40%, rgba(232,160,78,0.10) 0%, #0c0a08 62%)",
           }}
         />
       )}
 
-      {/* Brand reveal — logo emerges from the particle convergence,
-          not before it. A warm radial glow behind the title intensifies
-          as particles converge, making the logo feel like it ignites
-          from the particle field rather than fading in separately. */}
+      {/* Brand reveal */}
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-        <div
-          ref={titleGlowRef}
-          className="pointer-events-none absolute"
-          style={{
-            width: "min(70vw, 560px)",
-            height: "min(20vw, 160px)",
-            background: "radial-gradient(50% 50% at 50% 50%, rgba(232, 160, 78, 0) 0%, rgba(232, 160, 78, 0) 100%)",
-            opacity: 0,
-            filter: "blur(40px)",
-          }}
-        />
         <div
           ref={titleRef}
           className="display text-[15vw] leading-none sm:text-[10vw] md:text-[7.5vw]"
           style={{
             color: "#f5e8d4",
             opacity: 0,
-            filter: "blur(16px)",
-            textShadow: "0 0 24px rgba(232, 160, 78, 0.35)",
+            filter: "blur(18px)",
+            textShadow: "0 0 18px rgba(232, 160, 78, 0.25)",
             fontWeight: 300,
             letterSpacing: "0.12em",
           }}
