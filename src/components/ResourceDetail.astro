@@ -4,6 +4,7 @@ import ResourceCard from "./ResourceCard.astro";
 import Workbench from "./Workbench.tsx";
 import BookmarkButton from "./BookmarkButton.tsx";
 import AdSlot from "./AdSlot.astro";
+import { marked } from "marked";
 import {
   formatStars,
   typeLabel,
@@ -265,6 +266,23 @@ const licenseHref = licenseUrl(r.sourceUrl);
       </section>
     )}
 
+    <!-- Static SKILL.md body rendered server-side for crawlers.
+          The Workbench below is client:load — its content is NOT in the
+          initial HTML payload. This section ensures the full verified
+          SKILL.md text is indexable without JavaScript. -->
+    {r.workbench && r.workbench.body && (
+      <section class="mt-10 scroll-mt-24" data-static-body>
+        <div class="mono-label mb-3">Full SKILL.md content</div>
+        <h2 class="display text-2xl sm:text-3xl">
+          {isSkill ? "Skill definition" : r.type === "prompt" ? "Prompt template" : "Resource content"}
+        </h2>
+        <div
+          class="mt-5 skill-body-static prose-skillmark"
+          set:html={marked.parse(r.workbench.body)}
+        />
+      </section>
+    )}
+
     <!-- For skills: Workbench (copy-first) appears right after metadata -->
     {isSkill && r.workbench && (
       <section class="mt-10 scroll-mt-24">
@@ -454,4 +472,80 @@ const licenseHref = licenseUrl(r.sourceUrl);
       },
     ],
   })} />
+  <!-- FAQPage structured data — answers derived strictly from verified resource fields -->
+  {(r.installCommand || r.compatibility.length > 0) && (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: `What is ${r.title}?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: r.description,
+            },
+          },
+          ...(r.installCommand
+            ? [
+                {
+                  "@type": "Question",
+                  name: `How do I install ${r.title}?`,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: `Run the following command in your terminal: ${r.installCommand}. This installs the resource into your agent's skills directory.`,
+                  },
+                },
+              ]
+            : []),
+          ...(r.compatibility.length > 0
+            ? [
+                {
+                  "@type": "Question",
+                  name: `Which agents and platforms support ${r.title}?`,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: `It is compatible with: ${r.compatibility.join(", ")}.`,
+                  },
+                },
+              ]
+            : []),
+        ],
+      })}
+    />
+  )}
+  <!-- HowTo structured data — install steps derived from verified install command -->
+  {r.installCommand && (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: `Install ${r.title}`,
+        description: `Install ${r.title} using the verified command from its source repository.`,
+        step: [
+          {
+            "@type": "HowToStep",
+            position: 1,
+            name: "Run the install command",
+            text: `Open a terminal and run: ${r.installCommand}`,
+          },
+          {
+            "@type": "HowToStep",
+            position: 2,
+            name: "Verify the installation",
+            text: `Restart or refresh your AI agent. The resource will be available in your agent's skills directory.`,
+          },
+        ],
+        tool: [
+          {
+            "@type": "SoftwareApplication",
+            name: "Node.js (>=18)",
+          },
+        ],
+      })}
+    />
+  )}
 </BaseLayout>

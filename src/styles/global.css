@@ -713,6 +713,151 @@ html[data-intro="off"] #intro-overlay {
 }
 
 /* ============================================================
+   Static markdown body (server-rendered for crawlers)
+   Mirrors .wb-prose but for the server-rendered SKILL.md content
+   that appears before the client-rendered Workbench.
+   ============================================================ */
+.skill-body-static {
+  color: var(--c-text);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+.skill-body-static > *:first-child { margin-top: 0; }
+.skill-body-static > *:last-child { margin-bottom: 0; }
+.skill-body-static h1,
+.skill-body-static h2,
+.skill-body-static h3,
+.skill-body-static h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c-text);
+  scroll-margin-top: 6rem;
+}
+.skill-body-static h1 {
+  font-size: 1.3rem;
+  margin: 1.4rem 0 0.7rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--c-line);
+}
+.skill-body-static h2 {
+  font-size: 1.1rem;
+  margin: 1.2rem 0 0.5rem;
+}
+.skill-body-static h3 {
+  font-size: 0.96rem;
+  margin: 1rem 0 0.35rem;
+}
+.skill-body-static h4 {
+  font-size: 0.88rem;
+  margin: 0.9rem 0 0.3rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+.skill-body-static p {
+  margin: 0.6rem 0;
+  line-height: 1.65;
+}
+.skill-body-static ul,
+.skill-body-static ol {
+  margin: 0.6rem 0;
+  padding-left: 1.4rem;
+}
+.skill-body-static li {
+  margin: 0.25rem 0;
+  line-height: 1.6;
+}
+.skill-body-static ul li::marker {
+  color: var(--c-accent);
+}
+.skill-body-static ol li::marker {
+  color: var(--c-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.skill-body-static a {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.skill-body-static a:hover {
+  text-decoration-thickness: 2px;
+}
+.skill-body-static strong {
+  font-weight: 650;
+  color: var(--c-text);
+}
+.skill-body-static em {
+  font-style: italic;
+}
+.skill-body-static code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--c-surface2);
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  padding: 0.1rem 0.34rem;
+  color: var(--c-accent);
+  word-break: break-word;
+}
+.skill-body-static pre {
+  margin: 0.8rem 0;
+  padding: 0.9rem 1rem;
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.skill-body-static pre code {
+  font-size: 0.8rem;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--c-text);
+  white-space: pre;
+}
+.skill-body-static blockquote {
+  margin: 0.8rem 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 2px solid var(--c-accent);
+  color: var(--c-muted);
+  font-style: italic;
+}
+.skill-body-static hr {
+  border: none;
+  border-top: 1px solid var(--c-line);
+  margin: 1.4rem 0;
+}
+.skill-body-static table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+  font-size: 0.85rem;
+  display: block;
+  overflow-x: auto;
+}
+.skill-body-static th,
+.skill-body-static td {
+  border: 1px solid var(--c-line);
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.skill-body-static th {
+  background: var(--c-surface2);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+.skill-body-static img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 0.8rem 0;
+}
+
+/* ============================================================
    Sticky copy bar — compact sub-header below the navbar
    Full-width, minimal, with copy actions aligned to the right.
    ============================================================ */

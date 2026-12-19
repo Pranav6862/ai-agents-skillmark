@@ -1,0 +1,178 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { resources, collections } from "../../data/resources";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const manifest = JSON.parse(
+  readFileSync(join(process.cwd(), "manifest.json"), "utf8")
+);
+const coreSkills = manifest.resources.filter((r) => r.core);
+
+// Group resources by type for the HTML sitemap directory.
+const groups = [
+  {
+    heading: "Skills",
+    description: "Installable AI agent skills with SKILL.md definitions.",
+    items: resources.filter((r) => r.type === "skill"),
+  },
+  {
+    heading: "Prompts",
+    description: "Copy-paste-ready prompt templates.",
+    items: resources.filter((r) => r.type === "prompt"),
+  },
+  {
+    heading: "Repositories",
+    description: "Open-source skill and agent collections.",
+    items: resources.filter((r) => r.type === "repo"),
+  },
+  {
+    heading: "MCP Servers",
+    description: "Model Context Protocol servers for agent integrations.",
+    items: resources.filter((r) => r.type === "mcp"),
+  },
+  {
+    heading: "Guides",
+    description: "Practical installation and usage guides.",
+    items: resources.filter((r) => r.type === "guide"),
+  },
+];
+
+const routeFor = (r) => {
+  if (r.type === "skill") {
+    const isCore = coreSkills.some((c) => c.id === r.id || c.slug === r.slug);
+    return isCore ? `/core/${r.slug}` : `/skills/${r.slug}`;
+  }
+  return `/${r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`;
+};
+---
+
+<BaseLayout
+  title="Sitemap"
+  description="Full HTML sitemap for Agent Skillmark — browse every skill, prompt, repository, MCP server, guide, collection, and platform page."
+  resources={resources}
+>
+  <section class="mx-auto max-w-4xl px-4 pt-14 pb-10 sm:px-6">
+    <div class="mono-label">Sitemap</div>
+    <h1 class="display mt-3 text-4xl sm:text-5xl">Sitemap</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+      Every page on Agent Skillmark, grouped by type. The XML sitemap is
+      available at <a href="/ai-agents-skillmark/sitemap.xml" class="text-accent hover:underline">/sitemap.xml</a>.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 pb-24 sm:px-6">
+    {groups.map((group) => (
+      <div class="mb-12">
+        <h2 class="display text-2xl sm:text-3xl" id={group.heading}>
+          {group.heading}
+        </h2>
+        <p class="mt-2 text-sm text-muted">{group.description}</p>
+        <ul class="mt-4 space-y-1">
+          {group.items.map((r) => (
+            <li>
+              <a
+                href={import.meta.env.BASE_URL + routeFor(r)}
+                class="block rounded-lg px-3 py-2 text-sm text-text transition-colors hover:bg-surface hover:text-accent"
+              >
+                <span class="font-medium">{r.title}</span>
+                <span class="ml-2 text-xs text-muted">— {r.category}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+
+    <!-- Core skills section (from manifest.json, not in resources.json) -->
+    <div class="mb-12">
+      <h2 class="display text-2xl sm:text-3xl">Skillmark Core</h2>
+      <p class="mt-2 text-sm text-muted">Original interconnected workflow skills.</p>
+      <ul class="mt-4 space-y-1">
+        {coreSkills.map((r) => (
+          <li>
+            <a
+              href={import.meta.env.BASE_URL + `/core/${r.slug}`}
+              class="block rounded-lg px-3 py-2 text-sm text-text transition-colors hover:bg-surface hover:text-accent"
+            >
+              <span class="font-medium">{r.name}</span>
+              <span class="ml-2 text-xs text-muted">— Skillmark Core</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Collections -->
+    <div class="mb-12">
+      <h2 class="display text-2xl sm:text-3xl">Collections</h2>
+      <p class="mt-2 text-sm text-muted">Curated thematic groupings.</p>
+      <ul class="mt-4 space-y-1">
+        {collections.map((c) => (
+          <li>
+            <a
+              href={import.meta.env.BASE_URL + `/collections/${c.slug}`}
+              class="block rounded-lg px-3 py-2 text-sm text-text transition-colors hover:bg-surface hover:text-accent"
+            >
+              <span class="font-medium">{c.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Platforms -->
+    <div class="mb-12">
+      <h2 class="display text-2xl sm:text-3xl">Platforms</h2>
+      <p class="mt-2 text-sm text-muted">Agent and CLI platform landing pages.</p>
+      <ul class="mt-4 space-y-1">
+        {[
+          "claude-code", "cursor", "codex", "gemini-cli", "github-copilot",
+          "claude-ai", "chatgpt", "gemini", "claude-desktop", "claude-api",
+          "opencode", "copilot",
+        ].map((p) => (
+          <li>
+            <a
+              href={import.meta.env.BASE_URL + `/platforms/${p}`}
+              class="block rounded-lg px-3 py-2 text-sm text-text transition-colors hover:bg-surface hover:text-accent"
+            >
+              <span class="font-medium">{p}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Top-level pages -->
+    <div class="mb-12">
+      <h2 class="display text-2xl sm:text-3xl">Pages</h2>
+      <ul class="mt-4 space-y-1">
+        {[
+          { label: "Home", path: "/" },
+          { label: "Skills", path: "/skills" },
+          { label: "UI/UX", path: "/ui-ux" },
+          { label: "Prompts", path: "/prompts" },
+          { label: "Repositories", path: "/repos" },
+          { label: "MCP Servers", path: "/mcp" },
+          { label: "Platforms", path: "/platforms" },
+          { label: "Topics", path: "/topics" },
+          { label: "Blog", path: "/blog" },
+          { label: "Collections", path: "/collections" },
+          { label: "Guides", path: "/guides" },
+          { label: "Core", path: "/core" },
+          { label: "Anti-Slop Pack", path: "/anti-slop-pack" },
+          { label: "About", path: "/about" },
+        ].map((p) => (
+          <li>
+            <a
+              href={import.meta.env.BASE_URL + p.path}
+              class="block rounded-lg px-3 py-2 text-sm text-text transition-colors hover:bg-surface hover:text-accent"
+            >
+              <span class="font-medium">{p.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
