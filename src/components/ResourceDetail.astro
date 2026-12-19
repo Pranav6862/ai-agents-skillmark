@@ -225,6 +225,93 @@ const licenseHref = licenseUrl(r.sourceUrl);
       </section>
     )}
 
+
+    <!-- Overview — expands on the description using real category data -->
+    {(r.subcategory || r.platform) && (
+      <section class="mt-8">
+        <div class="mono-label mb-3">Overview</div>
+        <div class="space-y-3 text-sm leading-relaxed text-muted">
+          <p>
+            This is a <strong class="text-text">{typeLabel(r.type)}</strong> in the
+            <strong class="text-text"> {r.category}</strong> category
+            {r.subcategory ? `, specifically focused on <strong class="text-text">${r.subcategory}</strong>` : ""}.
+            It is maintained by <strong class="text-text">{r.author}</strong> and is
+            {r.verification === "official" ? "an official resource" : r.verification === "verified" ? "source-verified" : r.verification === "tested" ? "tested and working" : "community-recommended"} on Agent Skillmark.
+          </p>
+          <p>
+            {r.pricing === "Free" ? "It is free to use." : r.pricing ? `It is priced as: ${r.pricing}.` : "Check the original source for pricing details."}
+            {r.license ? ` Licensed under ${r.license}.` : ""}
+          </p>
+          {r.compatibility && r.compatibility.length > 0 && (
+            <p>
+              It works with <strong class="text-text">{r.compatibility.join(", ")}</strong>
+              {r.platform && r.platform !== "Multi-platform" ? ` and is tagged for the ${r.platform} platform.` : " across multiple AI coding agents."}
+            </p>
+          )}
+        </div>
+      </section>
+    )}
+
+    <!-- Changelog — real history from the resource record -->
+    {r.changelog && r.changelog.length > 0 && (
+      <section class="mt-8">
+        <div class="mono-label mb-3">Changelog</div>
+        <ul class="space-y-2">
+          {r.changelog.map((entry, i) => (
+            <li class="flex gap-3 text-sm text-muted">
+              <span class="text-faint">{String(i + 1).padStart(2, "0")}</span>
+              <span>{entry}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {r.workbench && r.workbench.body && (
+      <section class="mt-10 scroll-mt-24" data-static-body>
+        <div class="mono-label mb-3">
+          {isSkill ? "Skill definition" : r.type === "prompt" ? "Prompt template" : "Resource content"}
+        </div>
+        {(() => {
+      const rendered = marked.parse(r.workbench.body);
+      const codeBlocks = rendered.match(/<pre>[\s\S]*?<\/pre>/g) || [];
+      let html = rendered;
+      for (const block of codeBlocks) {
+        const code = block.replace(/^<pre>/, "").replace(/<\/pre>$/, "");
+        const escaped = code
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;");
+        html = html.replace(
+          block,
+          `<div class="code-block-wrap"><button type="button" class="code-block-copy" data-copy-code="${escaped}" aria-label="Copy code">Copy</button><pre class="code-block-pre">${code}</pre></div>`
+        );
+      }
+      return (
+        <div
+          class="mt-5 skill-body-static prose-skillmark"
+          set:html={html}
+        />
+      );
+    })()}
+      </section>
+    )}
+
+    <!-- For skills: Workbench (copy-first) appears right after metadata -->
+    {isSkill && r.workbench && (
+      <section class="mt-10 scroll-mt-24">
+        <Workbench
+          client:load
+          slug={r.slug}
+          body={r.workbench.body}
+          variables={r.workbench.variables}
+          skillName={r.title}
+          skillDescription={r.description}
+          installGuide={r.installGuide}
+          formats={["preview", "skillmd"]}
+        />
+      </section>
+    )}
+
     <!-- File path matrix — exact project & global skill directories per agent,
          sourced from the official vercel-labs/skills agents documentation.
          Only shows agents listed in this resource's verified compatibility. -->
@@ -314,80 +401,6 @@ compatibility:
           </button>
           <pre class="install-code"><code>{`[![Verified on Agent Skillmark](https://img.shields.io/badge/verified-Agent%20Skillmark-d57455?style=flat-square)](https://pranav6862.github.io/ai-agents-skillmark${routeMap[r.type]})`}</code></pre>
         </div>
-      </section>
-    )}
-
-    <!-- Overview — expands on the description using real category data -->
-    {(r.subcategory || r.platform) && (
-      <section class="mt-8">
-        <div class="mono-label mb-3">Overview</div>
-        <div class="space-y-3 text-sm leading-relaxed text-muted">
-          <p>
-            This is a <strong class="text-text">{typeLabel(r.type)}</strong> in the
-            <strong class="text-text"> {r.category}</strong> category
-            {r.subcategory ? `, specifically focused on <strong class="text-text">${r.subcategory}</strong>` : ""}.
-            It is maintained by <strong class="text-text">{r.author}</strong> and is
-            {r.verification === "official" ? "an official resource" : r.verification === "verified" ? "source-verified" : r.verification === "tested" ? "tested and working" : "community-recommended"} on Agent Skillmark.
-          </p>
-          <p>
-            {r.pricing === "Free" ? "It is free to use." : r.pricing ? `It is priced as: ${r.pricing}.` : "Check the original source for pricing details."}
-            {r.license ? ` Licensed under ${r.license}.` : ""}
-          </p>
-          {r.compatibility && r.compatibility.length > 0 && (
-            <p>
-              It works with <strong class="text-text">{r.compatibility.join(", ")}</strong>
-              {r.platform && r.platform !== "Multi-platform" ? ` and is tagged for the ${r.platform} platform.` : " across multiple AI coding agents."}
-            </p>
-          )}
-        </div>
-      </section>
-    )}
-
-    <!-- Changelog — real history from the resource record -->
-    {r.changelog && r.changelog.length > 0 && (
-      <section class="mt-8">
-        <div class="mono-label mb-3">Changelog</div>
-        <ul class="space-y-2">
-          {r.changelog.map((entry, i) => (
-            <li class="flex gap-3 text-sm text-muted">
-              <span class="text-faint">{String(i + 1).padStart(2, "0")}</span>
-              <span>{entry}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-
-    <!-- Static SKILL.md body rendered server-side for crawlers.
-          The Workbench below is client:load — its content is NOT in the
-          initial HTML payload. This section ensures the full verified
-          SKILL.md text is indexable without JavaScript. -->
-    {r.workbench && r.workbench.body && (
-      <section class="mt-10 scroll-mt-24" data-static-body>
-        <div class="mono-label mb-3">Full SKILL.md content</div>
-        <h2 class="display text-2xl sm:text-3xl">
-          {isSkill ? "Skill definition" : r.type === "prompt" ? "Prompt template" : "Resource content"}
-        </h2>
-        <div
-          class="mt-5 skill-body-static prose-skillmark"
-          set:html={marked.parse(r.workbench.body)}
-        />
-      </section>
-    )}
-
-    <!-- For skills: Workbench (copy-first) appears right after metadata -->
-    {isSkill && r.workbench && (
-      <section class="mt-10 scroll-mt-24">
-        <Workbench
-          client:load
-          slug={r.slug}
-          body={r.workbench.body}
-          variables={r.workbench.variables}
-          skillName={r.title}
-          skillDescription={r.description}
-          installGuide={r.installGuide}
-          formats={["preview", "skillmd"]}
-        />
       </section>
     )}
 
@@ -520,6 +533,32 @@ compatibility:
           } else {
             fallbackCopy(cmd, done);
           }
+        });
+      }
+
+      var codeCopyBtns = document.querySelectorAll("[data-copy-code]");
+      if (codeCopyBtns.length) {
+        codeCopyBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var text = btn.getAttribute("data-copy-code") || "";
+            if (!text) return;
+            var done = function () {
+              var orig = btn.textContent;
+              btn.textContent = "Copied ✓";
+              btn.classList.add("code-block-copy--done");
+              setTimeout(function () {
+                btn.textContent = orig;
+                btn.classList.remove("code-block-copy--done");
+              }, 1500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done).catch(function () {
+                fallbackCopy(text, done);
+              });
+            } else {
+              fallbackCopy(text, done);
+            }
+          });
         });
       }
     })();

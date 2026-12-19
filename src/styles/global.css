@@ -1045,6 +1045,60 @@ html[data-theme="ink"] .copy-sticky {
   color: var(--c-text);
 }
 
+/* Code block copy buttons — float above pre blocks in skill body */
+.code-block-wrap {
+  position: relative;
+  margin: 1rem 0;
+}
+.code-block-pre {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: 0.85rem 1rem;
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-radius: 0.625rem;
+  color: var(--c-text);
+  overflow-x: auto;
+  white-space: pre;
+  margin: 0;
+  -webkit-overflow-scrolling: touch;
+}
+.code-block-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  height: 1.6rem;
+  padding: 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  border: 1px solid var(--c-line);
+  border-radius: 0.375rem;
+  background: var(--c-surface);
+  color: var(--c-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s, background 0.15s;
+  white-space: nowrap;
+  z-index: 1;
+}
+.code-block-wrap:hover .code-block-copy,
+.code-block-copy:focus-visible {
+  opacity: 1;
+}
+.code-block-copy:hover {
+  color: var(--c-text);
+  border-color: var(--c-accent);
+}
+.code-block-copy--done {
+  opacity: 1 !important;
+  color: var(--c-accent) !important;
+  border-color: var(--c-accent) !important;
+}
+
 /* ============================================================
    Search dropdown — results overlay below the search input
    ============================================================ */
