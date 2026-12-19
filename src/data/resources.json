@@ -12002,6 +12002,52 @@
         "owner": "tt-a1i",
         "repo": "archify"
       }
+    },
+    {
+      "id": "repo-davila7-claude-code-templates",
+      "slug": "claude-code-templates",
+      "title": "Claude Code Templates",
+      "type": "repo",
+      "category": "Developer",
+      "description": "Open-source registry and CLI for Claude Code components: agents, commands, skills, hooks, MCP servers, settings, mods, loops and plugins. 2,170+ installable components from Anthropic, Vercel, Supabase, Microsoft, Google, GitHub and the community. Every component is a plain file you can read before installing. 1.8M+ downloads, 313k npm installs.",
+      "author": "davila7",
+      "authorUrl": "https://github.com/davila7",
+      "sourceUrl": "https://github.com/davila7/claude-code-templates",
+      "license": "MIT",
+      "pricing": "Free",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "installCommand": "npx claude-code-templates@latest",
+      "source": {
+        "type": "github",
+        "owner": "davila7",
+        "repo": "claude-code-templates"
+      },
+      "related": [
+        "repo-anthropics-skills",
+        "repo-voltagent-awesome-agent-skills"
+      ],
+      "status": "published",
+      "added": "2026-12-19",
+      "updated": "2026-12-19",
+      "changelog": [
+        "2026-12-19: Added to inbox. Pending review.",
+        "2026-12-19: Verified (manual — GitHub API confirmed (35.1k stars, MIT, 2,170+ components), aitmpl.com verified).",
+        "2026-12-19: Approved and published."
+      ],
+      "verificationDate": "2026-12-19",
+      "verificationMethod": "manual — GitHub API confirmed (35.1k stars, MIT, 2,170+ components), aitmpl.com verified",
+      "tags": [
+        "davila7",
+        "claude-code",
+        "agent-skill",
+        "templates",
+        "registry"
+      ]
     }
   ],
   "collections": [

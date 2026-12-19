@@ -5,7 +5,7 @@
   "homepage": "https://pranav6862.github.io/ai-agents-skillmark/",
   "repository": "https://github.com/Pranav6862/ai-agents-skillmark",
   "generatedAt": null,
-  "resourceCount": 290,
+  "resourceCount": 291,
   "installableCount": 214,
   "resources": [
     {
@@ -8919,6 +8919,39 @@
       },
       "related": [
         "skill-tt-a1i-archify"
+      ]
+    },
+    {
+      "id": "repo-davila7-claude-code-templates",
+      "slug": "claude-code-templates",
+      "name": "Claude Code Templates",
+      "type": "repo",
+      "category": "Developer",
+      "description": "Open-source registry and CLI for Claude Code components: agents, commands, skills, hooks, MCP servers, settings, mods, loops and plugins. 2,170+ installable components from Anthropic, Vercel, Supabase, Microsoft, Google, GitHub and the community. Every component is a plain file you can read before installing. 1.8M+ downloads, 313k npm installs.",
+      "author": "davila7",
+      "authorUrl": "https://github.com/davila7",
+      "sourceUrl": "https://github.com/davila7/claude-code-templates",
+      "license": "MIT",
+      "pricing": "Free",
+      "compatibility": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "verification": "unverified",
+      "added": "2026-12-19",
+      "updated": "2026-12-19",
+      "url": "https://pranav6862.github.io/ai-agents-skillmark/repos/claude-code-templates",
+      "installable": false,
+      "source": {
+        "type": "github",
+        "owner": "davila7",
+        "repo": "claude-code-templates"
+      },
+      "related": [
+        "repo-anthropics-skills",
+        "repo-voltagent-awesome-agent-skills"
       ]
     },
     {
