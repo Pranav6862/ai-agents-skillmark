@@ -5,7 +5,7 @@
   "homepage": "https://pranav6862.github.io/ai-agents-skillmark",
   "skills": [
     {
-      "name": "apple-design",
+      "name": "skill-emilkowalski-apple-design",
       "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
       "category": "Design",
       "author": "emilkowalski",
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "name": "code-review-and-quality",
+      "name": "skill-code-review-and-quality",
       "description": "Multi-axis code review from Addy Osmani: correctness, readability, architecture, security and performance gates that run before any change merges. Built for reviewing code from any source.",
       "category": "Developer",
       "author": "addyosmani",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "test-driven-development",
+      "name": "skill-test-driven-development",
       "description": "Test-driven development from Addy Osmani: red-green-refactor discipline with the discipline to write tests first, prove behavior, and keep changes small and verifiable.",
       "category": "Developer",
       "author": "addyosmani",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "name": "spec-driven-development",
+      "name": "skill-spec-driven-development",
       "description": "Spec-driven development from Addy Osmani: write a spec before code so the agent and the human agree on what is being built, then implement against it.",
       "category": "Developer",
       "author": "addyosmani",
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "name": "security-and-hardening",
+      "name": "skill-security-and-hardening",
       "description": "Security and hardening from Addy Osmani: validate input at boundaries, keep secrets out of code, parameterize queries, prevent XSS, and treat all external data as untrusted.",
       "category": "Developer",
       "author": "addyosmani",
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "name": "accessibility-engineering",
+      "name": "skill-accessibility-engineering",
       "description": "Accessibility engineering from Addy Osmani: WCAG-aligned implementation, semantic HTML, keyboard operation, focus management, and ARIA patterns for menus, dialogs, tabs and comboboxes.",
       "category": "Design",
       "author": "addyosmani",
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "name": "performance-optimization",
+      "name": "skill-performance-optimization",
       "description": "Performance optimization from Addy Osmani: measure before you optimize, profile hot paths, eliminate N+1 queries and unbounded loops, and avoid unnecessary re-renders.",
       "category": "Developer",
       "author": "addyosmani",
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "name": "debugging-and-error-recovery",
+      "name": "skill-debugging-and-error-recovery",
       "description": "Debugging and error recovery from Addy Osmani: systematic reproduction, root-cause analysis, and safe recovery patterns that fix the actual problem rather than masking it.",
       "category": "Developer",
       "author": "addyosmani",
@@ -128,8 +128,8 @@
       ]
     },
     {
-      "name": "doc-coauthoring",
-      "description": "Collaborative document editing and co-authoring",
+      "name": "skill-anthropics-doc-coauthoring",
+      "description": "Collaborative document editing and co-authoring. An agent skill from anthropics for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -143,8 +143,8 @@
       ]
     },
     {
-      "name": "pptx",
-      "description": "Create, edit, and analyze PowerPoint presentations",
+      "name": "skill-anthropics-pptx",
+      "description": "Create, edit, and analyze PowerPoint presentations. An agent skill from anthropics. Install with one command or open the original source.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -158,8 +158,8 @@
       ]
     },
     {
-      "name": "xlsx",
-      "description": "Create, edit, and analyze Excel spreadsheets",
+      "name": "skill-anthropics-xlsx",
+      "description": "Create, edit, and analyze Excel spreadsheets. An agent skill from anthropics for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -173,8 +173,8 @@
       ]
     },
     {
-      "name": "algorithmic-art",
-      "description": "Create generative art using p5.js with seeded randomness",
+      "name": "skill-anthropics-algorithmic-art",
+      "description": "Create generative art using p5.js with seeded randomness. An agent skill from anthropics. Install with one command or open the original source.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -188,8 +188,8 @@
       ]
     },
     {
-      "name": "canvas-design",
-      "description": "Design visual art in PNG and PDF formats",
+      "name": "skill-anthropics-canvas-design",
+      "description": "Design visual art in PNG and PDF formats. An agent skill from anthropics for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -203,8 +203,8 @@
       ]
     },
     {
-      "name": "slack-gif-creator",
-      "description": "Create animated GIFs optimized for Slack size constraints",
+      "name": "skill-anthropics-slack-gif-creator",
+      "description": "Create animated GIFs optimized for Slack size constraints. An agent skill from anthropics. Install with one command or open the original source.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -218,8 +218,8 @@
       ]
     },
     {
-      "name": "theme-factory",
-      "description": "Style artifacts with professional themes or generate custom themes",
+      "name": "skill-anthropics-theme-factory",
+      "description": "Style artifacts with professional themes or generate custom themes. An agent skill from anthropics. Install with one command or open the original source.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -233,8 +233,8 @@
       ]
     },
     {
-      "name": "web-artifacts-builder",
-      "description": "Build complex claude.ai HTML artifacts with React and Tailwind",
+      "name": "skill-anthropics-web-artifacts-builder",
+      "description": "Build complex claude.ai HTML artifacts with React and Tailwind. An agent skill from anthropics. Install with one command or open the original source.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -248,8 +248,8 @@
       ]
     },
     {
-      "name": "webapp-testing",
-      "description": "Test local web applications using Playwright",
+      "name": "skill-anthropics-webapp-testing",
+      "description": "Test local web applications using Playwright. An agent skill from anthropics for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -263,8 +263,8 @@
       ]
     },
     {
-      "name": "brand-guidelines",
-      "description": "Apply Anthropic's brand colors and typography to artifacts",
+      "name": "skill-anthropics-brand-guidelines",
+      "description": "Apply Anthropic's brand colors and typography to artifacts. An agent skill from anthropics. Install with one command or open the original source.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -278,8 +278,8 @@
       ]
     },
     {
-      "name": "internal-comms",
-      "description": "Write status reports, newsletters, and FAQs",
+      "name": "skill-anthropics-internal-comms",
+      "description": "Write status reports, newsletters, and FAQs. An agent skill from anthropics for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -293,8 +293,8 @@
       ]
     },
     {
-      "name": "template",
-      "description": "Basic template for creating new skills",
+      "name": "skill-anthropics-template",
+      "description": "Basic template for creating new skills. An agent skill from anthropics for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "anthropics",
       "license": "See original repository",
@@ -308,7 +308,7 @@
       ]
     },
     {
-      "name": "angular-developer",
+      "name": "skill-angular-angular-developer",
       "description": "Generate Angular code and architectural guidance for components, services, reactivity",
       "category": "Developer",
       "author": "angular",
@@ -323,8 +323,8 @@
       ]
     },
     {
-      "name": "angular-new-app",
-      "description": "Create new Angular apps using CLI with modern best practices",
+      "name": "skill-angular-angular-new-app",
+      "description": "Create new Angular apps using CLI with modern best practices. An agent skill from angular. Install with one command or open the original source.",
       "category": "Developer",
       "author": "angular",
       "license": "See original repository",
@@ -338,8 +338,8 @@
       ]
     },
     {
-      "name": "stripe-best-practices",
-      "description": "Best practices for building Stripe integrations",
+      "name": "skill-stripe-stripe-best-practices",
+      "description": "Best practices for building Stripe integrations. An agent skill from stripe for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "stripe",
       "license": "See original repository",
@@ -353,23 +353,23 @@
       ]
     },
     {
-      "name": "upgrade-stripe",
-      "description": "Upgrade Stripe SDK and API versions",
+      "name": "skill-stripe-upgrade-stripe",
+      "description": "Upgrade Stripe SDK and API versions. An agent skill from stripe for Claude Code, Codex, Gemini CLI and more. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "stripe",
       "license": "See original repository",
       "sourceUrl": "https://github.com/stripe/ai",
+      "unavailableUpstream": true,
       "tags": [
         "stripe",
         "upgrade-stripe",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "react-native-best-practices",
-      "description": "Performance optimization for React Native apps from Callstack",
+      "name": "skill-callstackincubator-react-native-best-practices",
+      "description": "Performance optimization for React Native apps from Callstack. An agent skill from callstackincubator. Install with one command or open the original source.",
       "category": "Design",
       "author": "callstackincubator",
       "license": "See original repository",
@@ -383,8 +383,8 @@
       ]
     },
     {
-      "name": "github",
-      "description": "GitHub workflow patterns for PRs, code review, branching",
+      "name": "skill-callstackincubator-github",
+      "description": "GitHub workflow patterns for PRs, code review, branching. An agent skill from callstackincubator. Install with one command or open the original source.",
       "category": "Developer",
       "author": "callstackincubator",
       "license": "See original repository",
@@ -398,7 +398,7 @@
       ]
     },
     {
-      "name": "upgrading-react-native",
+      "name": "skill-callstackincubator-upgrading-react-native",
       "description": "React Native upgrade workflow: templates, dependencies, and common pitfalls",
       "category": "Developer",
       "author": "callstackincubator",
@@ -413,53 +413,53 @@
       ]
     },
     {
-      "name": "next-best-practices",
-      "description": "Next.js best practices and recommended patterns",
+      "name": "skill-vercel-labs-next-best-practices",
+      "description": "Next.js best practices and recommended patterns. An agent skill from vercel-labs for Claude Code, Codex, Gemini CLI and more. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "vercel-labs",
       "license": "See original repository",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "unavailableUpstream": true,
       "tags": [
         "vercel-labs",
         "next-best-practices",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "next-cache-components",
-      "description": "Caching strategies and cache-aware components in Next.js",
+      "name": "skill-vercel-labs-next-cache-components",
+      "description": "Caching strategies and cache-aware components in Next.js. An agent skill from vercel-labs.",
       "category": "Developer",
       "author": "vercel-labs",
       "license": "See original repository",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "unavailableUpstream": true,
       "tags": [
         "vercel-labs",
         "next-cache-components",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "next-upgrade",
-      "description": "Upgrade Next.js projects to newer versions",
+      "name": "skill-vercel-labs-next-upgrade",
+      "description": "Upgrade Next.js projects to newer versions. An agent skill from vercel-labs for Claude Code, Codex, Gemini CLI and more. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "vercel-labs",
       "license": "See original repository",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "unavailableUpstream": true,
       "tags": [
         "vercel-labs",
         "next-upgrade",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "composition-patterns",
-      "description": "Scalable React composition patterns for reusable component APIs",
+      "name": "skill-vercel-labs-composition-patterns",
+      "description": "Scalable React composition patterns for reusable component APIs. An agent skill from vercel-labs. Install with one command or open the original source.",
       "category": "Design",
       "author": "vercel-labs",
       "license": "See original repository",
@@ -473,8 +473,8 @@
       ]
     },
     {
-      "name": "deploy-to-vercel",
-      "description": "Deploy applications and websites to Vercel",
+      "name": "skill-vercel-labs-deploy-to-vercel",
+      "description": "Deploy applications and websites to Vercel. An agent skill from vercel-labs for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "vercel-labs",
       "license": "See original repository",
@@ -488,8 +488,8 @@
       ]
     },
     {
-      "name": "react-best-practices",
-      "description": "React and Next.js performance optimization guidelines",
+      "name": "skill-vercel-labs-react-best-practices",
+      "description": "React and Next.js performance optimization guidelines. An agent skill from vercel-labs. Install with one command or open the original source.",
       "category": "Developer",
       "author": "vercel-labs",
       "license": "See original repository",
@@ -503,8 +503,8 @@
       ]
     },
     {
-      "name": "react-view-transitions",
-      "description": "Native-feeling animations with React View Transitions",
+      "name": "skill-vercel-labs-react-view-transitions",
+      "description": "Native-feeling animations with React View Transitions. An agent skill from vercel-labs. Install with one command or open the original source.",
       "category": "Design",
       "author": "vercel-labs",
       "license": "See original repository",
@@ -518,8 +518,8 @@
       ]
     },
     {
-      "name": "vercel-cli-with-tokens",
-      "description": "Deploy and manage Vercel projects with token authentication",
+      "name": "skill-vercel-labs-vercel-cli-with-tokens",
+      "description": "Deploy and manage Vercel projects with token authentication. An agent skill from vercel-labs. Install with one command or open the original source.",
       "category": "Developer",
       "author": "vercel-labs",
       "license": "See original repository",
@@ -533,8 +533,8 @@
       ]
     },
     {
-      "name": "vercel-optimize",
-      "description": "Metric-backed Vercel cost and performance optimization audits",
+      "name": "skill-vercel-labs-vercel-optimize",
+      "description": "Metric-backed Vercel cost and performance optimization audits. An agent skill from vercel-labs. Install with one command or open the original source.",
       "category": "Developer",
       "author": "vercel-labs",
       "license": "See original repository",
@@ -548,8 +548,8 @@
       ]
     },
     {
-      "name": "web-design-guidelines",
-      "description": "Review UI code against Web Interface Guidelines",
+      "name": "skill-vercel-labs-web-design-guidelines",
+      "description": "Review UI code against Web Interface Guidelines. An agent skill from vercel-labs for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "vercel-labs",
       "license": "See original repository",
@@ -563,8 +563,8 @@
       ]
     },
     {
-      "name": "writing-guidelines",
-      "description": "Review documentation against Writing Guidelines",
+      "name": "skill-vercel-labs-writing-guidelines",
+      "description": "Review documentation against Writing Guidelines. An agent skill from vercel-labs for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "vercel-labs",
       "license": "See original repository",
@@ -578,8 +578,8 @@
       ]
     },
     {
-      "name": "agents-sdk",
-      "description": "Build stateful AI agents with scheduling, RPC, and MCP servers",
+      "name": "skill-cloudflare-agents-sdk",
+      "description": "Build stateful AI agents with scheduling, RPC, and MCP servers. An agent skill from cloudflare. Install with one command or open the original source.",
       "category": "Developer",
       "author": "cloudflare",
       "license": "See original repository",
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "name": "cloudflare",
+      "name": "skill-cloudflare-cloudflare",
       "description": "Comprehensive Cloudflare platform skill covering Workers, Pages, storage, AI, networking, security, and IaC",
       "category": "Developer",
       "author": "cloudflare",
@@ -608,7 +608,7 @@
       ]
     },
     {
-      "name": "cloudflare-email-service",
+      "name": "skill-cloudflare-cloudflare-email-service",
       "description": "Send transactional email and route inbound mail with Cloudflare Email Sending and Email Routing",
       "category": "Developer",
       "author": "cloudflare",
@@ -623,8 +623,8 @@
       ]
     },
     {
-      "name": "durable-objects",
-      "description": "Stateful coordination with RPC, SQLite, and WebSockets",
+      "name": "skill-cloudflare-durable-objects",
+      "description": "Stateful coordination with RPC, SQLite, and WebSockets. An agent skill from cloudflare. Install with one command or open the original source.",
       "category": "Developer",
       "author": "cloudflare",
       "license": "See original repository",
@@ -638,23 +638,23 @@
       ]
     },
     {
-      "name": "sandbox-sdk",
+      "name": "skill-cloudflare-sandbox-sdk",
       "description": "Build sandboxed applications for secure, isolated code execution on Workers",
       "category": "Developer",
       "author": "cloudflare",
       "license": "See original repository",
       "sourceUrl": "https://github.com/cloudflare/skills",
+      "unavailableUpstream": true,
       "tags": [
         "cloudflare",
         "sandbox-sdk",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "web-perf",
-      "description": "Audit Core Web Vitals and render-blocking resources",
+      "name": "skill-cloudflare-web-perf",
+      "description": "Audit Core Web Vitals and render-blocking resources. An agent skill from cloudflare. Install with one command or open the original source.",
       "category": "Design",
       "author": "cloudflare",
       "license": "See original repository",
@@ -668,7 +668,7 @@
       ]
     },
     {
-      "name": "workers-best-practices",
+      "name": "skill-cloudflare-workers-best-practices",
       "description": "Review and author Workers code against production best practices and wrangler.jsonc conventions",
       "category": "Developer",
       "author": "cloudflare",
@@ -683,8 +683,8 @@
       ]
     },
     {
-      "name": "wrangler",
-      "description": "Deploy and manage Workers, KV, R2, D1, Vectorize, Queues, Workflows",
+      "name": "skill-cloudflare-wrangler",
+      "description": "Deploy and manage Workers, KV, R2, D1, Vectorize, Queues, Workflows. An agent skill from cloudflare. Install with one command or open the original source.",
       "category": "Developer",
       "author": "cloudflare",
       "license": "See original repository",
@@ -698,7 +698,7 @@
       ]
     },
     {
-      "name": "security-audit-skill",
+      "name": "skill-cloudflare-security-audit-skill",
       "description": "Multi-phase security audits with independently verified, machine-readable findings",
       "category": "Developer",
       "author": "cloudflare",
@@ -713,8 +713,8 @@
       ]
     },
     {
-      "name": "netlify-functions",
-      "description": "Build serverless API endpoints and background tasks",
+      "name": "skill-netlify-netlify-functions",
+      "description": "Build serverless API endpoints and background tasks. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -728,8 +728,8 @@
       ]
     },
     {
-      "name": "netlify-edge-functions",
-      "description": "Low-latency edge middleware and geolocation logic",
+      "name": "skill-netlify-netlify-edge-functions",
+      "description": "Low-latency edge middleware and geolocation logic. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -743,8 +743,8 @@
       ]
     },
     {
-      "name": "netlify-blobs",
-      "description": "Key-value object storage for files and data",
+      "name": "skill-netlify-netlify-blobs",
+      "description": "Key-value object storage for files and data. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -758,8 +758,8 @@
       ]
     },
     {
-      "name": "netlify-db",
-      "description": "Managed Postgres with deploy preview branching",
+      "name": "skill-netlify-netlify-db",
+      "description": "Managed Postgres with deploy preview branching. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -773,8 +773,8 @@
       ]
     },
     {
-      "name": "netlify-image-cdn",
-      "description": "Optimize and transform images via CDN",
+      "name": "skill-netlify-netlify-image-cdn",
+      "description": "Optimize and transform images via CDN. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -788,8 +788,8 @@
       ]
     },
     {
-      "name": "netlify-forms",
-      "description": "HTML form handling with spam filtering",
+      "name": "skill-netlify-netlify-forms",
+      "description": "HTML form handling with spam filtering. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -803,8 +803,8 @@
       ]
     },
     {
-      "name": "netlify-frameworks",
-      "description": "Deploy web frameworks with SSR support",
+      "name": "skill-netlify-netlify-frameworks",
+      "description": "Deploy web frameworks with SSR support. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -818,8 +818,8 @@
       ]
     },
     {
-      "name": "netlify-caching",
-      "description": "Configure CDN caching and cache purging",
+      "name": "skill-netlify-netlify-caching",
+      "description": "Configure CDN caching and cache purging. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -833,8 +833,8 @@
       ]
     },
     {
-      "name": "netlify-config",
-      "description": "Reference for netlify.toml site configuration",
+      "name": "skill-netlify-netlify-config",
+      "description": "Reference for netlify.toml site configuration. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -848,23 +848,23 @@
       ]
     },
     {
-      "name": "netlify-cli-and-deploy",
-      "description": "CLI setup, local dev, and deployment workflows",
+      "name": "skill-netlify-netlify-cli-and-deploy",
+      "description": "CLI setup, local dev, and deployment workflows. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
       "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "unavailableUpstream": true,
       "tags": [
         "netlify",
         "netlify-cli-and-deploy",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "netlify-deploy",
-      "description": "Automated deployment workflow for Netlify sites",
+      "name": "skill-netlify-netlify-deploy",
+      "description": "Automated deployment workflow for Netlify sites. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -878,8 +878,8 @@
       ]
     },
     {
-      "name": "netlify-ai-gateway",
-      "description": "Access AI models via unified gateway endpoint",
+      "name": "skill-netlify-netlify-ai-gateway",
+      "description": "Access AI models via unified gateway endpoint. An agent skill from netlify for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "netlify",
       "license": "See original repository",
@@ -893,8 +893,8 @@
       ]
     },
     {
-      "name": "building-native-ui",
-      "description": "Build apps with Expo Router, styling, components, navigation, and animations",
+      "name": "skill-expo-building-native-ui",
+      "description": "Build apps with Expo Router, styling, components, navigation, and animations. An agent skill from expo. Install with one command or open the original source.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
@@ -908,8 +908,8 @@
       ]
     },
     {
-      "name": "expo-api-routes",
-      "description": "Create API routes in Expo Router with EAS Hosting",
+      "name": "skill-expo-expo-api-routes",
+      "description": "Create API routes in Expo Router with EAS Hosting. An agent skill from expo for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
@@ -923,8 +923,8 @@
       ]
     },
     {
-      "name": "expo-cicd-workflows",
-      "description": "CI/CD workflows for Expo projects",
+      "name": "skill-expo-expo-cicd-workflows",
+      "description": "CI/CD workflows for Expo projects. An agent skill from expo for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
@@ -938,8 +938,8 @@
       ]
     },
     {
-      "name": "expo-deployment",
-      "description": "Deploy Expo apps to production",
+      "name": "skill-expo-expo-deployment",
+      "description": "Deploy Expo apps to production. An agent skill from expo for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
@@ -953,8 +953,8 @@
       ]
     },
     {
-      "name": "expo-dev-client",
-      "description": "Build and distribute Expo dev clients locally or via TestFlight",
+      "name": "skill-expo-expo-dev-client",
+      "description": "Build and distribute Expo dev clients locally or via TestFlight. An agent skill from expo. Install with one command or open the original source.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
@@ -968,53 +968,53 @@
       ]
     },
     {
-      "name": "expo-tailwind-setup",
-      "description": "Set up Tailwind CSS v4 in Expo with NativeWind v5",
+      "name": "skill-expo-expo-tailwind-setup",
+      "description": "Set up Tailwind CSS v4 in Expo with NativeWind v5. An agent skill from expo for Claude Code, Codex, Gemini CLI and more. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
+      "unavailableUpstream": true,
       "tags": [
         "expo",
         "expo-tailwind-setup",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "expo-ui-jetpack-compose",
-      "description": "Jetpack Compose UI components for Expo",
+      "name": "skill-expo-expo-ui-jetpack-compose",
+      "description": "Jetpack Compose UI components for Expo. An agent skill from expo for Claude Code, Codex, Gemini CLI and more. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
+      "unavailableUpstream": true,
       "tags": [
         "expo",
         "expo-ui-jetpack-compose",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "expo-ui-swift-ui",
-      "description": "SwiftUI components for Expo",
+      "name": "skill-expo-expo-ui-swift-ui",
+      "description": "SwiftUI components for Expo. An agent skill from expo for Claude Code, Codex, Gemini CLI and more. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
+      "unavailableUpstream": true,
       "tags": [
         "expo",
         "expo-ui-swift-ui",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "native-data-fetching",
-      "description": "Network requests, API calls, caching, and offline support",
+      "name": "skill-expo-native-data-fetching",
+      "description": "Network requests, API calls, caching, and offline support. An agent skill from expo. Install with one command or open the original source.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
@@ -1028,8 +1028,8 @@
       ]
     },
     {
-      "name": "upgrading-expo",
-      "description": "Upgrade Expo SDK versions",
+      "name": "skill-expo-upgrading-expo",
+      "description": "Upgrade Expo SDK versions. An agent skill from expo for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
@@ -1043,8 +1043,8 @@
       ]
     },
     {
-      "name": "use-dom",
-      "description": "Run web code in a webview on native using DOM components",
+      "name": "skill-expo-use-dom",
+      "description": "Run web code in a webview on native using DOM components. An agent skill from expo. Install with one command or open the original source.",
       "category": "Design",
       "author": "expo",
       "license": "See original repository",
@@ -1058,8 +1058,8 @@
       ]
     },
     {
-      "name": "cloud-solution-architect",
-      "description": "Design well-architected Azure cloud systems",
+      "name": "skill-microsoft-cloud-solution-architect",
+      "description": "Design well-architected Azure cloud systems. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1073,8 +1073,8 @@
       ]
     },
     {
-      "name": "continual-learning",
-      "description": "Continual learning patterns for Azure AI",
+      "name": "skill-microsoft-continual-learning",
+      "description": "Continual learning patterns for Azure AI. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1088,8 +1088,8 @@
       ]
     },
     {
-      "name": "copilot-sdk",
-      "description": "Build applications powered by GitHub Copilot SDK",
+      "name": "skill-microsoft-copilot-sdk",
+      "description": "Build applications powered by GitHub Copilot SDK. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1103,8 +1103,8 @@
       ]
     },
     {
-      "name": "entra-agent-id",
-      "description": "Microsoft Entra Agent ID OAuth2 identities via Graph API",
+      "name": "skill-microsoft-entra-agent-id",
+      "description": "Microsoft Entra Agent ID OAuth2 identities via Graph API. An agent skill from microsoft. Install with one command or open the original source.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1118,8 +1118,8 @@
       ]
     },
     {
-      "name": "frontend-design-review",
-      "description": "Review and create distinctive frontend interfaces",
+      "name": "skill-microsoft-frontend-design-review",
+      "description": "Review and create distinctive frontend interfaces. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "microsoft",
       "license": "See original repository",
@@ -1133,8 +1133,8 @@
       ]
     },
     {
-      "name": "github-issue-creator",
-      "description": "Structured GitHub issue reports from notes",
+      "name": "skill-microsoft-github-issue-creator",
+      "description": "Structured GitHub issue reports from notes. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1148,8 +1148,8 @@
       ]
     },
     {
-      "name": "podcast-generation",
-      "description": "AI podcast audio with Azure OpenAI Realtime API",
+      "name": "skill-microsoft-podcast-generation",
+      "description": "AI podcast audio with Azure OpenAI Realtime API. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1163,8 +1163,8 @@
       ]
     },
     {
-      "name": "azure-ai-contentsafety-ts",
-      "description": "Content safety for text and images",
+      "name": "skill-microsoft-azure-ai-contentsafety-ts",
+      "description": "Content safety for text and images. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1178,8 +1178,8 @@
       ]
     },
     {
-      "name": "azure-ai-document-intelligence-ts",
-      "description": "Document text and table extraction",
+      "name": "skill-microsoft-azure-ai-document-intelligence-ts",
+      "description": "Document text and table extraction. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1193,8 +1193,8 @@
       ]
     },
     {
-      "name": "azure-ai-projects-ts",
-      "description": "AI Foundry project client and agents",
+      "name": "skill-microsoft-azure-ai-projects-ts",
+      "description": "AI Foundry project client and agents. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1208,8 +1208,8 @@
       ]
     },
     {
-      "name": "azure-ai-translation-ts",
-      "description": "Text and document translation",
+      "name": "skill-microsoft-azure-ai-translation-ts",
+      "description": "Text and document translation. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1223,8 +1223,8 @@
       ]
     },
     {
-      "name": "azure-ai-voicelive-ts",
-      "description": "Real-time bidirectional voice AI",
+      "name": "skill-microsoft-azure-ai-voicelive-ts",
+      "description": "Real-time bidirectional voice AI. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1238,8 +1238,8 @@
       ]
     },
     {
-      "name": "azure-appconfiguration-ts",
-      "description": "App config, feature flags, dynamic refresh",
+      "name": "skill-microsoft-azure-appconfiguration-ts",
+      "description": "App config, feature flags, dynamic refresh. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1253,8 +1253,8 @@
       ]
     },
     {
-      "name": "azure-cosmos-ts",
-      "description": "Cosmos DB NoSQL CRUD and queries",
+      "name": "skill-microsoft-azure-cosmos-ts",
+      "description": "Cosmos DB NoSQL CRUD and queries. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1268,8 +1268,8 @@
       ]
     },
     {
-      "name": "azure-eventhub-ts",
-      "description": "High-throughput event streaming",
+      "name": "skill-microsoft-azure-eventhub-ts",
+      "description": "High-throughput event streaming. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1283,8 +1283,8 @@
       ]
     },
     {
-      "name": "azure-identity-ts",
-      "description": "Microsoft Entra ID authentication",
+      "name": "skill-microsoft-azure-identity-ts",
+      "description": "Microsoft Entra ID authentication. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1298,8 +1298,8 @@
       ]
     },
     {
-      "name": "azure-keyvault-keys-ts",
-      "description": "Cryptographic key management",
+      "name": "skill-microsoft-azure-keyvault-keys-ts",
+      "description": "Cryptographic key management. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1313,8 +1313,8 @@
       ]
     },
     {
-      "name": "azure-keyvault-secrets-ts",
-      "description": "Secret storage and retrieval",
+      "name": "skill-microsoft-azure-keyvault-secrets-ts",
+      "description": "Secret storage and retrieval. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1328,8 +1328,8 @@
       ]
     },
     {
-      "name": "azure-microsoft-playwright-testing-ts",
-      "description": "Playwright tests at scale on Azure",
+      "name": "skill-microsoft-azure-microsoft-playwright-testing-ts",
+      "description": "Playwright tests at scale on Azure. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1343,8 +1343,8 @@
       ]
     },
     {
-      "name": "azure-monitor-opentelemetry-ts",
-      "description": "Application Insights tracing and metrics",
+      "name": "skill-microsoft-azure-monitor-opentelemetry-ts",
+      "description": "Application Insights tracing and metrics. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1358,8 +1358,8 @@
       ]
     },
     {
-      "name": "azure-postgres-ts",
-      "description": "PostgreSQL Flexible Server connection",
+      "name": "skill-microsoft-azure-postgres-ts",
+      "description": "PostgreSQL Flexible Server connection. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1373,8 +1373,8 @@
       ]
     },
     {
-      "name": "azure-search-documents-ts",
-      "description": "Vector/hybrid search with semantic ranking",
+      "name": "skill-microsoft-azure-search-documents-ts",
+      "description": "Vector/hybrid search with semantic ranking. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1388,8 +1388,8 @@
       ]
     },
     {
-      "name": "azure-servicebus-ts",
-      "description": "Messaging with queues and topics",
+      "name": "skill-microsoft-azure-servicebus-ts",
+      "description": "Messaging with queues and topics. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1403,8 +1403,8 @@
       ]
     },
     {
-      "name": "azure-storage-blob-ts",
-      "description": "Blob upload, download, and management",
+      "name": "skill-microsoft-azure-storage-blob-ts",
+      "description": "Blob upload, download, and management. An agent skill from microsoft for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "microsoft",
       "license": "See original repository",
@@ -1418,8 +1418,8 @@
       ]
     },
     {
-      "name": "imagegen",
-      "description": "Generate and edit images using OpenAI's Image API for projects",
+      "name": "skill-openai-imagegen",
+      "description": "Generate and edit images using OpenAI's Image API for projects. An agent skill from openai. Install with one command or open the original source.",
       "category": "Design",
       "author": "openai",
       "license": "See original repository",
@@ -1433,8 +1433,8 @@
       ]
     },
     {
-      "name": "jupyter-notebook",
-      "description": "Create clean, reproducible Jupyter notebooks for experiments and tutorials",
+      "name": "skill-openai-jupyter-notebook",
+      "description": "Create clean, reproducible Jupyter notebooks for experiments and tutorials. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1448,8 +1448,8 @@
       ]
     },
     {
-      "name": "linear",
-      "description": "Manage issues, projects, and team workflows in Linear",
+      "name": "skill-openai-linear",
+      "description": "Manage issues, projects, and team workflows in Linear. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1463,8 +1463,8 @@
       ]
     },
     {
-      "name": "notion-knowledge-capture",
-      "description": "Convert conversations into structured, searchable Notion wiki entries",
+      "name": "skill-openai-notion-knowledge-capture",
+      "description": "Convert conversations into structured, searchable Notion wiki entries. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1478,8 +1478,8 @@
       ]
     },
     {
-      "name": "notion-meeting-intelligence",
-      "description": "Prep meetings by pulling Notion context and tailoring agendas",
+      "name": "skill-openai-notion-meeting-intelligence",
+      "description": "Prep meetings by pulling Notion context and tailoring agendas. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1493,8 +1493,8 @@
       ]
     },
     {
-      "name": "notion-research-documentation",
-      "description": "Research Notion content and synthesize findings into structured briefs",
+      "name": "skill-openai-notion-research-documentation",
+      "description": "Research Notion content and synthesize findings into structured briefs. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1508,8 +1508,8 @@
       ]
     },
     {
-      "name": "notion-spec-to-implementation",
-      "description": "Convert Notion specs into linked implementation plans and tasks",
+      "name": "skill-openai-notion-spec-to-implementation",
+      "description": "Convert Notion specs into linked implementation plans and tasks. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1523,8 +1523,8 @@
       ]
     },
     {
-      "name": "openai-docs",
-      "description": "Provide authoritative guidance from OpenAI developer documentation",
+      "name": "skill-openai-openai-docs",
+      "description": "Provide authoritative guidance from OpenAI developer documentation. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1538,8 +1538,8 @@
       ]
     },
     {
-      "name": "screenshot",
-      "description": "Capture desktop, app windows, or pixel regions across OS platforms",
+      "name": "skill-openai-screenshot",
+      "description": "Capture desktop, app windows, or pixel regions across OS platforms. An agent skill from openai. Install with one command or open the original source.",
       "category": "Design",
       "author": "openai",
       "license": "See original repository",
@@ -1553,8 +1553,8 @@
       ]
     },
     {
-      "name": "security-best-practices",
-      "description": "Review code for language-specific security vulnerabilities",
+      "name": "skill-openai-security-best-practices",
+      "description": "Review code for language-specific security vulnerabilities. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1568,8 +1568,8 @@
       ]
     },
     {
-      "name": "security-ownership-map",
-      "description": "Map people-to-file ownership, compute bus factor, and identify risks",
+      "name": "skill-openai-security-ownership-map",
+      "description": "Map people-to-file ownership, compute bus factor, and identify risks. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1583,8 +1583,8 @@
       ]
     },
     {
-      "name": "security-threat-model",
-      "description": "Generate repo-specific threat models identifying trust boundaries",
+      "name": "skill-openai-security-threat-model",
+      "description": "Generate repo-specific threat models identifying trust boundaries. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1598,8 +1598,8 @@
       ]
     },
     {
-      "name": "sentry",
-      "description": "Inspect Sentry issues, summarize production errors, and pull health data",
+      "name": "skill-openai-sentry",
+      "description": "Inspect Sentry issues, summarize production errors, and pull health data. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1613,8 +1613,8 @@
       ]
     },
     {
-      "name": "speech",
-      "description": "Generate spoken audio from text using OpenAI's API with built-in voices",
+      "name": "skill-openai-speech",
+      "description": "Generate spoken audio from text using OpenAI's API with built-in voices. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1628,23 +1628,23 @@
       ]
     },
     {
-      "name": "spreadsheet",
-      "description": "Create, edit, analyze, and visualize spreadsheets with formulas",
+      "name": "skill-openai-spreadsheet",
+      "description": "Create, edit, analyze, and visualize spreadsheets with formulas. An agent skill from openai.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
+      "unavailableUpstream": true,
       "tags": [
         "openai",
         "spreadsheet",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "transcribe",
-      "description": "Transcribe audio files to text with optional speaker diarization",
+      "name": "skill-openai-transcribe",
+      "description": "Transcribe audio files to text with optional speaker diarization. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1658,8 +1658,8 @@
       ]
     },
     {
-      "name": "yeet",
-      "description": "Stage, commit, push code, and open a GitHub pull request via CLI",
+      "name": "skill-openai-yeet",
+      "description": "Stage, commit, push code, and open a GitHub pull request via CLI. An agent skill from openai. Install with one command or open the original source.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
@@ -1673,7 +1673,7 @@
       ]
     },
     {
-      "name": "figma",
+      "name": "skill-openai-figma",
       "description": "Use the Figma MCP server to fetch design context and translate nodes into production code",
       "category": "Design",
       "author": "openai",
@@ -1688,8 +1688,8 @@
       ]
     },
     {
-      "name": "openai-figma-code-connect-components",
-      "description": "Connect Figma design components to code components using Code Connect",
+      "name": "skill-openai-figma-code-connect-components",
+      "description": "OpenAI's implementation of Figma Code Connect — map Figma design components to real code components so agents can reference and reuse them. Use when bridging Figma designs to production code with OpenAI's skill set.",
       "category": "Design",
       "author": "openai",
       "license": "See original repository",
@@ -1703,8 +1703,8 @@
       ]
     },
     {
-      "name": "openai-figma-create-design-system-rules",
-      "description": "Rules for implementing Figma designs using the Figma MCP server",
+      "name": "skill-openai-figma-create-design-system-rules",
+      "description": "Rules for implementing Figma designs using the Figma MCP server. An agent skill from openai. Install with one command or open the original source.",
       "category": "Design",
       "author": "openai",
       "license": "See original repository",
@@ -1718,8 +1718,8 @@
       ]
     },
     {
-      "name": "openai-figma-create-new-file",
-      "description": "Create a new blank Figma file or FigJam file",
+      "name": "skill-openai-figma-create-new-file",
+      "description": "Create a new blank Figma file or FigJam file. An agent skill from openai for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "openai",
       "license": "See original repository",
@@ -1733,8 +1733,8 @@
       ]
     },
     {
-      "name": "openai-figma-generate-design",
-      "description": "Translate app pages and layouts into Figma using design system tokens",
+      "name": "skill-openai-figma-generate-design",
+      "description": "Translate app pages and layouts into Figma using design system tokens. An agent skill from openai. Install with one command or open the original source.",
       "category": "Design",
       "author": "openai",
       "license": "See original repository",
@@ -1748,8 +1748,8 @@
       ]
     },
     {
-      "name": "openai-figma-generate-library",
-      "description": "Build or update a professional-grade design system in Figma from a codebase",
+      "name": "skill-openai-figma-generate-library",
+      "description": "Build or update a professional-grade design system in Figma from a codebase. An agent skill from openai. Install with one command or open the original source.",
       "category": "Design",
       "author": "openai",
       "license": "See original repository",
@@ -1763,8 +1763,8 @@
       ]
     },
     {
-      "name": "openai-figma-implement-design",
-      "description": "Translate Figma designs into production-ready code with 1:1 visual fidelity",
+      "name": "skill-openai-figma-implement-design",
+      "description": "Translate Figma designs into production-ready code with 1:1 visual fidelity. An agent skill from openai. Install with one command or open the original source.",
       "category": "Design",
       "author": "openai",
       "license": "See original repository",
@@ -1778,7 +1778,7 @@
       ]
     },
     {
-      "name": "openai-figma-use",
+      "name": "skill-openai-figma-use",
       "description": "Prerequisite skill for every use_figma tool call — write/read actions in Figma context",
       "category": "Design",
       "author": "openai",
@@ -1793,23 +1793,23 @@
       ]
     },
     {
-      "name": "slides",
-      "description": "Create and edit .pptx presentation decks with PptxGenJS",
+      "name": "skill-openai-slides",
+      "description": "Create and edit .pptx presentation decks with PptxGenJS. An agent skill from openai.",
       "category": "Developer",
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
+      "unavailableUpstream": true,
       "tags": [
         "openai",
         "slides",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "figma-code-connect-components",
-      "description": "Connect Figma design components to code components using Code Connect",
+      "name": "skill-figma-figma-code-connect-components",
+      "description": "Figma's official Code Connect skill — connect Figma design components to code components using Code Connect. Use when setting up design-to-code workflows directly from Figma's own tooling.",
       "category": "Design",
       "author": "figma",
       "license": "See original repository",
@@ -1823,23 +1823,23 @@
       ]
     },
     {
-      "name": "figma-create-design-system-rules",
-      "description": "Generate project-specific design system rules for Figma-to-code workflows",
+      "name": "skill-figma-figma-create-design-system-rules",
+      "description": "Generate project-specific design system rules for Figma-to-code workflows. An agent skill from figma.",
       "category": "Design",
       "author": "figma",
       "license": "See original repository",
       "sourceUrl": "https://github.com/figma/mcp-server-guide",
+      "unavailableUpstream": true,
       "tags": [
         "figma",
         "figma-create-design-system-rules",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "figma-create-new-file",
-      "description": "Create a new blank Figma Design or FigJam file",
+      "name": "skill-figma-figma-create-new-file",
+      "description": "Create a new blank Figma Design or FigJam file. An agent skill from figma for Claude Code, Codex, Gemini CLI and more. Install with one command, no account required. Verified on Agent Skillmark.",
       "category": "Design",
       "author": "figma",
       "license": "See original repository",
@@ -1853,7 +1853,7 @@
       ]
     },
     {
-      "name": "figma-generate-design",
+      "name": "skill-figma-figma-generate-design",
       "description": "Build or update screens in Figma from code or description using design system components",
       "category": "Design",
       "author": "figma",
@@ -1868,8 +1868,8 @@
       ]
     },
     {
-      "name": "figma-generate-library",
-      "description": "Build or update a design system library in Figma from a codebase",
+      "name": "skill-figma-figma-generate-library",
+      "description": "Build or update a design system library in Figma from a codebase. An agent skill from figma. Install with one command or open the original source.",
       "category": "Design",
       "author": "figma",
       "license": "See original repository",
@@ -1883,22 +1883,22 @@
       ]
     },
     {
-      "name": "figma-implement-design",
+      "name": "skill-figma-figma-implement-design",
       "description": "Translate Figma designs into production-ready application code with 1:1 fidelity",
       "category": "Design",
       "author": "figma",
       "license": "See original repository",
       "sourceUrl": "https://github.com/figma/mcp-server-guide",
+      "unavailableUpstream": true,
       "tags": [
         "figma",
         "figma-implement-design",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "figma-use",
+      "name": "skill-figma-figma-use",
       "description": "Run Figma Plugin API scripts for canvas writes, inspections, variables, and design-system work",
       "category": "Design",
       "author": "figma",
@@ -1913,53 +1913,53 @@
       ]
     },
     {
-      "name": "developing-genkit-dart",
-      "description": "Build AI apps with the Genkit Dart SDK",
+      "name": "skill-firebase-developing-genkit-dart",
+      "description": "Build AI apps with the Genkit Dart SDK. An agent skill from firebase for Claude Code, Codex, Gemini CLI and more. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "firebase",
       "license": "See original repository",
       "sourceUrl": "https://github.com/firebase/agent-skills",
+      "unavailableUpstream": true,
       "tags": [
         "firebase",
         "developing-genkit-dart",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "developing-genkit-go",
-      "description": "Build AI apps with the Genkit Go SDK",
+      "name": "skill-firebase-developing-genkit-go",
+      "description": "Build AI apps with the Genkit Go SDK. An agent skill from firebase for Claude Code, Codex, Gemini CLI and more. Verified on Agent Skillmark.",
       "category": "Developer",
       "author": "firebase",
       "license": "See original repository",
       "sourceUrl": "https://github.com/firebase/agent-skills",
+      "unavailableUpstream": true,
       "tags": [
         "firebase",
         "developing-genkit-go",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "developing-genkit-js",
-      "description": "Build AI-powered apps with Firebase Genkit in Node.js",
+      "name": "skill-firebase-developing-genkit-js",
+      "description": "Build AI-powered apps with Firebase Genkit in Node.js. An agent skill from firebase.",
       "category": "Developer",
       "author": "firebase",
       "license": "See original repository",
       "sourceUrl": "https://github.com/firebase/agent-skills",
+      "unavailableUpstream": true,
       "tags": [
         "firebase",
         "developing-genkit-js",
         "agent-skill",
         "voltagent"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "firebase-ai-logic-basics",
-      "description": "Call Gemini models from web and mobile apps via Firebase AI Logic",
+      "name": "skill-firebase-firebase-ai-logic-basics",
+      "description": "Call Gemini models from web and mobile apps via Firebase AI Logic. An agent skill from firebase. Install with one command or open the original source.",
       "category": "Developer",
       "author": "firebase",
       "license": "See original repository",
@@ -1973,8 +1973,8 @@
       ]
     },
     {
-      "name": "firebase-app-hosting-basics",
-      "description": "Deploy and manage full-stack web apps (Next.js, Angular, etc.)",
+      "name": "skill-firebase-firebase-app-hosting-basics",
+      "description": "Deploy and manage full-stack web apps (Next.js, Angular, etc.). An agent skill from firebase. Install with one command or open the original source.",
       "category": "Developer",
       "author": "firebase",
       "license": "See original repository",
@@ -1988,8 +1988,8 @@
       ]
     },
     {
-      "name": "firebase-auth-basics",
-      "description": "Set up Firebase Authentication with sign-in providers",
+      "name": "skill-firebase-firebase-auth-basics",
+      "description": "Set up Firebase Authentication with sign-in providers. An agent skill from firebase. Install with one command or open the original source.",
       "category": "Developer",
       "author": "firebase",
       "license": "See original repository",
@@ -2003,8 +2003,8 @@
       ]
     },
     {
-      "name": "firebase-basics",
-      "description": "Handle Firebase CLI install, auth, and day-to-day workflow",
+      "name": "skill-firebase-firebase-basics",
+      "description": "Handle Firebase CLI install, auth, and day-to-day workflow. An agent skill from firebase. Install with one command or open the original source.",
       "category": "Developer",
       "author": "firebase",
       "license": "See original repository",
@@ -2018,8 +2018,8 @@
       ]
     },
     {
-      "name": "firebase-firestore-standard",
-      "description": "Complete guide for Cloud Firestore Standard Edition",
+      "name": "skill-firebase-firebase-firestore-standard",
+      "description": "Complete guide for Cloud Firestore Standard Edition. An agent skill from firebase. Install with one command or open the original source.",
       "category": "Developer",
       "author": "firebase",
       "license": "See original repository",
@@ -2033,8 +2033,8 @@
       ]
     },
     {
-      "name": "firebase-hosting-basics",
-      "description": "Deploy static sites, SPAs, and microservices to Firebase Hosting",
+      "name": "skill-firebase-firebase-hosting-basics",
+      "description": "Deploy static sites, SPAs, and microservices to Firebase Hosting. An agent skill from firebase. Install with one command or open the original source.",
       "category": "Developer",
       "author": "firebase",
       "license": "See original repository",
@@ -2048,8 +2048,8 @@
       ]
     },
     {
-      "name": "firebase-security-rules-auditor",
-      "description": "Audit Firestore security rules and flag risky patterns",
+      "name": "skill-firebase-firebase-security-rules-auditor",
+      "description": "Audit Firestore security rules and flag risky patterns. An agent skill from firebase. Install with one command or open the original source.",
       "category": "Developer",
       "author": "firebase",
       "license": "See original repository",
@@ -2063,7 +2063,7 @@
       ]
     },
     {
-      "name": "gsap-core",
+      "name": "skill-greensock-gsap-core",
       "description": "Core API with gsap.to(), from(), fromTo(), easing, duration, stagger, and defaults",
       "category": "Design",
       "author": "greensock",
@@ -2078,7 +2078,7 @@
       ]
     },
     {
-      "name": "gsap-timeline",
+      "name": "skill-greensock-gsap-timeline",
       "description": "Timelines with sequencing, position parameter, labels, nesting, and playback control",
       "category": "Design",
       "author": "greensock",
@@ -2093,7 +2093,7 @@
       ]
     },
     {
-      "name": "gsap-scrolltrigger",
+      "name": "skill-greensock-gsap-scrolltrigger",
       "description": "ScrollTrigger for scroll-linked animations, pinning, scrub, and refresh handling",
       "category": "Design",
       "author": "greensock",
@@ -2108,7 +2108,7 @@
       ]
     },
     {
-      "name": "gsap-plugins",
+      "name": "skill-greensock-gsap-plugins",
       "description": "Plugins including ScrollToPlugin, Flip, Draggable, SplitText, SVG, and physics",
       "category": "Design",
       "author": "greensock",
@@ -2123,7 +2123,7 @@
       ]
     },
     {
-      "name": "gsap-utils",
+      "name": "skill-greensock-gsap-utils",
       "description": "Utility functions like clamp, mapRange, interpolate, snap, selector, and wrap",
       "category": "Design",
       "author": "greensock",
@@ -2138,8 +2138,8 @@
       ]
     },
     {
-      "name": "gsap-react",
-      "description": "React integration with useGSAP hook, refs, gsap.context(), cleanup, and SSR",
+      "name": "skill-greensock-gsap-react",
+      "description": "React integration with useGSAP hook, refs, gsap.context(), cleanup, and SSR. An agent skill from greensock. Install with one command or open the original source.",
       "category": "Design",
       "author": "greensock",
       "license": "See original repository",
@@ -2153,7 +2153,7 @@
       ]
     },
     {
-      "name": "gsap-performance",
+      "name": "skill-greensock-gsap-performance",
       "description": "Performance tips for transforms, will-change, batching, and ScrollTrigger optimization",
       "category": "Design",
       "author": "greensock",
@@ -2168,7 +2168,7 @@
       ]
     },
     {
-      "name": "gsap-frameworks",
+      "name": "skill-greensock-gsap-frameworks",
       "description": "Vue, Svelte, and other frameworks with lifecycle, scoping, and cleanup patterns",
       "category": "Design",
       "author": "greensock",
@@ -2183,7 +2183,7 @@
       ]
     },
     {
-      "name": "hallmark",
+      "name": "skill-nutlope-hallmark",
       "description": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex. Enforces design quality standards that prevent generic AI-generated UI patterns.",
       "category": "Design",
       "author": "Nutlope",
@@ -2199,7 +2199,7 @@
       ]
     },
     {
-      "name": "unslop",
+      "name": "skill-heydamir-unslop",
       "description": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface. Design refinement and anti-slop skill for improving AI-generated interfaces.",
       "category": "Design",
       "author": "heydamir",
@@ -2215,7 +2215,7 @@
       ]
     },
     {
-      "name": "using-agent-skills",
+      "name": "skill-addyosmani-using-agent-skills",
       "description": "Maps incoming work to the right skill workflow and defines shared operating rules. Use when starting a session or deciding which skill applies.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2230,7 +2230,7 @@
       ]
     },
     {
-      "name": "interview-me",
+      "name": "skill-addyosmani-interview-me",
       "description": "One-question-at-a-time interview that extracts what the user actually wants instead of what they think they should want, until ~95% confidence.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2245,7 +2245,7 @@
       ]
     },
     {
-      "name": "idea-refine",
+      "name": "skill-addyosmani-idea-refine",
       "description": "Structured divergent/convergent thinking to turn vague ideas into concrete proposals.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2260,7 +2260,7 @@
       ]
     },
     {
-      "name": "constraint-driven-development",
+      "name": "skill-addyosmani-constraint-driven-development",
       "description": "Interviews for a quality bar with sane default thresholds, writes CONSTRAINTS.md, places each check by cost, and catches agents silencing checks.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2275,7 +2275,7 @@
       ]
     },
     {
-      "name": "planning-and-task-breakdown",
+      "name": "skill-addyosmani-planning-and-task-breakdown",
       "description": "Decompose specs into small, verifiable tasks with acceptance criteria and dependency ordering.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2290,7 +2290,7 @@
       ]
     },
     {
-      "name": "incremental-implementation",
+      "name": "skill-addyosmani-incremental-implementation",
       "description": "Thin vertical slices - implement, test, verify, commit. Feature flags, safe defaults, rollback-friendly changes.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2305,7 +2305,7 @@
       ]
     },
     {
-      "name": "context-engineering",
+      "name": "skill-addyosmani-context-engineering",
       "description": "Feed agents the right information at the right time - rules files, context packing, MCP integrations.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2320,7 +2320,7 @@
       ]
     },
     {
-      "name": "source-driven-development",
+      "name": "skill-addyosmani-source-driven-development",
       "description": "Ground every framework decision in official documentation - verify, cite sources, flag what's unverified.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2335,7 +2335,7 @@
       ]
     },
     {
-      "name": "doubt-driven-development",
+      "name": "skill-addyosmani-doubt-driven-development",
       "description": "Adversarial fresh-context review of every non-trivial decision in-flight - CLAIM → EXTRACT → DOUBT → RECONCILE → STOP.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2350,7 +2350,7 @@
       ]
     },
     {
-      "name": "api-and-interface-design",
+      "name": "skill-addyosmani-api-and-interface-design",
       "description": "Contract-first design, Hyrum's Law, One-Version Rule, error semantics, boundary validation.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2365,7 +2365,7 @@
       ]
     },
     {
-      "name": "browser-testing-with-devtools",
+      "name": "skill-addyosmani-browser-testing-with-devtools",
       "description": "Chrome DevTools MCP for live runtime data - DOM inspection, console logs, network traces, performance profiling.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2380,7 +2380,7 @@
       ]
     },
     {
-      "name": "code-simplification",
+      "name": "skill-addyosmani-code-simplification",
       "description": "Chesterton's Fence, Rule of 500, reduce complexity while preserving exact behavior.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2395,7 +2395,7 @@
       ]
     },
     {
-      "name": "git-workflow-and-versioning",
+      "name": "skill-addyosmani-git-workflow-and-versioning",
       "description": "Trunk-based development, atomic commits, change sizing (~100 lines), the commit-as-save-point pattern.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2410,7 +2410,7 @@
       ]
     },
     {
-      "name": "ci-cd-and-automation",
+      "name": "skill-addyosmani-ci-cd-and-automation",
       "description": "Shift Left, Faster is Safer, feature flags, quality gate pipelines, failure feedback loops.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2425,7 +2425,7 @@
       ]
     },
     {
-      "name": "deprecation-and-migration",
+      "name": "skill-addyosmani-deprecation-and-migration",
       "description": "Code-as-liability mindset, compulsory vs advisory deprecation, migration patterns, zombie code removal.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2440,7 +2440,7 @@
       ]
     },
     {
-      "name": "grill-me",
+      "name": "skill-mattpocock-grill-me",
       "description": "Get relentlessly interviewed about a plan or design until every branch of the design tree is resolved.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2455,7 +2455,7 @@
       ]
     },
     {
-      "name": "grilling",
+      "name": "skill-mattpocock-grilling",
       "description": "Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2470,7 +2470,7 @@
       ]
     },
     {
-      "name": "improve-codebase-architecture",
+      "name": "skill-mattpocock-improve-codebase-architecture",
       "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2485,8 +2485,8 @@
       ]
     },
     {
-      "name": "triage",
-      "description": "Move issues through a state machine of triage roles.",
+      "name": "skill-mattpocock-triage",
+      "description": "Move issues through a state machine of triage roles. An agent skill from mattpocock. Install with one command or open the original source.",
       "category": "Developer",
       "author": "mattpocock",
       "license": "MIT",
@@ -2500,7 +2500,7 @@
       ]
     },
     {
-      "name": "to-tickets",
+      "name": "skill-mattpocock-to-tickets",
       "description": "Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2515,7 +2515,7 @@
       ]
     },
     {
-      "name": "implement-spec",
+      "name": "skill-mattpocock-implement-spec",
       "description": "Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2530,7 +2530,7 @@
       ]
     },
     {
-      "name": "wayfinder",
+      "name": "skill-mattpocock-wayfinder",
       "description": "Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2545,7 +2545,7 @@
       ]
     },
     {
-      "name": "retro",
+      "name": "skill-mattpocock-retro",
       "description": "Suggest improvements to the coding agent's environment after a session, most severe first.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2560,7 +2560,7 @@
       ]
     },
     {
-      "name": "prototype",
+      "name": "skill-mattpocock-prototype",
       "description": "Build a throwaway prototype to answer a design question, either a single shareable HTML file or several UI variations.",
       "category": "Design",
       "author": "mattpocock",
@@ -2575,7 +2575,7 @@
       ]
     },
     {
-      "name": "domain-modeling",
+      "name": "skill-mattpocock-domain-modeling",
       "description": "Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2590,7 +2590,7 @@
       ]
     },
     {
-      "name": "codebase-design",
+      "name": "skill-mattpocock-codebase-design",
       "description": "Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2605,7 +2605,7 @@
       ]
     },
     {
-      "name": "pr",
+      "name": "skill-mattpocock-pr",
       "description": "The shape a pull request body should take: a summary, before/after evidence, and a merge-danger call.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2620,7 +2620,7 @@
       ]
     },
     {
-      "name": "wizard",
+      "name": "skill-mattpocock-wizard",
       "description": "Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning, credentials, dashboards.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2635,7 +2635,7 @@
       ]
     },
     {
-      "name": "handoff",
+      "name": "skill-mattpocock-handoff",
       "description": "Compact the current conversation into a handoff document so another agent can continue the work.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2650,7 +2650,7 @@
       ]
     },
     {
-      "name": "teach",
+      "name": "skill-mattpocock-teach",
       "description": "Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.",
       "category": "Learn",
       "author": "mattpocock",
@@ -2665,7 +2665,7 @@
       ]
     },
     {
-      "name": "writing-for-agents",
+      "name": "skill-mattpocock-writing-for-agents",
       "description": "Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.",
       "category": "Developer",
       "author": "mattpocock",
@@ -2680,7 +2680,7 @@
       ]
     },
     {
-      "name": "motion-design",
+      "name": "skill-LottieFiles-motion-design",
       "description": "Universal motion design principles for AI agents. Philosophy-first, implementation-agnostic. Teaches agents to think like motion directors — timing, easing, choreography, and emotional intent before writing animation code.",
       "category": "Design",
       "author": "LottieFiles",
@@ -2695,7 +2695,7 @@
       ]
     },
     {
-      "name": "video-to-superprompt",
+      "name": "skill-MengTo-video-to-superprompt",
       "description": "Turns a screen recording of a design, landing page, or animation into a super detailed prompt that an AI model can use to one-shot HTML.",
       "category": "Design",
       "author": "MengTo",
@@ -2710,7 +2710,7 @@
       ]
     },
     {
-      "name": "html-to-interaction-prompts",
+      "name": "skill-MengTo-html-to-interaction-prompts",
       "description": "Turns an existing HTML page into reusable prompts for one section, one animation, one button, one hover state.",
       "category": "Design",
       "author": "MengTo",
@@ -2725,7 +2725,7 @@
       ]
     },
     {
-      "name": "docx",
+      "name": "skill-docx",
       "description": "Official Anthropic document skill for creating and editing Word documents — tracked changes, comments, formatting preservation and text extraction.",
       "category": "AI",
       "author": "anthropics",
@@ -2739,7 +2739,7 @@
       ]
     },
     {
-      "name": "pdf",
+      "name": "skill-pdf",
       "description": "Official Anthropic PDF skill: text and table extraction, creating new PDFs, merging and splitting documents, and handling forms.",
       "category": "AI",
       "author": "anthropics",
@@ -2753,7 +2753,7 @@
       ]
     },
     {
-      "name": "skill-creator",
+      "name": "skill-skill-creator",
       "description": "Official Anthropic skill for writing and measuring your own agent skills — use it whenever you create a skill to check it is genuinely effective.",
       "category": "AI",
       "author": "anthropics",
@@ -2767,7 +2767,7 @@
       ]
     },
     {
-      "name": "mcp-builder",
+      "name": "skill-mcp-builder",
       "description": "Official Anthropic skill for building high-quality MCP servers — the authoritative guide for tool design, schemas and server conventions.",
       "category": "AI",
       "author": "anthropics",
@@ -2782,7 +2782,7 @@
       ]
     },
     {
-      "name": "interaction-design",
+      "name": "skill-interaction-design",
       "description": "Design and implement microinteractions, motion design, transitions and feedback patterns that make interfaces feel alive and responsive to the user.",
       "category": "Design",
       "author": "wshobson",
@@ -2796,7 +2796,7 @@
       ]
     },
     {
-      "name": "frontend-ui-engineering",
+      "name": "skill-frontend-ui-engineering",
       "description": "Frontend UI engineering guidance from Addy Osmani: component architecture, responsive design, accessibility and maintainable implementation patterns behind a polished interface.",
       "category": "Developer",
       "author": "addyosmani",
@@ -2811,21 +2811,21 @@
       ]
     },
     {
-      "name": "gpt-tasteskill",
+      "name": "skill-gpt-tasteskill",
       "description": "High-agency UX/UI skill with strict constraints on layout variance, typography and GSAP motion engineering — built to push AI output away from template looks.",
       "category": "Design",
       "author": "Leonxlnx",
       "license": "See skill",
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill",
+      "unavailableUpstream": true,
       "tags": [
         "layout-variance",
         "typography",
         "motion"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "bencium-innovative-ux-designer",
+      "name": "skill-bencium",
       "description": "Distinctive, production-grade frontend interface skill: builds web components, pages and applications with creative, polished code that avoids generic AI aesthetics.",
       "category": "Design",
       "author": "bencium",
@@ -2840,7 +2840,7 @@
       ]
     },
     {
-      "name": "better-ui",
+      "name": "skill-better-ui",
       "description": "Design-engineering principles for making interfaces feel polished — micro-interactions, hover states, shadows, borders, stagger and optical alignment. Triggers on any visual detail work.",
       "category": "Design",
       "author": "jakubkrehel",
@@ -2854,7 +2854,7 @@
       ]
     },
     {
-      "name": "design-lab",
+      "name": "skill-design-lab",
       "description": "Interactive design exploration workflow: conducts short design interviews, generates variants, and refines a UI through structured feedback loops instead of one-shot guesses.",
       "category": "Design",
       "author": "0xdesign",
@@ -2869,7 +2869,7 @@
       ]
     },
     {
-      "name": "interface-design",
+      "name": "skill-interface-design",
       "description": "Specialized interface design skill for dashboards, admin panels and SaaS apps — focused on craft and consistency rather than decoration.",
       "category": "Design",
       "author": "Dammyjay93",
@@ -2884,21 +2884,21 @@
       ]
     },
     {
-      "name": "12-principles-of-animation",
+      "name": "skill-12-principles",
       "description": "Applies Disney's 12 animation principles to web interfaces so motion feels natural, organic and human instead of mechanical.",
       "category": "Design",
       "author": "raphaelsalaja",
       "license": "See skill",
       "sourceUrl": "https://github.com/raphaelsalaja/skill",
+      "unavailableUpstream": true,
       "tags": [
         "motion",
         "animation",
         "principles"
-      ],
-      "unavailableUpstream": true
+      ]
     },
     {
-      "name": "improve-animations",
+      "name": "skill-improve-animations",
       "description": "Senior motion-advisor skill: surveys a codebase's animation code, then produces a prioritized audit and self-contained implementation plans. Read-only on source.",
       "category": "Design",
       "author": "emilkowalski",
@@ -2913,7 +2913,7 @@
       ]
     },
     {
-      "name": "improve-react",
+      "name": "skill-improve-react",
       "description": "Surveys a React codebase and produces prioritized audits and self-contained implementation plans, grounded in React Doctor-style findings — without modifying source.",
       "category": "Developer",
       "author": "millionco",
@@ -2928,7 +2928,7 @@
       ]
     },
     {
-      "name": "improve",
+      "name": "skill-improve",
       "description": "Senior-advisor skill from the shadcn team: surveys any codebase and produces prioritized, self-contained implementation plans for other agents to execute. Strictly read-only.",
       "category": "Developer",
       "author": "shadcn",
@@ -2943,7 +2943,7 @@
       ]
     },
     {
-      "name": "improve-ui",
+      "name": "skill-improve-ui",
       "description": "Audits an existing product surface against its own design evidence, identifies verified UI problems, and writes self-contained implementation plans without touching product source.",
       "category": "Design",
       "author": "ibelick",
@@ -2958,7 +2958,7 @@
       ]
     },
     {
-      "name": "ui-skills-root",
+      "name": "skill-ui-skills-root",
       "description": "Root routing skill for the UI Skills catalog: routes any UI request by topic, stack and intent to the smallest useful set of UI skills.",
       "category": "Design",
       "author": "ibelick",
@@ -2972,7 +2972,7 @@
       ]
     },
     {
-      "name": "impeccable",
+      "name": "skill-impeccable",
       "description": "Flagship anti-generic design skill by Paul Bakaus. Enforces strict aesthetic guardrails — audits 62 AI UI anti-patterns, normalizes spacing/radii, and polishes until the AI tells are gone.",
       "category": "Design",
       "author": "pbakaus",
@@ -2987,7 +2987,7 @@
       ]
     },
     {
-      "name": "frontend-design",
+      "name": "skill-frontend-design",
       "description": "Official Anthropic skill for distinctive, production-grade frontend interfaces. Creates polished code and UI design that deliberately avoids generic AI aesthetics.",
       "category": "Design",
       "author": "anthropics",
@@ -3002,7 +3002,7 @@
       ]
     },
     {
-      "name": "ui-ux-pro-max",
+      "name": "skill-ui-ux-pro-max",
       "description": "Comprehensive UI/UX design intelligence: 50+ styles, 97 palettes and 9 technology stacks for building professional interfaces that hold together as a system.",
       "category": "Design",
       "author": "nextlevelbuilder",
@@ -3014,6 +3014,54 @@
         "ux",
         "design-system",
         "palettes"
+      ]
+    },
+    {
+      "name": "skill-tt-a1i-archify",
+      "description": "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. Accepts requirements or Mermaid and traces repository evidence for code-backed diagrams. Use when visualizing systems, API calls, pipelines, schemas, histories, timings, or everyday steps and relationships.",
+      "category": "Developer",
+      "author": "tt-a1i",
+      "license": "Apache 2.0",
+      "sourceUrl": "https://github.com/tt-a1i/archify",
+      "installCommand": "npx skills add tt-a1i/archify --skill archify",
+      "tags": [
+        "tt-a1i",
+        "archify",
+        "agent-skill",
+        "diagrams",
+        "architecture"
+      ]
+    },
+    {
+      "name": "skill-mvanhorn-last30days",
+      "description": "Research the last 30 days across social platforms including Reddit, X, YouTube, TikTok, Hacker News and other sources. The skill doctor diagnoses broken sources and ensures reliable research output.",
+      "category": "Research",
+      "author": "mvanhorn",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mvanhorn/last30days-skill",
+      "installCommand": "npx skills add mvanhorn/last30days-skill --skill last30days",
+      "tags": [
+        "mvanhorn",
+        "last30days",
+        "agent-skill",
+        "research",
+        "social"
+      ]
+    },
+    {
+      "name": "skill-tt-a1i-archify-pr",
+      "description": "Explain git branch changes, diffs, and GitHub pull requests or GitLab merge requests with visual architecture, workflow, sequence, ERD, or lifecycle walkthroughs. Builds and attaches dual-theme story or static diagrams when the user agrees or explicitly asks. Requires the companion archify core skill.",
+      "category": "Developer",
+      "author": "tt-a1i",
+      "license": "Apache 2.0",
+      "sourceUrl": "https://github.com/tt-a1i/archify",
+      "installCommand": "npx skills add tt-a1i/archify --skill archify-pr",
+      "tags": [
+        "tt-a1i",
+        "archify",
+        "archify-pr",
+        "agent-skill",
+        "diagrams"
       ]
     }
   ]

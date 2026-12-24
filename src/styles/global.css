@@ -107,7 +107,11 @@ h1, h2, h3, .display {
   overflow: hidden;
 }
 
-body > header,
+body > header {
+  position: relative;
+  z-index: 40;
+}
+
 body > main,
 body > footer {
   position: relative;
@@ -201,6 +205,56 @@ body > footer {
 .spotlight-card {
   position: relative;
   overflow: hidden;
+  --tilt-rx: 0deg;
+  --tilt-ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  transform: perspective(1000px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry));
+  transform-style: preserve-3d;
+  transition:
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.spotlight-card.is-tilting {
+  transition:
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  z-index: 2;
+  background:
+    radial-gradient(circle 95px at var(--gx) var(--gy),
+      rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04) 52%,
+      rgba(255, 255, 255, 0) 84%),
+    radial-gradient(circle 200px at var(--gx) var(--gy),
+      rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.03) 58%,
+      rgba(245, 158, 11, 0) 78%),
+    radial-gradient(circle 55px at calc(var(--gx) + 14px) calc(var(--gy) - 17px),
+      rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 74%);
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-card.is-hover .card-glare {
+  opacity: 0.32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card {
+    transform: none !important;
+  }
+  .card-glare {
+    display: none;
+  }
 }
 
 .spotlight-card::before {
