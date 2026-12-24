@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, "dist");
 const PORT = Number(process.env.PORT || 4321);
+// The build's pages and assets are addressed under this path (astro.config base).
+const BASE = "/ai-agents-skillmark";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -37,6 +39,13 @@ const server = http.createServer((req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
     let pathname = decodeURIComponent(url.pathname);
+
+    if (pathname === "/") {
+      return send(res, 302, "", { Location: `${BASE}/` });
+    }
+    if (pathname === BASE || pathname.startsWith(`${BASE}/`)) {
+      pathname = pathname.slice(BASE.length) || "/";
+    }
 
     // Directory → index.html
     if (pathname.endsWith("/")) pathname += "index.html";

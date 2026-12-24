@@ -30,7 +30,7 @@ export async function GET(context) {
     "standard `npx skills` CLI.",
     "",
     "A complete catalog of every resource — skills, repos, MCP servers, prompts,",
-    "tools and guides — is available at [llms-full.txt](/llms-full.txt).",
+    `tools and guides — is available at [llms-full.txt](${url("/llms-full.txt")}).`,
     "",
     "## Skillmark Core (original workflow skills)",
     "",

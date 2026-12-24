@@ -9,6 +9,7 @@ import {
   formatStars,
   typeLabel,
   verificationLabel,
+  toYamlString,
 } from "../lib/utils";
 import { resources } from "../data/resources";
 import type { Resource } from "../data/resources";
@@ -33,6 +34,9 @@ const routeMap: Record<string, string> = {
   guide: `${import.meta.env.BASE_URL}/guides/${r.slug}`,
   tool: r.sourceUrl,
 };
+
+// routeMap entries already start with the base path.
+const badgeMarkdown = `[![Verified on Agent Skillmark](https://img.shields.io/badge/verified-Agent%20Skillmark-d57455?style=flat-square)](https://pranav6862.github.io${routeMap[r.type]})`;
 
 // Listing route for the breadcrumb's parent link (e.g. "Skills" → /skills).
 // Previously derived via split/slice which collapsed to the site root and
@@ -103,6 +107,18 @@ const licenseHref = licenseUrl(r.sourceUrl);
       )}
       <BookmarkButton client:visible slug={r.slug} title={r.title} />
     </div>
+
+    {r.unavailableUpstream && (
+      <section class="mt-8 rounded-lg border border-line bg-surface p-5" id="install">
+        <div class="mono-label mb-3">Installation unavailable</div>
+        <p class="text-sm text-muted">
+          The source repository doesn't publish a skill named{" "}
+          <code class="install-inline-code">{r.unavailableUpstream.name}</code>, so there is
+          no install command to copy (checked {r.unavailableUpstream.checked}). The original
+          source may point to a replacement.
+        </p>
+      </section>
+    )}
 
     <!-- Install section: CLI one-liner + manual setup, our own pattern -->
     {r.installCommand && (
@@ -233,8 +249,9 @@ const licenseHref = licenseUrl(r.sourceUrl);
         <div class="space-y-3 text-sm leading-relaxed text-muted">
           <p>
             This is a <strong class="text-text">{typeLabel(r.type)}</strong> in the
-            <strong class="text-text"> {r.category}</strong> category
-            {r.subcategory ? `, specifically focused on <strong class="text-text">${r.subcategory}</strong>` : ""}.
+            <strong class="text-text"> {r.category}</strong> category{r.subcategory && (
+              <>, specifically focused on <strong class="text-text">{r.subcategory}</strong></>
+            )}.
             It is maintained by <strong class="text-text">{r.author}</strong> and is
             {r.verification === "official" ? "an official resource" : r.verification === "verified" ? "source-verified" : r.verification === "tested" ? "tested and working" : "community-recommended"} on Agent Skillmark.
           </p>
@@ -274,35 +291,34 @@ const licenseHref = licenseUrl(r.sourceUrl);
             {isSkill ? "Skill definition" : r.type === "prompt" ? "Prompt template" : "Resource content"}
           </span>
         </div>
-        <div class="copy-all-sticky">
-          <button
-            type="button"
-            class="copy-all-btn"
-            data-copy-all={r.workbench.body}
-            aria-label="Copy all content"
-          >
-            Copy all
-          </button>
-        </div>
         {(() => {
       const rendered = marked.parse(r.workbench.body);
       const codeBlocks = rendered.match(/<pre>[\s\S]*?<\/pre>/g) || [];
       let html = rendered;
       for (const block of codeBlocks) {
         const code = block.replace(/^<pre>/, "").replace(/<\/pre>$/, "");
-        const escaped = code
-          .replace(/&/g, "&amp;")
-          .replace(/"/g, "&quot;");
+        // A replacer function keeps "$" sequences in the code literal.
         html = html.replace(
           block,
-          `<div class="code-block-wrap"><button type="button" class="code-block-copy" data-copy-code="${escaped}" aria-label="Copy code">Copy</button><pre class="code-block-pre">${code}</pre></div>`
+          () => `<div class="code-block-wrap"><button type="button" class="code-block-copy" data-copy-code aria-label="Copy code">Copy</button><pre class="code-block-pre">${code}</pre></div>`
         );
       }
       return (
         <div
           class="mt-5 rounded-2xl border border-line bg-surface p-5 sm:p-6 skill-body-static prose-skillmark"
-          set:html={html}
-        />
+        >
+          <div class="sticky top-20 z-20 -mb-8 flex justify-end pointer-events-none">
+            <button
+              type="button"
+              class="copy-all-btn pointer-events-auto backdrop-blur-md active:scale-[0.97]"
+              data-copy-all={r.workbench.body}
+              aria-label="Copy all content"
+            >
+              Copy all
+            </button>
+          </div>
+          <div set:html={html} />
+        </div>
       );
     })()}
       </section>
@@ -382,8 +398,8 @@ const licenseHref = licenseUrl(r.sourceUrl);
         </p>
         <div class="mt-4 overflow-x-auto">
           <pre class="install-code"><code>---
-name: {r.title}
-description: {r.description}
+name: {r.slug}
+description: {toYamlString(r.description)}
 license: {r.license || "not specified"}
 compatibility:
 {r.compatibility.map((c) => `  - ${c}`).join("\n")}
@@ -406,12 +422,12 @@ compatibility:
           <button
             type="button"
             class="install-copy"
-            data-copy-install={`[![Verified on Agent Skillmark](https://img.shields.io/badge/verified-Agent%20Skillmark-d57455?style=flat-square)](https://pranav6862.github.io/ai-agents-skillmark${routeMap[r.type]})`}
+            data-copy-install={badgeMarkdown}
             aria-label="Copy badge snippet"
           >
             Copy
           </button>
-          <pre class="install-code"><code>{`[![Verified on Agent Skillmark](https://img.shields.io/badge/verified-Agent%20Skillmark-d57455?style=flat-square)](https://pranav6862.github.io/ai-agents-skillmark${routeMap[r.type]})`}</code></pre>
+          <pre class="install-code"><code>{badgeMarkdown}</code></pre>
         </div>
       </section>
     )}
@@ -502,7 +518,6 @@ compatibility:
     (function () {
       var tabs = document.querySelectorAll("[data-install-tab]");
       var panels = document.querySelectorAll("[data-install-panel]");
-      if (!tabs.length) return;
 
       function activate(target) {
         tabs.forEach(function (t) {
@@ -517,60 +532,58 @@ compatibility:
         t.addEventListener("click", function () { activate(t); });
       });
 
-      var copyBtn = document.querySelector("[data-copy-install]");
-      if (copyBtn) {
-        function fallbackCopy(text, done) {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand("copy"); } catch (e) {}
-          ta.remove();
-          done && done();
-        }
-        copyBtn.addEventListener("click", function () {
-          var cmd = copyBtn.getAttribute("data-copy-install") || "";
-          if (!cmd) return;
+      function fallbackCopy(text: string, done?: () => void) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        done?.();
+      }
+
+      function bindCopy(
+        selector: string,
+        getText: (btn: HTMLElement) => string | null | undefined,
+        doneClass?: string
+      ) {
+        document.querySelectorAll<HTMLElement>(selector).forEach(function (btn) {
+          var label = btn.textContent;
+          var timer = 0;
           var done = function () {
-            var orig = copyBtn.textContent;
-            copyBtn.textContent = "Copied ✓";
-            setTimeout(function () { copyBtn.textContent = orig; }, 1500);
+            btn.textContent = "Copied ✓";
+            if (doneClass) btn.classList.add(doneClass);
+            clearTimeout(timer);
+            timer = window.setTimeout(function () {
+              btn.textContent = label;
+              if (doneClass) btn.classList.remove(doneClass);
+            }, 1500);
           };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(cmd).then(done).catch(function () {
-              fallbackCopy(cmd, done);
-            });
-          } else {
-            fallbackCopy(cmd, done);
-          }
+          btn.addEventListener("click", function () {
+            var text = getText(btn);
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done).catch(function () {
+                fallbackCopy(text!, done);
+              });
+            } else {
+              fallbackCopy(text, done);
+            }
+          });
         });
       }
 
-      var copyAllBtn = document.querySelector("[data-copy-all]");
-      if (copyAllBtn) {
-        copyAllBtn.addEventListener("click", function () {
-          var text = copyAllBtn.getAttribute("data-copy-all") || "";
-          if (!text) return;
-          var done = function () {
-            var orig = copyAllBtn.textContent;
-            copyAllBtn.textContent = "Copied ✓";
-            copyAllBtn.classList.add("copy-all-btn--done");
-            setTimeout(function () {
-              copyAllBtn.textContent = orig;
-              copyAllBtn.classList.remove("copy-all-btn--done");
-            }, 1500);
-          };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(done).catch(function () {
-              fallbackCopy(text, done);
-            });
-          } else {
-            fallbackCopy(text, done);
-          }
-        });
-      }
+      bindCopy("[data-copy-install]", function (btn) {
+        return btn.getAttribute("data-copy-install");
+      });
+      bindCopy("[data-copy-all]", function (btn) {
+        return btn.getAttribute("data-copy-all");
+      }, "copy-all-btn--done");
+      bindCopy("[data-copy-code]", function (btn) {
+        return btn.parentElement?.querySelector("pre")?.textContent?.replace(/\n$/, "");
+      }, "code-block-copy--done");
 
       // Show floating Copy all button only when skill body is in viewport
       var copyAllSticky = document.querySelector(".copy-all-sticky");
@@ -586,32 +599,6 @@ compatibility:
         window.addEventListener("scroll", fadeBtn, { passive: true });
         window.addEventListener("resize", fadeBtn);
         fadeBtn();
-      }
-
-      var codeCopyBtns = document.querySelectorAll("[data-copy-code]");
-      if (codeCopyBtns.length) {
-        codeCopyBtns.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var text = btn.getAttribute("data-copy-code") || "";
-            if (!text) return;
-            var done = function () {
-              var orig = btn.textContent;
-              btn.textContent = "Copied ✓";
-              btn.classList.add("code-block-copy--done");
-              setTimeout(function () {
-                btn.textContent = orig;
-                btn.classList.remove("code-block-copy--done");
-              }, 1500);
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(text).then(done).catch(function () {
-                fallbackCopy(text, done);
-              });
-            } else {
-              fallbackCopy(text, done);
-            }
-          });
-        });
       }
     })();
   </script>
@@ -725,7 +712,7 @@ compatibility:
         tool: [
           {
             "@type": "SoftwareApplication",
-            name: "Node.js (>=18)",
+            name: "Node.js (>=22.20)",
           },
         ],
       })}

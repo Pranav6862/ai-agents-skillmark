@@ -193,8 +193,10 @@ Agent Skillmark exposes a Claude Code plugin marketplace. Add it directly:
 /plugin marketplace add Pranav6862/ai-agents-skillmark
 ```
 
-The marketplace metadata lives in `.claude-plugin/marketplace.json` and
-lists every available skill with its source repository and install path.
+The catalog in `.claude-plugin/marketplace.json` holds `skillmark-core` plus
+one plugin per source repository for the listed third-party skills, for example
+`skillmark-anthropics-skills`. Third-party content is fetched from the original
+repositories. See the [Claude Code guide](./adapters/claude/README.md).
 
 ## Licensing & attribution
 

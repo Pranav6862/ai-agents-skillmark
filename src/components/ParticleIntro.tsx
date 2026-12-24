@@ -239,6 +239,7 @@ export default function ParticleIntro() {
   const [webgl, setWebgl] = useState<"ok" | "fallback">("ok");
   const progressRef = useRef(0);
   const buttonWrapRef = useRef<HTMLDivElement>(null);
+  const buttonShownRef = useRef(false);
   const titleRef = useRef<HTMLDivElement>(null);
   const subRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -324,7 +325,8 @@ export default function ParticleIntro() {
         }
 
         // Show the button midway — don't wait for full convergence
-        if (t >= BUTTON_AT && phase === "intro") {
+        if (t >= BUTTON_AT && !buttonShownRef.current) {
+          buttonShownRef.current = true;
           setPhase("ready");
         }
 
@@ -348,11 +350,19 @@ export default function ParticleIntro() {
   }, [finish]);
 
   useEffect(() => {
-    // Remove the static SSR overlay immediately — either the canvas version
-    // is mounting (intro playing) or the intro is gated off (in-site nav)
-    // and the overlay should never have shown.
+    // Remove the static SSR overlay immediately when gated (in-site nav),
+    // or fade it out smoothly over 300ms once the canvas mounts so there is
+    // never a black-screen gap while WebGL initializes its first frame.
     const staticOverlay = document.getElementById("intro-static-overlay");
-    if (staticOverlay) staticOverlay.remove();
+    if (staticOverlay) {
+      if (gated) {
+        staticOverlay.remove();
+      } else {
+        staticOverlay.style.transition = "opacity 0.3s ease";
+        staticOverlay.style.opacity = "0";
+        window.setTimeout(() => staticOverlay.remove(), 320);
+      }
+    }
 
     if (gated) return; // not shown this entry — nothing else to do
 

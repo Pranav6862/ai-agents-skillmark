@@ -13,14 +13,25 @@
  * identical output (stable ordering, no timestamps in content).
  */
 
-import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
+import { dirname, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { githubRepo, skillName, withoutInstallPitch } from "./lib/skills.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const DATA_FILE = join(ROOT, "src", "data", "resources.json");
 const CORE_SKILLS_DIR = join(ROOT, "core", "skills");
+// Upstream folder of each third-party skill; see resolve-skill-paths.mjs.
+const { repos: SKILL_PATHS, unavailable: UNAVAILABLE } = JSON.parse(
+  readFileSync(join(ROOT, "src", "data", "skill-paths.json"), "utf8")
+);
+
+/** True while a listing still has the command that was found not to work. */
+function isUnavailable(r) {
+  return !!r.installCommand && UNAVAILABLE[r.id] === r.installCommand;
+}
 
 const SITE_URL = "https://pranav6862.github.io";
 const BASE_PATH = "/ai-agents-skillmark";
@@ -37,28 +48,33 @@ function writeJson(filePath, data) {
 
 /** Parse a GitHub URL into { owner, repo }. */
 function parseGithubUrl(url) {
-  const m = url?.match(/github\.com[/:]([^/]+)\/([^/.]+)/);
-  if (!m) return null;
-  return { owner: m[1], repo: m[2] };
+  const full = githubRepo(url);
+  if (!full) return null;
+  const [owner, repo] = full.split("/");
+  return { owner, repo };
 }
 
 /** Determine if a resource is installable via npx skills add. */
 function isInstallable(r) {
-  return r.installCommand && r.installCommand.startsWith("npx skills add");
+  return (
+    !!r.installCommand && r.installCommand.startsWith("npx skills add") && !isUnavailable(r)
+  );
 }
 
 /** Build the install command for a resource, preferring GitHub shorthand. */
 function buildInstallCommand(r) {
   const gh = parseGithubUrl(r.sourceUrl);
   if (gh) {
-    return `npx skills add ${gh.owner}/${gh.repo} --skill ${r.slug}`;
+    return `npx skills add ${gh.owner}/${gh.repo} --skill ${skillName(r)}`;
   }
   return r.installCommand;
 }
 
 /** Build the install path for a resource within the repo. */
 function installPath(r) {
-  if (r.type === "skill") return `skills/${r.slug}`;
+  if (r.type === "skill") {
+    return SKILL_PATHS[githubRepo(r.sourceUrl)]?.[skillName(r)] ?? `skills/${r.slug}`;
+  }
   if (r.type === "prompt") return `prompts/${r.slug}.md`;
   if (r.type === "repo") return `.`;
   return null;
@@ -85,9 +101,18 @@ function manifestEntry(r) {
     verification: r.verification ?? "unverified",
     added: r.added,
     updated: r.updated ?? r.added,
-    url: `${SITE_URL}${BASE_PATH}/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`,
+    // Tools have no page on this site; point at their source instead.
+    url:
+      r.type === "tool"
+        ? r.sourceUrl
+        : `${SITE_URL}${BASE_PATH}/${r.type === "skill" ? "skills" : r.type === "prompt" ? "prompts" : r.type === "repo" ? "repos" : r.type === "mcp" ? "mcp" : "guides"}/${r.slug}`,
     installable,
   };
+
+  if (isUnavailable(r)) {
+    entry.unavailableUpstream = true;
+    entry.description = withoutInstallPitch(r.description);
+  }
 
   if (installable) {
     entry.installCommand = buildInstallCommand(r);
@@ -154,6 +179,77 @@ function readCoreSkills() {
   return skills;
 }
 
+const CORE_DESCRIPTION =
+  "Skillmark Core — original workflow skills for the full development lifecycle.";
+
+/** Core skills as a single plugin served from this repository. */
+function claudeCorePlugins(coreSkills) {
+  if (coreSkills.length === 0) return [];
+  return [
+    {
+      name: "skillmark-core",
+      description: CORE_DESCRIPTION,
+      source: "./core/skills",
+      strict: false,
+      skills: coreSkills.map((s) => `./${s.slug}`),
+    },
+  ];
+}
+
+/**
+ * One plugin per source folder. Claude Code also loads everything in a
+ * plugin's own skills/, agents/, hooks/ … folders, so each plugin root is the
+ * folder that directly holds the skills: only the listed ones are installed.
+ */
+function claudeThirdPartyPlugins(skills) {
+  const repos = new Map();
+  const unresolved = [];
+  for (const r of skills) {
+    const repo = githubRepo(r.sourceUrl);
+    const dir = SKILL_PATHS[repo]?.[skillName(r)];
+    if (!dir) {
+      unresolved.push(r.slug);
+      continue;
+    }
+    // A skill folder at the top of the repo is its own plugin root.
+    const root = dir.includes("/") ? posix.dirname(dir) : dir;
+    if (!repos.has(repo)) repos.set(repo, new Map());
+    const folders = repos.get(repo);
+    if (!folders.has(root)) folders.set(root, new Set());
+    folders.get(root).add(dir === root ? "./" : `./${posix.basename(dir)}`);
+  }
+
+  const plugins = [];
+  for (const [repo, folders] of repos) {
+    const base = `skillmark-${repo.replace("/", "-")}`;
+    const suffix = (root) =>
+      root
+        .split("/")
+        .map((part) => part.replace(/^\./, ""))
+        .filter((part) => !["skills", "plugins", "github"].includes(part))
+        .join("-");
+    // The repo's plain name goes to its main folder (or its only one).
+    const roots = [...folders.keys()];
+    const main =
+      roots.length === 1
+        ? roots[0]
+        : (roots.find((root) => !suffix(root)) ??
+          roots
+            .filter((root) => !folders.get(root).has("./"))
+            .sort((a, b) => folders.get(b).size - folders.get(a).size)[0]);
+    for (const root of roots) {
+      plugins.push({
+        name: root === main ? base : `${base}-${suffix(root)}`,
+        description: `Agent Skillmark skills from ${repo}`,
+        source: { source: "git-subdir", url: `https://github.com/${repo}.git`, path: root },
+        strict: false,
+        skills: [...folders.get(root)].sort(),
+      });
+    }
+  }
+  return { plugins, unresolved };
+}
+
 function main() {
   const data = readData();
   const resources = data.resources;
@@ -189,185 +285,105 @@ function main() {
   console.log("Generating manifest.json...");
   writeJson(join(ROOT, "manifest.json"), manifest);
 
-  // ── .claude-plugin/marketplace.json ────────────────────────────
-  // Claude Code marketplace lists plugins (groups of skills).
-  // Core skills are grouped under a single "skillmark-core" plugin.
-  // Third-party skills are grouped by their source repository.
-  const claudeThirdParty = manifestEntries.filter(
-    (e) =>
-      e.type === "skill" &&
-      e.installable &&
-      e.source &&
-      e.source.type === "github" &&
-      !e.core
+  // ── Plugin marketplaces ───────────────────────────────────────
+  const marketplaceInfo = {
+    description:
+      "Agent Skillmark — a curated, verified library of AI agent skills, prompts, and tools. Includes Skillmark Core, an original workflow skill collection.",
+    version: "1.0.0",
+    homepage: `${SITE_URL}${BASE_PATH}/`,
+  };
+
+  // .claude-plugin/marketplace.json: Core plus one plugin per source folder.
+  const thirdParty = manifestEntries.filter(
+    (e) => e.type === "skill" && e.installable && e.source?.type === "github" && !e.core
   );
+  const { plugins: thirdPartyPlugins, unresolved } = claudeThirdPartyPlugins(
+    resources.filter((r) => thirdParty.some((e) => e.id === r.id))
+  );
+  const claudePlugins = [...claudeCorePlugins(coreSkills), ...thirdPartyPlugins];
+  const claudeSkillCount = claudePlugins.reduce((n, p) => n + p.skills.length, 0);
 
-  const claudeCore = coreSkills;
-
-  const claudeSkills = [...claudeThirdParty, ...claudeCore];
-
-  // Group third-party skills by source repo, core skills as one plugin
-  const claudeByRepo = {};
-  for (const s of claudeThirdParty) {
-    const key = `${s.source.owner}/${s.source.repo}`;
-    if (!claudeByRepo[key]) {
-      claudeByRepo[key] = { repo: key, skills: [] };
-    }
-    claudeByRepo[key].skills.push({
-      name: s.slug,
-      description: s.description,
-      source: {
-        type: "github",
-        repo: key,
-        path: `skills/${s.slug}`,
-      },
-    });
-  }
-
-  const claudePlugins = Object.values(claudeByRepo).map((group) => ({
-    name: `skillmark-${group.repo.replace(/[/]/g, "-")}`,
-    description: `Agent Skillmark skills from ${group.repo}`,
-    source: {
-      type: "git-subdir",
-      url: `https://github.com/${group.repo}`,
-      path: "skills",
-    },
-    skills: group.skills,
-  }));
-
-  // Core skills as a single plugin pointing to core/skills/
-  if (claudeCore.length > 0) {
-    claudePlugins.unshift({
-      name: "skillmark-core",
-      description: "Skillmark Core — original workflow skills for the full development lifecycle.",
-      source: {
-        type: "git-subdir",
-        url: REPO_URL,
-        path: "core/skills",
-      },
-      skills: claudeCore.map((s) => ({
-        name: s.slug,
-        description: s.description,
-        source: {
-          type: "github",
-          repo: "Pranav6862/ai-agents-skillmark",
-          path: `core/skills/${s.slug}`,
-        },
-      })),
-    });
-  }
-
-  const claudeMarketplace = {
+  console.log("\nGenerating .claude-plugin/marketplace.json...");
+  writeJson(join(ROOT, ".claude-plugin", "marketplace.json"), {
     name: "agent-skillmark",
     owner: {
       name: "Pranav",
       email: "151757959+Pranav6862@users.noreply.github.com",
       url: "https://github.com/Pranav6862",
     },
-    metadata: {
-      description:
-        "Agent Skillmark — a curated, verified library of AI agent skills, prompts, and tools. Includes Skillmark Core, an original workflow skill collection.",
-      version: "1.0.0",
-      homepage: `${SITE_URL}${BASE_PATH}/`,
-      pluginCount: claudePlugins.length,
-      skillCount: claudeSkills.length,
-    },
+    metadata: { ...marketplaceInfo, pluginCount: claudePlugins.length, skillCount: claudeSkillCount },
     plugins: claudePlugins,
-  };
-
-  console.log("\nGenerating .claude-plugin/marketplace.json...");
-  writeJson(join(ROOT, ".claude-plugin", "marketplace.json"), claudeMarketplace);
-
-  // ── .cursor-plugin/marketplace.json ────────────────────────────
-  const cursorThirdParty = manifestEntries.filter(
-    (e) =>
-      e.type === "skill" &&
-      e.installable &&
-      e.source &&
-      e.source.type === "github" &&
-      !e.core
-  );
-
-  const cursorCore = coreSkills;
-  const cursorSkills = [...cursorThirdParty, ...cursorCore];
-
-  const cursorByRepo = {};
-  for (const s of cursorThirdParty) {
-    const key = `${s.source.owner}/${s.source.repo}`;
-    if (!cursorByRepo[key]) {
-      cursorByRepo[key] = { repo: key, skills: [] };
-    }
-    cursorByRepo[key].skills.push({
-      name: s.slug,
-      description: s.description,
-      source: {
-        type: "github",
-        repo: key,
-        path: `skills/${s.slug}`,
-      },
-    });
+  });
+  const gone = manifestEntries.filter((e) => e.unavailableUpstream).map((e) => e.slug);
+  if (gone.length) {
+    console.log(`  ! left out, not published upstream: ${gone.join(", ")}`);
+  }
+  if (unresolved.length) {
+    console.log(
+      `  ! left out, run scripts/resolve-skill-paths.mjs to add: ${unresolved.join(", ")}`
+    );
   }
 
-  const cursorPlugins = Object.values(cursorByRepo).map((group) => ({
-    name: `skillmark-${group.repo.replace(/[/]/g, "-")}`,
-    description: `Agent Skillmark skills from ${group.repo}`,
-    source: {
-      type: "git-subdir",
-      url: `https://github.com/${group.repo}`,
-      path: "skills",
-    },
-    skills: group.skills,
-  }));
-
-  if (cursorCore.length > 0) {
-    cursorPlugins.unshift({
+  // .cursor-plugin/marketplace.json: Cursor entries can only point at a plugin
+  // folder (no skill selection), so only the Core pack can be listed.
+  // Schema: https://github.com/cursor/plugins/tree/main/schemas
+  if (coreSkills.length > 0) {
+    console.log("\nGenerating .cursor-plugin/marketplace.json...");
+    writeJson(join(ROOT, ".cursor-plugin", "marketplace.json"), {
+      name: "agent-skillmark",
+      owner: { name: "Pranav" },
+      metadata: { ...marketplaceInfo, pluginCount: 1, skillCount: coreSkills.length },
+      plugins: [{ name: "skillmark-core", source: "core", description: CORE_DESCRIPTION }],
+    });
+    mkdirSync(join(ROOT, "core", ".cursor-plugin"), { recursive: true });
+    writeJson(join(ROOT, "core", ".cursor-plugin", "plugin.json"), {
       name: "skillmark-core",
-      description: "Skillmark Core — original workflow skills for the full development lifecycle.",
-      source: {
-        type: "git-subdir",
-        url: REPO_URL,
-        path: "core/skills",
-      },
-      skills: cursorCore.map((s) => ({
-        name: s.slug,
-        description: s.description,
-        source: {
-          type: "github",
-          repo: "Pranav6862/ai-agents-skillmark",
-          path: `core/skills/${s.slug}`,
-        },
-      })),
+      version: "1.0.0",
+      description: CORE_DESCRIPTION,
+      author: { name: "Pranav" },
+      license: "MIT",
+      skills: "./skills/",
+      commands: [], // core/commands holds documentation, not slash commands
     });
   }
 
-  const cursorMarketplace = {
+  // ── public/skills.json ────────────────────────────────────────
+  console.log("\nGenerating public/skills.json...");
+  const skillsCatalog = resources
+    .filter((r) => r.type === "skill" || r.type === "core")
+    .map((r) => {
+      const isUnavailable = Boolean(r.installCommand && UNAVAILABLE[r.id] === r.installCommand);
+      const entry = {
+        name: r.id,
+        description: isUnavailable ? withoutInstallPitch(r.description) : r.description,
+        category: r.category,
+        author: r.author,
+        license: r.license || "See skill",
+        sourceUrl: r.sourceUrl,
+      };
+      if (!isUnavailable && r.installCommand) {
+        entry.installCommand = r.installCommand;
+      }
+      if (isUnavailable) {
+        entry.unavailableUpstream = true;
+      }
+      entry.tags = r.tags || [];
+      return entry;
+    });
+  writeJson(join(ROOT, "public", "skills.json"), {
     name: "agent-skillmark",
-    owner: {
-      name: "Pranav",
-      url: "https://github.com/Pranav6862",
-    },
-    metadata: {
-      description:
-        "Agent Skillmark — a curated, verified library of AI agent skills, prompts, and tools. Includes Skillmark Core, an original workflow skill collection.",
-      version: "1.0.0",
-      homepage: `${SITE_URL}${BASE_PATH}/`,
-      pluginCount: cursorPlugins.length,
-      skillCount: cursorSkills.length,
-    },
-    plugins: cursorPlugins,
-  };
-
-  console.log("\nGenerating .cursor-plugin/marketplace.json...");
-  writeJson(join(ROOT, ".cursor-plugin", "marketplace.json"), cursorMarketplace);
+    version: "1.0.0",
+    description: "A curated, verified library of AI agent skills, prompts, and tools.",
+    homepage: "https://pranav6862.github.io/ai-agents-skillmark",
+    skills: skillsCatalog,
+  });
 
   // ── Summary ───────────────────────────────────────────────────
   console.log("\n── Sync complete ──");
   console.log(`  Resources in manifest:    ${manifestEntries.length}`);
   console.log(`  Installable resources:    ${installableCount}`);
-  console.log(`  Claude plugins generated: ${claudeMarketplace.metadata.pluginCount}`);
-  console.log(`  Cursor plugins generated: ${cursorMarketplace.metadata.pluginCount}`);
-  console.log(`  Claude skills listed:     ${claudeSkills.length}`);
-  console.log(`  Cursor skills listed:     ${cursorSkills.length}`);
+  console.log(`  Claude plugins generated: ${claudePlugins.length}`);
+  console.log(`  Claude skills listed:     ${claudeSkillCount}`);
 }
 
 main();

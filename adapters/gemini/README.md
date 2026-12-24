@@ -13,7 +13,7 @@ npx skills add Pranav6862/ai-agents-skillmark --skill <skill-name> -a gemini-cli
 npx skills add Pranav6862/ai-agents-skillmark --skill <skill-name> -g -a gemini-cli
 ```
 
-## Install all skills
+## Install all Core skills
 
 ```bash
 npx skills add Pranav6862/ai-agents-skillmark --skill '*' -a gemini-cli -y
@@ -32,15 +32,14 @@ npx skills add Pranav6862/ai-agents-skillmark --skill <skill-name> -a gemini-cli
 
 ## Removal
 
-Remove the skill directory from Gemini CLI's skills location:
-
 ```bash
-rm -rf ~/.gemini/skills/<skill-name>
+# Add -g for a global install
+npx skills remove <skill-name> -a gemini-cli
 ```
 
 ## Notes
 
-- Requires Node.js 18+ and the `skills` CLI (`npx skills`).
+- Requires Node.js 22.20+ and the `skills` CLI (`npx skills`).
 - Skills follow the open Agent Skills spec: a folder with `SKILL.md`
   containing `name` and `description` frontmatter.
 - Check [Gemini CLI documentation](https://github.com/google/gemini-cli)
