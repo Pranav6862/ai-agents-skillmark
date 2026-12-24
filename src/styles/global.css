@@ -112,7 +112,6 @@ body > header {
   z-index: 40;
 }
 
-body > main,
 body > footer {
   position: relative;
   z-index: 1;
