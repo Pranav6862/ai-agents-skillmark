@@ -72,21 +72,21 @@ function reactor(x: number, y: number, dark: boolean) {
   const coil = ((a / (TAU / COILS)) % 1 + 1) % 1;
   const lamp = ((a / (TAU / LAMPS)) % 1 + 1) % 1;
   /* the bezel: the solid bright outer ring */
-  if (r >= 0.88) return lit(0.9);
+  if (r >= 0.86) return lit(0.9);
   /* the dark recess between the bezel and the coils */
-  if (r >= 0.8) return 0;
-  /* the coil blocks: twelve copper blocks, each about two thirds of its pitch */
-  if (r >= 0.52) return Math.abs(coil - 0.5) < 0.33 ? lit(0.75) : 0;
+  if (r >= 0.78) return 0;
+  /* the coil blocks: twelve copper blocks, each about three fifths of its pitch */
+  if (r >= 0.54) return Math.abs(coil - 0.5) < 0.3 ? lit(0.8) : 0;
   /* the dim housing ring */
-  if (r >= 0.46) return lit(0.45);
+  if (r >= 0.44) return lit(0.45);
   /* the dark groove between the housing and the lamps */
-  if (r >= 0.36) return 0;
+  if (r >= 0.4) return 0;
   /* the lamps: eight bright blobs in a ring */
-  if (r >= 0.26) return Math.abs(lamp - 0.5) < 0.22 ? lit(1) : 0;
+  if (r >= 0.3) return Math.abs(lamp - 0.5) < 0.26 ? lit(1) : 0;
   /* the dark groove round the core */
-  if (r >= 0.2) return 0;
+  if (r >= 0.26) return 0;
   /* the solid core, with a small dark centre */
-  if (r < 0.05) return 0;
+  if (r < 0.06) return 0;
   return lit(0.96);
 }
 
