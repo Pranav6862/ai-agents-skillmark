@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
  * ArcReactor — a header figure of concentric rings. The outer ring carries
  * broken arc segments, the middle ring has a sweep of lit ticks, and the inner
  * ring spins faster in the opposite direction around a pulsing accent core.
- * Hovering speeds the rings up and brightens the core. Reduced motion draws
- * one still frame.
+ * Hovering speeds the rings up, brightens the core, and lights the outer
+ * segment nearest the pointer. A press sends a pulse out from the core.
+ * Reduced motion draws one still frame.
  */
 
 const SIZE = 240;
@@ -42,15 +43,28 @@ export default function ArcReactor() {
     let hoverTarget = 0;
     let angle = 0;
     let last = 0;
+    let pointer: { x: number; y: number } | null = null;
+    // Press pulses: a ring that expands from the core and fades out.
+    const pulses: Array<{ born: number }> = [];
 
     const onEnter = () => {
       hoverTarget = 1;
     };
     const onLeave = () => {
       hoverTarget = 0;
+      pointer = null;
+    };
+    const onMove = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      pointer = { x: ((e.clientX - r.left) / r.width) * SIZE, y: ((e.clientY - r.top) / r.height) * SIZE };
+    };
+    const onDown = () => {
+      pulses.push({ born: performance.now() });
     };
     canvas.addEventListener("pointerenter", onEnter);
     canvas.addEventListener("pointerleave", onLeave);
+    canvas.addEventListener("pointermove", onMove, { passive: true });
+    canvas.addEventListener("pointerdown", onDown);
 
     const arc = (r: number, a0: number, a1: number) => {
       ctx.beginPath();
@@ -73,11 +87,9 @@ export default function ArcReactor() {
       const R = SIZE * 0.44;
       const pulse = 0.5 + 0.5 * Math.sin(now * 0.0025);
 
-      // Outer ring: broken arc segments that turn clockwise
+      // Outer ring: broken arc segments that turn clockwise. The segment
+      // nearest the pointer lights up in the accent colour.
       ctx.lineCap = "round";
-      ctx.strokeStyle = colors.ink;
-      ctx.globalAlpha = 0.85;
-      ctx.lineWidth = 2.2;
       const segments = [
         [0.0, 1.1],
         [1.6, 2.3],
@@ -85,9 +97,19 @@ export default function ArcReactor() {
         [4.6, 5.0],
         [5.3, 6.1],
       ];
-      for (const [a0, a1] of segments) {
+      const pointerAngle = pointer ? Math.atan2(pointer.y - cy, pointer.x - cx) : null;
+      segments.forEach(([a0, a1]) => {
+        const mid = (a0 + a1) / 2 + angle;
+        let lit = 0;
+        if (pointerAngle !== null) {
+          const diff = Math.abs(Math.atan2(Math.sin(pointerAngle - mid), Math.cos(pointerAngle - mid)));
+          lit = Math.max(0, 1 - diff / 0.7);
+        }
+        ctx.strokeStyle = lit > 0.3 ? colors.accent : colors.ink;
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = 2.2 + lit * 1.2;
         arc(R, a0 + angle, a1 + angle);
-      }
+      });
 
       // Middle ring: ticks, with a sweep of lit ticks that counter-rotates
       ctx.globalAlpha = 1;
@@ -114,6 +136,20 @@ export default function ArcReactor() {
       for (let k = 0; k < 6; k++) {
         const start = (k / 6) * Math.PI * 2 - angle * 2.2;
         arc(R * 0.5, start, start + Math.PI / 4);
+      }
+
+      // Press pulses: rings that travel outward and fade
+      const now2 = performance.now();
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const age = (now2 - pulses[i].born) / 1000;
+        if (age > 1.2) {
+          pulses.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = (1 - age / 1.2) * 0.7;
+        ctx.strokeStyle = colors.accent;
+        ctx.lineWidth = 1.5;
+        arc(R * (0.2 + age * 0.9), 0, Math.PI * 2);
       }
 
       // Core: a glow that breathes, brighter under the pointer
@@ -149,6 +185,8 @@ export default function ArcReactor() {
       cancelAnimationFrame(raf);
       canvas.removeEventListener("pointerenter", onEnter);
       canvas.removeEventListener("pointerleave", onLeave);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerdown", onDown);
     };
   }, []);
 
