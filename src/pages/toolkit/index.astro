@@ -347,7 +347,7 @@ const sections = [
       {sections.map((sec) => {
         const list = items.filter((i) => i.group === sec.id);
         return (
-          <section id={sec.id} class="scroll-mt-24">
+          <section id={sec.id} data-toolkit-section={sec.id} class="scroll-mt-24">
             <div class="border-b border-line pb-3">
               <h2 class="font-display text-xl font-semibold tracking-tight text-text sm:text-2xl">
                 {sec.title}
