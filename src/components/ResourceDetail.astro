@@ -122,7 +122,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
 
     <!-- Install section: CLI one-liner + manual setup, our own pattern -->
     {r.installCommand && (
-      <section class="mt-8 scroll-mt-24 sm-scale-up" id="install">
+      <section class="mt-6 scroll-mt-24 sm-scale-up" id="install">
         <div class="mono-label mb-3">Installation</div>
         <h2 class="display text-2xl sm:text-3xl">Get this skill</h2>
 
@@ -184,7 +184,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
     )}
 
     <!-- Meta grid -->
-    <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-4 border-y border-line py-6 sm:grid-cols-3">
+    <dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-4 border-y border-line py-5 sm:grid-cols-3">
       <div>
         <dt class="mono-label">Verification</dt>
         <dd class="mt-1 text-sm text-text">{verificationLabel(r.verification)}</dd>
@@ -229,7 +229,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
 
     <!-- Tags — text pills for crawler context; topic links live on listing pages -->
     {r.tags && r.tags.length > 0 && (
-      <section class="mt-8">
+      <section class="mt-6">
         <div class="mono-label mb-3">Topics</div>
         <div class="flex flex-wrap gap-2">
           {r.tags.map((tag) => (
@@ -244,7 +244,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
 
     <!-- Overview — expands on the description using real category data -->
     {(r.subcategory || r.platform) && (
-      <section class="mt-8">
+      <section class="mt-6">
         <div class="mono-label mb-3">Overview</div>
         <div class="space-y-3 text-sm leading-relaxed text-muted">
           <p>
@@ -271,7 +271,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
 
     <!-- Changelog — real history from the resource record -->
     {r.changelog && r.changelog.length > 0 && (
-      <section class="mt-8">
+      <section class="mt-6">
         <div class="mono-label mb-3">Changelog</div>
         <ul class="space-y-2">
           {r.changelog.map((entry, i) => (
@@ -340,7 +340,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
       ].join("\n");
       const wbBody = r.workbench?.body?.trim() ? r.workbench.body : fallbackBody;
       return (
-        <section class="mt-10 scroll-mt-24">
+        <section class="mt-8 scroll-mt-24">
           <Workbench
             client:load
             slug={r.slug}
@@ -359,7 +359,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
          sourced from the official vercel-labs/skills agents documentation.
          Only shows agents listed in this resource's verified compatibility. -->
     {isSkill && r.compatibility.length > 0 && (
-      <section class="mt-8">
+      <section class="mt-6 rounded-2xl border border-line bg-surface/90 p-5 backdrop-blur-sm">
         <div class="mono-label mb-3">Installation paths</div>
         <h2 class="display text-2xl sm:text-3xl">Where the skill file goes</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted">
@@ -404,7 +404,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
 
     <!-- Frontmatter — exact YAML frontmatter derived from verified resource fields -->
     {isSkill && (
-      <section class="mt-8">
+      <section class="mt-6 rounded-2xl border border-line bg-surface/90 p-5 backdrop-blur-sm">
         <div class="mono-label mb-3">SKILL.md frontmatter</div>
         <h2 class="display text-2xl sm:text-3xl">Skill metadata</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted">
@@ -425,7 +425,7 @@ compatibility:
 
     <!-- Verified badge — copy-paste Markdown for skill creators to link back -->
     {isSkill && (
-      <section class="mt-8">
+      <section class="mt-6 rounded-2xl border border-line bg-surface/90 p-5 backdrop-blur-sm">
         <div class="mono-label mb-3">Verified badge</div>
         <h2 class="display text-2xl sm:text-3xl">Add a badge to your README</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted">
@@ -447,7 +447,7 @@ compatibility:
       </section>
     )}
 
-    <div class="mt-8">{children}</div>
+    <div class="mt-6">{children}</div>
 
     <!-- For non-skills: Workbench appears after children -->
     {!isSkill && r.workbench && (
@@ -502,7 +502,7 @@ compatibility:
 
     <!-- Related -->
     {related.length > 0 && (
-      <section class="mt-16">
+      <section class="mt-12">
         <div class="flex items-end justify-between">
           <div>
             <div class="mono-label mb-2">Keep exploring</div>
