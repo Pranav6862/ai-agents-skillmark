@@ -168,12 +168,20 @@ export default function Workbench({
   const [resetFlash, setResetFlash] = useState(false);
 
   // Structured engineering mode fields
-  const [engPurpose, setEngPurpose] = useState("");
-  const [engActivation, setEngActivation] = useState("");
+  const [engPurpose, setEngPurpose] = useState(
+    "Design and build interfaces with Apple-level clarity, generous whitespace, crisp typography, and purposeful motion — never generic AI templates."
+  );
+  const [engActivation, setEngActivation] = useState(
+    "Use when creating or polishing landing pages, dashboards, or UI components where visual hierarchy, restraint, and tactile craft matter."
+  );
   const [engInputs, setEngInputs] = useState("");
-  const [engProcess, setEngProcess] = useState("");
+  const [engProcess, setEngProcess] = useState(
+    "1. Establish a strict typographic scale and 8px spacing rhythm.\n2. Limit palette to 1 neutral surface, 1 ink, and 1 restrained accent.\n3. Add subtle, physics-based hover/focus states with prefers-reduced-motion support.\n4. Remove unnecessary borders, badges, and decorative clutter."
+  );
   const [engGuardrails, setEngGuardrails] = useState("");
-  const [engVerification, setEngVerification] = useState("");
+  const [engVerification, setEngVerification] = useState(
+    "Check desktop & mobile layouts, verify contrast ratios, and confirm zero console or build errors."
+  );
   const [engCompletion, setEngCompletion] = useState("");
 
   const varKeys = Object.keys(allVars).join("|");
