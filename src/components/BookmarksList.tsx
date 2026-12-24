@@ -80,7 +80,7 @@ export default function BookmarksList({ resources }: { resources: Resource[] }) 
           href={routeFor(r)}
           target={r.type === "tool" ? "_blank" : undefined}
           rel={r.type === "tool" ? "noopener noreferrer" : undefined}
-          className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 sm:flex-row sm:items-center sm:justify-between"
+          className="spotlight-card group flex flex-col rounded-2xl border border-line bg-surface p-5 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 sm:flex-row sm:items-center sm:justify-between"
           style={{ ["--stagger" as string]: String(i % 6) }}
         >
           <div className="min-w-0">

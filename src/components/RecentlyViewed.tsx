@@ -54,7 +54,7 @@ export default function RecentlyViewed() {
           <a
             key={it.slug}
             href={it.url}
-            className="group flex items-center justify-between gap-3 rounded-xl border border-line bg-surface2 p-4 transition-colors hover:border-accent/60"
+            className="spotlight-card group flex items-center justify-between gap-3 rounded-xl border border-line bg-surface2 p-4 transition-colors hover:border-accent/60"
           >
             <div className="min-w-0">
               <div className="mono-label">{typeLabel(it.type)}</div>

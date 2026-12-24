@@ -32,7 +32,7 @@ const guideList = Object.entries(guides).map(([slug, g]) => {
       {guideList.map((g) => (
         <a
           href={`${import.meta.env.BASE_URL}/guides/${g.slug}`}
-          class="reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
+          class="spotlight-card reveal group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
         >
           <div class="flex items-center justify-between gap-4">
             <span class="mono-label">guide</span>

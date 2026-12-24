@@ -243,7 +243,7 @@ export default function LibraryBrowser({
               href={routeFor(r)}
               target={r.type === "tool" ? "_blank" : undefined}
               rel={r.type === "tool" ? "noopener noreferrer" : undefined}
-              className="group flex h-full min-w-0 flex-col rounded-2xl border border-line bg-surface p-5 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="spotlight-card group flex h-full min-w-0 flex-col rounded-2xl border border-line bg-surface p-5 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {/* A. Top — Repository identity */}
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -288,6 +288,7 @@ export default function LibraryBrowser({
                   </span>
                 ) : null}
               </div>
+              <div className="card-glare" aria-hidden="true" />
             </a>
           ))}
         </div>
