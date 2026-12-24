@@ -2,9 +2,9 @@
  * ASCII wake — from Bencho (bencho.dev), MIT licensed: https://bencho.dev/licence
  * Adapted to this project's tokens: the ink colour comes from --c-text through
  * the .asc-canvas rule in global.css. No new globals are defined.
- * Shape: an Iron Man–inspired arc reactor (segmented outer ring, notched inner
- * ring, triangular core) in place of the original cube. The wake, shimmer, lean
- * and ring logic are unchanged.
+ * Shape: the Iron Man Mark I arc reactor (silver bezel, ring of copper blocks,
+ * concentric core) in place of the original cube. The wake, shimmer, lean and
+ * ring logic are unchanged.
  */
 import { useEffect, useRef } from "react";
 
@@ -44,13 +44,12 @@ export const RAMPS: Record<string, string[]> = {
   Binary: [" ", ".", ":", "0", "1"],
 };
 
-/* ── the shape: an arc reactor, seen face on ───────────────
-   A round housing with the three things an arc reactor is known for:
-   an outer ring broken into eight arc segments with gaps between them,
-   an inner ring notched at twelve points, and a triangular core at the
-   centre (the Iron Man 2 form; the first reactor had a round core).
-   Between them the field is left open so the rings read as separate
-   bands. Lit from above, so the top of each band is the brightest.
+/* ── the shape: the Mark I arc reactor, seen face on ───────
+   Round, as the first reactor was. Working outward from the centre:
+   a bright core with a few thin concentric rings in it, a clear band,
+   a ring of ten copper blocks with gaps between them (the coil
+   segments), a dark seam, and the silver bezel at the edge. The blocks
+   are lit from above, so their tops are the brightest.
    Returns the dot size directly, 0 to 1.
 
    The dots are the ink, so which band is dense depends on the page:
@@ -59,53 +58,33 @@ export const RAMPS: Record<string, string[]> = {
    sparse, the shaded side dense. `lit` is the dot size for a band's
    light: the same value, read the right way round for the page. */
 const REACTOR = 112;
-const TRI = REACTOR * 0.4;
-const SEG = Math.PI / 4; /* eight outer segments */
-const NOTCH = Math.PI / 6; /* twelve inner notches */
-/* distance from (x, y) to the segment a-b */
-function segDist(x: number, y: number, ax: number, ay: number, bx: number, by: number) {
-  const vx = bx - ax, vy = by - ay;
-  const t = clamp(((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy), 0, 1);
-  return Math.hypot(x - (ax + vx * t), y - (ay + vy * t));
-}
+const TAU = Math.PI * 2;
+const BLOCKS = 10; /* copper blocks around the ring */
 function reactor(x: number, y: number, dark: boolean) {
   /* no band lighter than a third of a full dot: the faintest still
      reads as a band, and is still a field the wake can write on */
   const lit = (v: number) => 0.35 + 0.65 * clamp(dark ? v : 1.09 - v, 0, 1);
   const r = Math.hypot(x, y) / REACTOR;
   if (r > 1) return 0;
-  /* the triangle: vertices top, lower right, lower left */
-  const A = [0, -TRI], B = [TRI * 0.866, TRI * 0.5], C = [-TRI * 0.866, TRI * 0.5];
-  const cross = (p: number[], q: number[]) => (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]);
-  /* inside when all three edges agree on a side, whichever way round the vertices go */
-  const d1 = cross(A, B), d2 = cross(B, C), d3 = cross(C, A);
-  const inTri = (d1 >= 0 && d2 >= 0 && d3 >= 0) || (d1 <= 0 && d2 <= 0 && d3 <= 0);
-  const edge = Math.min(
-    segDist(x, y, A[0], A[1], B[0], B[1]),
-    segDist(x, y, B[0], B[1], C[0], C[1]),
-    segDist(x, y, C[0], C[1], A[0], A[1]),
-  ) / REACTOR;
-  /* the core: a bright outline where it meets the field, a dense fill inside */
-  if (inTri) return edge < 0.035 ? 1 : lit(0.96 - 0.12 * clamp(r / 0.4, 0, 1));
-  /* the gap between core and inner ring: barely there */
-  if (r < 0.56) return r > 0.44 ? lit(0.2) : 0;
-  /* the inner ring, notched at twelve points */
-  if (r < 0.66) {
-    const a = Math.atan2(y, x) + Math.PI * 2;
-    const f = (a % NOTCH) / NOTCH;
-    return f < 0.14 ? 0 : lit(0.7 - 0.15 * (r - 0.56) / 0.1);
+  /* the silver bezel at the edge */
+  if (r > 0.94) return lit(0.55);
+  /* the seam between bezel and blocks */
+  if (r > 0.9) return 0;
+  /* the ring of copper blocks, with a gap between each pair */
+  if (r > 0.6) {
+    const a = Math.atan2(y, x) + TAU;
+    const f = ((a / (TAU / BLOCKS)) % 1 + 1) % 1;
+    if (f < 0.22) return 0;
+    return lit(0.82 - 0.2 * (r - 0.6) / 0.3);
   }
-  /* the open channel between the rings */
-  if (r < 0.8) return 0;
-  /* the outer ring, eight segments with gaps between them */
-  if (r < 0.94) {
-    const a = Math.atan2(y, x) + Math.PI * 2;
-    const f = (a % SEG) / SEG;
-    if (f < 0.16) return 0;
-    /* a crisp rim where the segment ends */
-    return r > 0.92 ? 1 : lit(0.9 - 0.25 * (r - 0.8) / 0.14);
-  }
-  return 0;
+  /* the clear band under the blocks */
+  if (r > 0.56) return 0;
+  /* the thin concentric rings in the middle */
+  if (r > 0.42) return (r > 0.44 && r < 0.47) || (r > 0.5 && r < 0.53) ? lit(0.7) : 0;
+  if (r > 0.3) return 0;
+  /* the bright core, with a dark ring cut into it */
+  if (r > 0.13 && r < 0.145) return 0;
+  return lit(0.96 - 0.3 * clamp(r / 0.3, 0, 1));
 }
 
 /* the face is the system's own monospace — nothing downloaded */
