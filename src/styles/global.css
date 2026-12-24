@@ -1180,6 +1180,18 @@ html[data-theme="ink"] .copy-sticky {
   color: var(--c-text);
   border-color: var(--c-accent);
 }
+/* Mobile: keep install blocks compact so long commands scroll inside the box */
+@media (max-width: 640px) {
+  .install-code {
+    font-size: 0.72rem;
+    padding: 0.65rem 0.75rem;
+    padding-right: 4.75rem;
+  }
+  .install-copy {
+    right: 0.4rem;
+    padding: 0 0.5rem;
+  }
+}
 .install-steps {
   margin-top: 1rem;
   padding-left: 1.5rem;
