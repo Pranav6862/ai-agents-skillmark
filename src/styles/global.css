@@ -1618,3 +1618,16 @@ a[target="_blank"]::after {
   font-weight: 600;
 }
 [data-toolkit-section][hidden] { display: none; }
+
+/* ══ ASCII wake (Bencho, MIT — https://bencho.dev/licence) ══ */
+.asc {
+  position: relative;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* the ink is the project text colour; no new globals are defined */
+.asc-canvas { display: block; color: var(--c-text); }
