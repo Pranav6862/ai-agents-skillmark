@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import resourcesData from "../../data/resources.json";
-import LissajousTrace from "../../components/LissajousTrace";
+import HeatCube from "../../components/HeatCube";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 const resources = resourcesData.resources;
@@ -418,7 +418,7 @@ const sections = [
       </div>
       </div>
       <div class="shrink-0 self-center lg:self-auto">
-        <LissajousTrace client:visible />
+        <HeatCube client:visible />
       </div>
     </div>
 
