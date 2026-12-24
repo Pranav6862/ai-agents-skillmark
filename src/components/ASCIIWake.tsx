@@ -2,9 +2,10 @@
  * ASCII wake — from Bencho (bencho.dev), MIT licensed: https://bencho.dev/licence
  * Adapted to this project's tokens: the ink colour comes from --c-text through
  * the .asc-canvas rule in global.css. No new globals are defined.
- * Shape: the Iron Man Mark I arc reactor (silver bezel, ring of copper blocks,
- * concentric core) in place of the original cube. The wake, shimmer, lean and
- * ring logic are unchanged.
+ * Shape: the arc reactor as it is commonly drawn for the web (segmented outer
+ * ring, eight spokes, toothed gear ring, solid centre). The Mark I version is
+ * saved at docs/reference/ASCIIWake-arc-reactor-mark1.tsx. The wake, shimmer,
+ * lean and ring logic are unchanged.
  */
 import { useEffect, useRef } from "react";
 
@@ -44,12 +45,11 @@ export const RAMPS: Record<string, string[]> = {
   Binary: [" ", ".", ":", "0", "1"],
 };
 
-/* ── the shape: the Mark I arc reactor, seen face on ───────
-   Round, as the first reactor was. Working outward from the centre:
-   a bright core with a few thin concentric rings in it, a clear band,
-   a ring of ten copper blocks with gaps between them (the coil
-   segments), a dark seam, and the silver bezel at the edge. The blocks
-   are lit from above, so their tops are the brightest.
+/* ── the shape: the arc reactor as it is drawn for the web ──
+   The common form of the reactor in logos, icons and fan art: a thick
+   outer ring broken into eight segments, eight spokes running inward from
+   the gaps, a toothed gear ring, and a solid centre. Lit from above, so
+   the top of the outer ring is the brightest band.
    Returns the dot size directly, 0 to 1.
 
    The dots are the ink, so which band is dense depends on the page:
@@ -59,32 +59,37 @@ export const RAMPS: Record<string, string[]> = {
    light: the same value, read the right way round for the page. */
 const REACTOR = 112;
 const TAU = Math.PI * 2;
-const BLOCKS = 10; /* copper blocks around the ring */
+const RING_SEGS = 8; /* segments in the outer ring, and spokes between them */
+const TEETH = 16; /* teeth on the gear ring */
 function reactor(x: number, y: number, dark: boolean) {
   /* no band lighter than a third of a full dot: the faintest still
      reads as a band, and is still a field the wake can write on */
   const lit = (v: number) => 0.35 + 0.65 * clamp(dark ? v : 1.09 - v, 0, 1);
   const r = Math.hypot(x, y) / REACTOR;
   if (r > 1) return 0;
-  /* the silver bezel at the edge */
-  if (r > 0.94) return lit(0.55);
-  /* the seam between bezel and blocks */
-  if (r > 0.9) return 0;
-  /* the ring of copper blocks, with a gap between each pair */
-  if (r > 0.6) {
-    const a = Math.atan2(y, x) + TAU;
-    const f = ((a / (TAU / BLOCKS)) % 1 + 1) % 1;
-    if (f < 0.22) return 0;
-    return lit(0.82 - 0.2 * (r - 0.6) / 0.3);
+  const a = Math.atan2(y, x) + TAU;
+  /* the solid centre */
+  if (r < 0.19) return lit(0.96 - 0.2 * clamp(r / 0.19, 0, 1));
+  /* the gear ring: teeth around the centre, with gaps between them */
+  if (r < 0.3) {
+    const f = ((a / (TAU / TEETH)) % 1 + 1) % 1;
+    return f < 0.5 ? lit(0.8) : 0;
   }
-  /* the clear band under the blocks */
-  if (r > 0.56) return 0;
-  /* the thin concentric rings in the middle */
-  if (r > 0.42) return (r > 0.44 && r < 0.47) || (r > 0.5 && r < 0.53) ? lit(0.7) : 0;
-  if (r > 0.3) return 0;
-  /* the bright core, with a dark ring cut into it */
-  if (r > 0.13 && r < 0.145) return 0;
-  return lit(0.96 - 0.3 * clamp(r / 0.3, 0, 1));
+  /* the spokes: eight, running from the gear ring out to the outer ring */
+  if (r < 0.8) {
+    const f = ((a / (TAU / RING_SEGS)) % 1 + 1) % 1;
+    const toSpoke = Math.min(f, 1 - f);
+    return toSpoke < 0.045 ? lit(0.7) : 0;
+  }
+  /* the outer ring, broken into eight segments, one gap at each spoke */
+  if (r < 0.96) {
+    const f = ((a / (TAU / RING_SEGS)) % 1 + 1) % 1;
+    const toSpoke = Math.min(f, 1 - f);
+    if (toSpoke < 0.09) return 0;
+    /* the top of the ring is the brightest */
+    return lit(0.9 - 0.25 * (r - 0.8) / 0.16);
+  }
+  return 0;
 }
 
 /* the face is the system's own monospace — nothing downloaded */
