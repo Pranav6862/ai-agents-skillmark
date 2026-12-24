@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import resourcesData from "../../data/resources.json";
-import { AsciiWake } from "../../components/ASCIIWake";
+import SignalField from "../../components/SignalField";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 const resources = resourcesData.resources;
@@ -395,20 +395,30 @@ const sections = [
         A clean, organized directory of component libraries, WebGL shaders, design studios, and animation engines. Built for developers, designers, and anyone crafting standout interfaces.
       </p>
 
-      <!-- Quick jump pills -->
-      <nav aria-label="Toolkit sections" class="mt-6 flex flex-wrap gap-2">
+      <!-- Filter pills: show one category at a time, or all of them -->
+      <div role="group" aria-label="Filter toolkit by category" class="mt-6 flex flex-wrap gap-2" data-toolkit-filters>
+        <button
+          type="button"
+          data-filter="all"
+          aria-pressed="true"
+          class="toolkit-pill rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-accent/60 hover:text-text"
+        >
+          All
+        </button>
         {sections.map((sec) => (
-          <a
-            href={`#${sec.id}`}
-            class="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-accent/60 hover:text-text"
+          <button
+            type="button"
+            data-filter={sec.id}
+            aria-pressed="false"
+            class="toolkit-pill rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-accent/60 hover:text-text"
           >
             {sec.title}
-          </a>
+          </button>
         ))}
-      </nav>
       </div>
-      <div class="shrink-0 self-center lg:self-auto" aria-label="Interactive ASCII wake">
-        <AsciiWake client:visible />
+      </div>
+      <div class="shrink-0 self-center lg:self-auto">
+        <SignalField client:visible />
       </div>
     </div>
 
@@ -464,4 +474,38 @@ const sections = [
       })}
     </div>
   </section>
+
+  <script>
+    (function () {
+      const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+      const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-toolkit-section]"));
+      if (!buttons.length || !sections.length) return;
+
+      function apply(filter: string) {
+        buttons.forEach((b) => {
+          const active = b.dataset.filter === filter;
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+          b.classList.toggle("toolkit-pill--active", active);
+        });
+        sections.forEach((s) => {
+          const show = filter === "all" || s.dataset.toolkitSection === filter;
+          s.hidden = !show;
+        });
+      }
+
+      buttons.forEach((b) => {
+        b.addEventListener("click", () => {
+          const filter = b.dataset.filter || "all";
+          apply(filter);
+          const url = new URL(window.location.href);
+          if (filter === "all") url.hash = "";
+          else url.hash = filter;
+          history.replaceState(null, "", url);
+        });
+      });
+
+      const fromHash = window.location.hash.replace("#", "");
+      apply(sections.some((s) => s.dataset.toolkitSection === fromHash) ? fromHash : "all");
+    })();
+  </script>
 </BaseLayout>
