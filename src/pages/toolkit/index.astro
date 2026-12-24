@@ -504,8 +504,19 @@ const sections = [
         });
       });
 
-      const fromHash = window.location.hash.replace("#", "");
-      apply(sections.some((s) => s.dataset.toolkitSection === fromHash) ? fromHash : "all");
+      function applyFromHash() {
+        const fromHash = decodeURIComponent(window.location.hash.replace("#", ""));
+        const match = sections.some((s) => s.dataset.toolkitSection === fromHash);
+        apply(match ? fromHash : "all");
+        // Scroll after the filter is applied: the browser scrolls to the hash
+        // before this script runs, when the target may still be hidden.
+        if (match) {
+          document.getElementById(fromHash)?.scrollIntoView({ block: "start" });
+        }
+      }
+
+      applyFromHash();
+      window.addEventListener("hashchange", applyFromHash);
     })();
   </script>
 </BaseLayout>
