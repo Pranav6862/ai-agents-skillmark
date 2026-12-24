@@ -24,7 +24,8 @@ const isDark = false; // Always false server-side; corrected by inline script on
   type="button"
   id="theme-toggle"
   aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-  class="inline-flex h-9 items-center gap-2 rounded-full border border-line px-4 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+  title="Toggle theme"
+  class="inline-flex h-9 shrink-0 items-center gap-2 rounded-full border border-line px-3 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
 >
   <span class="theme-icon-wrap relative inline-block w-[15px] h-[15px] shrink-0">
     <!-- Moon icon (shown in dark mode — fill rises with light color) -->
@@ -61,7 +62,7 @@ const isDark = false; // Always false server-side; corrected by inline script on
       </svg>
     </span>
   </span>
-  <span class="hidden sm:inline" id="theme-toggle-label">{isDark ? "Light" : "Dark"}</span>
+  <span class="hidden sm:inline lg:hidden" id="theme-toggle-label">{isDark ? "Light" : "Dark"}</span>
 </button>
 
 <style>

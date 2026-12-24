@@ -5,33 +5,41 @@ installable skills for Claude Code.
 
 ## Install the marketplace
 
-Add the marketplace once, then install individual skills or plugins:
+Add the marketplace once, then install plugins from it:
 
 ```bash
-# Add the marketplace
 claude plugin marketplace add Pranav6862/ai-agents-skillmark
 
-# List available plugins
-claude plugin list
+# List installed and available plugins
+claude plugin list --available --json
 ```
 
-## Install a skill
-
-Install a specific skill by name from the marketplace:
+A plugin is a group of skills, not a single skill: `skillmark-core` holds the
+24 Core skills, and each third-party plugin holds the listed skills from one
+source repository (for example `skillmark-anthropics-skills`).
 
 ```bash
-claude plugin install <skill-name>@agent-skillmark
+claude plugin install skillmark-core@agent-skillmark
+claude plugin install skillmark-anthropics-skills@agent-skillmark
 ```
 
-Or install all skills from a single source repository:
+Inside a Claude Code session the same commands are available as `/plugin`.
+
+## Install a single skill
+
+Use the `skills` CLI (Node.js 22.20+). For a third-party skill, copy the command
+from its page on the site. For a Core skill:
 
 ```bash
 npx skills add Pranav6862/ai-agents-skillmark --skill <skill-name> -a claude-code
+
+# Or every Core skill at once
+npx skills add Pranav6862/ai-agents-skillmark --skill '*' -a claude-code
 ```
 
 ## Install globally
 
-To make a skill available across all projects, use the `-g` flag:
+To make a skill available across all projects, add the `-g` flag:
 
 ```bash
 npx skills add Pranav6862/ai-agents-skillmark --skill <skill-name> -g -a claude-code
@@ -40,32 +48,28 @@ npx skills add Pranav6862/ai-agents-skillmark --skill <skill-name> -g -a claude-
 ## How it works
 
 The marketplace catalog lives at `.claude-plugin/marketplace.json`. Each
-plugin entry groups skills by their original source repository. Claude Code
-fetches the actual `SKILL.md` content from the original GitHub repository —
-Agent Skillmark does not redistribute third-party skill content.
+third-party plugin points at the folder of the original GitHub repository that
+holds its skills, so Claude Code fetches the content from the author —
+Agent Skillmark does not redistribute it. A listed skill that its repository
+doesn't ship is left out of the catalog.
 
 ## Updates
 
-Re-run the install command to refresh a skill to its latest version:
-
 ```bash
-npx skills add Pranav6862/ai-agents-skillmark --skill <skill-name> -a claude-code
-```
+# Plugins
+claude plugin marketplace update agent-skillmark
+claude plugin update <plugin-name>@agent-skillmark
 
-Or use Claude Code's plugin update:
-
-```bash
-claude plugin update
+# Skills installed with the skills CLI
+npx skills update
 ```
 
 ## Removal
 
 ```bash
-claude plugin uninstall <skill-name>@agent-skillmark
-```
+# Plugins
+claude plugin uninstall <plugin-name>@agent-skillmark
 
-Or manually remove the skill directory:
-
-```bash
-rm -rf ~/.claude/skills/<skill-name>
+# Skills installed with the skills CLI (add -g for a global install)
+npx skills remove <skill-name> -a claude-code
 ```

@@ -78,31 +78,39 @@ export function initSearchBar(root: HTMLElement): void {
   const typeLabels: Record<string, string> = parsed.typeLabels || {};
   const verificationLabels: Record<string, string> = parsed.verificationLabels || {};
   const baseUrl: string = parsed.baseUrl || "";
+  const byId = new Map(data.map((r) => [r.id, r]));
 
   let index: FlexSearch.Document | null = null;
   let debounceTimer = 0;
   let active = 0;
   let hits: any[] = [];
+  let renderedQuery = "";
 
   function getHits(q: string): any[] {
     const query = q.trim();
     if (!query) return [];
     try {
-      const results = index!.search(query, { limit: 6 });
-      const flat: any[] = Array.isArray(results) ? results.flat(2) : results;
-      return flat.slice(0, 6);
+      // Document.search returns one { field, result: id[] } group per matching
+      // field, in index order (title first), so a record can appear repeatedly.
+      const groups = index!.search(query, { limit: 6 }) as unknown as { result: string[] }[];
+      const ids = [...new Set(groups.flatMap((g) => g.result))];
+      return ids.slice(0, 6).map((id) => byId.get(id));
     } catch {
       return [];
     }
   }
 
+  function hideDropdown() {
+    resultsEl.classList.add("hidden");
+    emptyEl.classList.add("hidden");
+  }
+
   function render() {
     const q = input.value.trim();
+    renderedQuery = q;
     if (!q) {
-      resultsEl.classList.add("hidden");
-      emptyEl.classList.add("hidden");
+      hideDropdown();
       clearBtn.classList.add("hidden");
-      wrap.classList.remove("border-accent");
       return;
     }
     clearBtn.classList.remove("hidden");
@@ -189,22 +197,32 @@ export function initSearchBar(root: HTMLElement): void {
       setActive(active - 1);
     } else if (e.key === "Enter") {
       e.preventDefault();
+      // Enter can arrive before the debounced render of the latest keystroke.
+      if (input.value.trim() !== renderedQuery) render();
       if (hits[active]) {
         go(hits[active].url);
       } else {
         go(`${baseUrl}search?q=${encodeURIComponent(input.value.trim())}`);
       }
     } else if (e.key === "Escape") {
+      window.clearTimeout(debounceTimer);
+      hideDropdown();
       input.blur();
     }
   }
 
   function onClickOutside(e: MouseEvent) {
     if (!root.contains(e.target as Node)) {
-      resultsEl.classList.add("hidden");
-      emptyEl.classList.add("hidden");
+      hideDropdown();
       wrap.classList.remove("border-accent");
     }
+  }
+
+  // Tabbing away closes the dropdown. A null target is left to the mousedown
+  // handler: Safari does not focus buttons on click.
+  function onFocusOut(e: FocusEvent) {
+    const next = e.relatedTarget as Node | null;
+    if (next && !root.contains(next)) hideDropdown();
   }
 
   function onResultClick(e: MouseEvent) {
@@ -240,12 +258,11 @@ export function initSearchBar(root: HTMLElement): void {
   clearBtn.addEventListener("click", () => {
     input.value = "";
     clearBtn.classList.add("hidden");
-    resultsEl.classList.add("hidden");
-    emptyEl.classList.add("hidden");
-    wrap.classList.remove("border-accent");
+    hideDropdown();
     input.focus();
   });
   document.addEventListener("mousedown", onClickOutside);
+  root.addEventListener("focusout", onFocusOut);
   resultsEl.addEventListener("click", onResultClick);
   resultsEl.addEventListener("mouseover", onResultHover);
   emptyEl.addEventListener("click", onResultClick);

@@ -1,0 +1,11 @@
+{
+  "name": "skillmark-core",
+  "version": "1.0.0",
+  "description": "Skillmark Core — original workflow skills for the full development lifecycle.",
+  "author": {
+    "name": "Pranav"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "commands": []
+}

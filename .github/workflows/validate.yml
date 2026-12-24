@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'src/data/resources.json'
+      - 'src/data/skill-paths.json'
       - 'src/data/resources.ts'
       - 'scripts/**'
       - '.claude-plugin/**'

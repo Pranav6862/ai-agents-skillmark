@@ -11,9 +11,9 @@ export function getStaticPaths() {
   });
 }
 
-const { slug, meta, matches } = Astro.props;
+const { meta, matches } = Astro.props;
 const count = matches.length;
-const allTopics = TOPICS.filter((t) => t.slug !== slug);
+const allTopics = TOPICS.filter((t) => t.slug !== meta.slug);
 ---
 
 <BaseLayout

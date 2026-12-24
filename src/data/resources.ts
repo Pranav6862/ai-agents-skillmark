@@ -10,6 +10,8 @@
    ============================================================ */
 
 import data from "./resources.json";
+import skillData from "./skill-paths.json";
+import { skillName, withoutInstallPitch } from "../../scripts/lib/skills.mjs";
 
 export type ResourceType = "skill" | "prompt" | "repo" | "mcp" | "tool" | "guide";
 export type ResourceStatus =
@@ -50,6 +52,8 @@ export interface Resource {
   workbench?: Workbench;
   installGuide?: string;
   installCommand?: string;
+  /** Set when the source repository doesn't publish this skill. */
+  unavailableUpstream?: { name: string; checked: string };
   updated?: string;
   verificationDate?: string;
   verificationMethod?: string;
@@ -67,7 +71,18 @@ export type Verification =
   | "community"
   | "reviewed";
 
-export const resources: Resource[] = data.resources as Resource[];
+// Commands that scripts/resolve-skill-paths.mjs found not to work, by id.
+const unavailable = skillData.unavailable as Record<string, string>;
+
+export const resources: Resource[] = (data.resources as Resource[]).map((r) => {
+  if (!r.installCommand || unavailable[r.id] !== r.installCommand) return r;
+  return {
+    ...r,
+    installCommand: undefined,
+    description: withoutInstallPitch(r.description),
+    unavailableUpstream: { name: skillName(r), checked: skillData.checked },
+  };
+});
 export const collections = data.collections as typeof data.collections;
 
 /* Guide article content (keyed by slug) — Agent Skillmark-authored editorial */

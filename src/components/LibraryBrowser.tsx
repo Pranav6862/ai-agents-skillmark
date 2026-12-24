@@ -79,14 +79,15 @@ export default function LibraryBrowser({
 
   // Filtered + sorted list — recomputes whenever any state changes
   const list = useMemo(() => {
-    const query = q.trim().toLowerCase();
+    // Every word must appear, in any order or field.
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
 
     const filtered = resources.filter((r) => {
       // Category filter
       if (activeCat !== "all" && r.category !== activeCat) return false;
 
       // Search filter — only applies when there's a non-empty query
-      if (query) {
+      if (terms.length) {
         const hay = (
           r.title +
           " " +
@@ -98,7 +99,7 @@ export default function LibraryBrowser({
           " " +
           r.category
         ).toLowerCase();
-        if (!hay.includes(query)) return false;
+        if (!terms.every((t) => hay.includes(t))) return false;
       }
 
       return true;

@@ -103,10 +103,20 @@ function validateSkillStructure(body: string): string[] {
   return issues;
 }
 
+/** Read a one-line YAML value, reversing the escapes toYamlString adds. */
+function unquote(value: string): string {
+  const v = value.trim();
+  const quoted = v.match(/^"(.*)"$/);
+  if (quoted) {
+    return quoted[1].replace(/\\(["\\n])/g, (_, c) => (c === "n" ? "\n" : c));
+  }
+  return v.replace(/^'(.*)'$/, "$1");
+}
+
 /**
  * Parse a full SKILL.md source string back into its parts.
  * Extracts the YAML frontmatter (name, description) and the body.
- * Used when the user edits the Raw SKILL.md view.
+ * Used to read the file the user edits in the Raw SKILL.md view.
  */
 function parseSkillMd(
   text: string
@@ -114,14 +124,13 @@ function parseSkillMd(
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (m) {
     const yaml = m[1];
-    const body = m[2] ?? "";
+    // Drop the blank line and final newline that buildSkillMd adds.
+    const body = (m[2] ?? "").replace(/^\r?\n/, "").replace(/\r?\n$/, "");
     const nameM = yaml.match(/^name:\s*(.+)$/m);
     const descM = yaml.match(/^description:\s*(.+)$/m);
     return {
-      name: nameM ? nameM[1].trim().replace(/^["']|["']$/g, "") : "",
-      description: descM
-        ? descM[1].trim().replace(/^["']|["']$/g, "")
-        : "",
+      name: nameM ? unquote(nameM[1]) : "",
+      description: descM ? unquote(descM[1]) : "",
       body,
     };
   }
@@ -147,11 +156,9 @@ export default function Workbench({
     return map;
   }, [detected, variables]);
 
-  // Editable body — the source the user can edit in Raw SKILL.md view.
-  const [editable, setEditable] = useState(body);
-  // Local name/description — updated when the user edits frontmatter in Raw view.
-  const [localName, setLocalName] = useState(skillName || "");
-  const [localDesc, setLocalDesc] = useState(skillDescription || "");
+  // The file as typed in the Raw SKILL.md view; null until the user edits it.
+  // It is kept verbatim: rebuilding it on each keystroke would move the caret.
+  const [rawDraft, setRawDraft] = useState<string | null>(null);
 
   const [values, setValues] = useState<Record<string, string>>(allVars);
   const [format, setFormat] = useState<Format>(
@@ -182,14 +189,34 @@ export default function Workbench({
     return () => window.clearTimeout(copyTimerRef.current);
   }, []);
 
-  // Derived: filled body with variables substituted.
-  const filled = useMemo(() => fillPrompt(editable, values), [editable, values]);
-
-  // Derived: full SKILL.md source (frontmatter + filled body).
+  // Derived: full SKILL.md source (frontmatter + filled body). Variables that
+  // are still unfilled in an edited draft keep working.
   const skillMd = useMemo(
-    () => buildSkillMd(slugify(localName || slug), localDesc || "", filled),
-    [localName, localDesc, filled, slug]
+    () =>
+      rawDraft === null
+        ? buildSkillMd(
+            slugify(skillName || slug),
+            skillDescription || "",
+            fillPrompt(body, values)
+          )
+        : fillPrompt(rawDraft, values),
+    [rawDraft, body, values, skillName, skillDescription, slug]
   );
+
+  // Derived: frontmatter and filled body as they stand after any raw edits.
+  const current = useMemo(
+    () =>
+      rawDraft === null
+        ? {
+            name: skillName || "",
+            description: skillDescription || "",
+            body: fillPrompt(body, values),
+          }
+        : parseSkillMd(skillMd),
+    [rawDraft, skillMd, body, values, skillName, skillDescription]
+  );
+  const filled = current.body;
+  const name = slugify(current.name || skillName || slug);
 
   // Format availability
   const offerPreview = formats.includes("preview") || formats.includes("skillmd") || formats.includes("ready") || formats.includes("md");
@@ -214,8 +241,8 @@ export default function Workbench({
 
   // Derived: engineering SKILL.md (full file with frontmatter)
   const engSkillMd = useMemo(
-    () => buildSkillMd(slugify(localName || slug), localDesc || "", engBody),
-    [localName, localDesc, engBody, slug]
+    () => buildSkillMd(name, current.description, engBody),
+    [name, current.description, engBody]
   );
 
   // Derived: structure validation issues
@@ -238,15 +265,14 @@ export default function Workbench({
     }
   }, [filled]);
 
-  const filename = `${slugify(localName || slug)}.md`;
+  const filename = `${name}.md`;
 
   // Detect whether variables have been modified from their defaults
   const varsModified = useMemo(() => {
     return Object.keys(allVars).some((k) => values[k] !== (allVars[k] ?? ""));
   }, [values, allVars]);
 
-  const bodyModified = useMemo(() => editable !== body, [editable, body]);
-  const hasModifications = varsModified || bodyModified;
+  const hasModifications = varsModified || rawDraft !== null;
 
   const copy = async (text: string) => {
     try {
@@ -267,8 +293,7 @@ export default function Workbench({
   };
 
   const download = () => {
-    const content = format === "engineering" ? engSkillMd : skillMd;
-    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+    const blob = new Blob([exportText], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -284,9 +309,7 @@ export default function Workbench({
       const fresh: Record<string, string> = {};
       Object.keys(allVars).forEach((v) => (fresh[v] = allVars[v] ?? ""));
       setValues(fresh);
-      setEditable(body);
-      setLocalName(skillName || "");
-      setLocalDesc(skillDescription || "");
+      setRawDraft(null);
       setResetFlash(true);
       window.setTimeout(() => setResetFlash(false), 1600);
     };
@@ -295,14 +318,6 @@ export default function Workbench({
       return;
     }
     doReset();
-  };
-
-  // Handle Raw SKILL.md edits: parse frontmatter + body, update local state
-  const handleSkillMdEdit = (text: string) => {
-    const parsed = parseSkillMd(text);
-    if (parsed.name) setLocalName(parsed.name);
-    if (parsed.description) setLocalDesc(parsed.description);
-    setEditable(parsed.body);
   };
 
   const primaryLabel = isSkill ? "Copy skill" : "Copy prompt";
@@ -322,6 +337,10 @@ export default function Workbench({
 
   // Ensure current format is valid for available tabs
   const validFormat = toolbarTabs.some((t) => t.id === format) ? format : toolbarTabs[0]?.id ?? "preview";
+
+  // What Copy and Download hand over: the skill built on the Engineering tab
+  // once something has been filled in there, otherwise the SKILL.md.
+  const exportText = validFormat === "engineering" && engBody.trim() ? engSkillMd : skillMd;
 
   return (
     <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
@@ -349,7 +368,7 @@ export default function Workbench({
             )}
             <button
               type="button"
-              onClick={() => copy(skillMd)}
+              onClick={() => copy(exportText)}
               className={`rounded-full px-5 py-2 text-sm font-semibold text-[#15120e] shadow-sm transition-all hover:opacity-90 active:scale-95 ${
                 copied ? "bg-accent/60" : "bg-accent"
               }`}
@@ -415,13 +434,22 @@ export default function Workbench({
           )}
 
           {validFormat === "skillmd" && (
-            <textarea
-              value={skillMd}
-              onChange={(e) => handleSkillMdEdit(e.target.value)}
-              rows={14}
-              spellCheck={false}
-              className="w-full resize-y rounded-xl border border-line bg-surface2 p-4 font-mono text-[12px] leading-relaxed text-text outline-none focus:border-accent"
-            />
+            <>
+              <textarea
+                value={skillMd}
+                onChange={(e) => setRawDraft(e.target.value)}
+                rows={14}
+                spellCheck={false}
+                aria-label="SKILL.md source"
+                className="w-full resize-y rounded-xl border border-line bg-surface2 p-4 font-mono text-[12px] leading-relaxed text-text outline-none focus:border-accent"
+              />
+              {rawDraft !== null && detected.length > 0 && (
+                <p className="mt-2 text-xs text-faint">
+                  You've edited the file directly, so values already filled in no
+                  longer follow the variable fields. Reset to start again.
+                </p>
+              )}
+            </>
           )}
 
           {validFormat === "engineering" && (

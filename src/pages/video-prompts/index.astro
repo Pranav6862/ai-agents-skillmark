@@ -142,6 +142,7 @@ const VIDEO_PROMPTS = [
             <textarea
               class="vp-edit mono"
               id={`edit-${vp.slug}`}
+              aria-label={`Edit the ${vp.title} prompt`}
               rows="5"
               style="display:none"
             >{vp.prompt}</textarea>

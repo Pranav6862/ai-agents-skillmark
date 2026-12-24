@@ -76,9 +76,9 @@ export async function GET(context) {
   // Tools
   lines.push("## Tools");
   lines.push("");
+  // Tools have no page on this site, so only their source is listed.
   for (const r of resources.filter((x) => x.type === "tool")) {
     lines.push(`- **${r.title}** — ${r.description}`);
-    lines.push(`  URL: ${url(routeFor(r))}`);
     lines.push(`  Source: ${r.sourceUrl}`);
     lines.push("");
   }

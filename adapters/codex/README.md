@@ -6,7 +6,9 @@ skills follow the open Agent Skills spec (`SKILL.md` with `name` and
 
 ## Install with npx skills
 
-The `skills` CLI supports Codex as a target agent:
+The `skills` CLI (Node.js 22.20+) supports Codex as a target agent. These
+commands install Core skills; for a third-party skill, copy the command from its
+page on the site and add `-a codex`.
 
 ```bash
 # Install a specific skill for Codex
@@ -18,14 +20,17 @@ npx skills add Pranav6862/ai-agents-skillmark --skill <skill-name> -g -a codex
 
 ## Manual installation
 
-Skills are plain folders. Copy a skill into Codex's skills directory:
+Skills are plain folders. From a clone of this repository, copy a Core skill
+into Codex's skills directory:
 
 ```bash
-# Project-level (.agents/skills in your repo)
-cp -r skills/<skill-name> .agents/skills/
-
 # User-level (available in every repo)
-cp -r skills/<skill-name> ~/.agents/skills/
+mkdir -p ~/.agents/skills
+cp -r core/skills/<skill-name> ~/.agents/skills/
+
+# Project-level (.agents/skills in your own project)
+mkdir -p /path/to/your-project/.agents/skills
+cp -r core/skills/<skill-name> /path/to/your-project/.agents/skills/
 ```
 
 ## Skill directory structure

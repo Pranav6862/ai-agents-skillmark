@@ -18,7 +18,7 @@ const related = resources
   .slice(0, 3);
 
 // Pre-compute JSON-LD for the layout
-const guideUrl = "https://pranav6862.github.io/ai-agents-skillmark/guides/" + guide.slug;
+const guideUrl = "https://pranav6862.github.io/ai-agents-skillmark/guides/" + Astro.params.slug;
 const guideJsonld = {
   "@type": "TechArticle",
   name: guide.title,

@@ -299,7 +299,7 @@
       "author": "anthropics",
       "license": "See original repository",
       "sourceUrl": "https://github.com/anthropics/skills",
-      "installCommand": "npx skills add https://github.com/anthropics/skills --skill template",
+      "installCommand": "npx skills add https://github.com/anthropics/skills --skill template-skill",
       "tags": [
         "anthropics",
         "template",
@@ -359,13 +359,13 @@
       "author": "stripe",
       "license": "See original repository",
       "sourceUrl": "https://github.com/stripe/ai",
-      "installCommand": "npx skills add https://github.com/stripe/ai --skill upgrade-stripe",
       "tags": [
         "stripe",
         "upgrade-stripe",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "react-native-best-practices",
@@ -419,13 +419,13 @@
       "author": "vercel-labs",
       "license": "See original repository",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
-      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill next-best-practices",
       "tags": [
         "vercel-labs",
         "next-best-practices",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "next-cache-components",
@@ -434,13 +434,13 @@
       "author": "vercel-labs",
       "license": "See original repository",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
-      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill next-cache-components",
       "tags": [
         "vercel-labs",
         "next-cache-components",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "next-upgrade",
@@ -449,13 +449,13 @@
       "author": "vercel-labs",
       "license": "See original repository",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
-      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill next-upgrade",
       "tags": [
         "vercel-labs",
         "next-upgrade",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "composition-patterns",
@@ -464,7 +464,7 @@
       "author": "vercel-labs",
       "license": "See original repository",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
-      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill composition-patterns",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-composition-patterns",
       "tags": [
         "vercel-labs",
         "composition-patterns",
@@ -494,7 +494,7 @@
       "author": "vercel-labs",
       "license": "See original repository",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
-      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill react-best-practices",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-best-practices",
       "tags": [
         "vercel-labs",
         "react-best-practices",
@@ -509,7 +509,7 @@
       "author": "vercel-labs",
       "license": "See original repository",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions",
-      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill react-view-transitions",
+      "installCommand": "npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-view-transitions",
       "tags": [
         "vercel-labs",
         "react-view-transitions",
@@ -644,13 +644,13 @@
       "author": "cloudflare",
       "license": "See original repository",
       "sourceUrl": "https://github.com/cloudflare/skills",
-      "installCommand": "npx skills add https://github.com/cloudflare/skills --skill sandbox-sdk",
       "tags": [
         "cloudflare",
         "sandbox-sdk",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "web-perf",
@@ -704,7 +704,7 @@
       "author": "cloudflare",
       "license": "See original repository",
       "sourceUrl": "https://github.com/cloudflare/security-audit-skill",
-      "installCommand": "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit-skill",
+      "installCommand": "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit",
       "tags": [
         "cloudflare",
         "security-audit-skill",
@@ -854,13 +854,13 @@
       "author": "netlify",
       "license": "See original repository",
       "sourceUrl": "https://github.com/netlify/context-and-tools",
-      "installCommand": "npx skills add https://github.com/netlify/context-and-tools --skill netlify-cli-and-deploy",
       "tags": [
         "netlify",
         "netlify-cli-and-deploy",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "netlify-deploy",
@@ -899,7 +899,7 @@
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
-      "installCommand": "npx skills add https://github.com/expo/skills --skill building-native-ui",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-native-ui",
       "tags": [
         "expo",
         "building-native-ui",
@@ -914,7 +914,7 @@
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
-      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-api-routes",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill eas-hosting",
       "tags": [
         "expo",
         "expo-api-routes",
@@ -929,7 +929,7 @@
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
-      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-cicd-workflows",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill eas-workflows",
       "tags": [
         "expo",
         "expo-cicd-workflows",
@@ -944,7 +944,7 @@
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
-      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-deployment",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill eas-app-stores",
       "tags": [
         "expo",
         "expo-deployment",
@@ -974,13 +974,13 @@
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
-      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-tailwind-setup",
       "tags": [
         "expo",
         "expo-tailwind-setup",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "expo-ui-jetpack-compose",
@@ -989,13 +989,13 @@
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
-      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-ui-jetpack-compose",
       "tags": [
         "expo",
         "expo-ui-jetpack-compose",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "expo-ui-swift-ui",
@@ -1004,13 +1004,13 @@
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
-      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-ui-swift-ui",
       "tags": [
         "expo",
         "expo-ui-swift-ui",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "native-data-fetching",
@@ -1019,7 +1019,7 @@
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
-      "installCommand": "npx skills add https://github.com/expo/skills --skill native-data-fetching",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-data-fetching",
       "tags": [
         "expo",
         "native-data-fetching",
@@ -1034,7 +1034,7 @@
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
-      "installCommand": "npx skills add https://github.com/expo/skills --skill upgrading-expo",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-upgrade",
       "tags": [
         "expo",
         "upgrading-expo",
@@ -1049,7 +1049,7 @@
       "author": "expo",
       "license": "See original repository",
       "sourceUrl": "https://github.com/expo/skills",
-      "installCommand": "npx skills add https://github.com/expo/skills --skill use-dom",
+      "installCommand": "npx skills add https://github.com/expo/skills --skill expo-dom",
       "tags": [
         "expo",
         "use-dom",
@@ -1634,13 +1634,13 @@
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
-      "installCommand": "npx skills add https://github.com/openai/skills --skill spreadsheet",
       "tags": [
         "openai",
         "spreadsheet",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "transcribe",
@@ -1694,7 +1694,7 @@
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
-      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-code-connect-components",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill figma-code-connect-components",
       "tags": [
         "openai",
         "figma-code-connect-components",
@@ -1709,7 +1709,7 @@
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
-      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-create-design-system-rules",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill figma-create-design-system-rules",
       "tags": [
         "openai",
         "figma-create-design-system-rules",
@@ -1724,7 +1724,7 @@
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
-      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-create-new-file",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill figma-create-new-file",
       "tags": [
         "openai",
         "figma-create-new-file",
@@ -1739,7 +1739,7 @@
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
-      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-generate-design",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill figma-generate-design",
       "tags": [
         "openai",
         "figma-generate-design",
@@ -1754,7 +1754,7 @@
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
-      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-generate-library",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill figma-generate-library",
       "tags": [
         "openai",
         "figma-generate-library",
@@ -1769,7 +1769,7 @@
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
-      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-implement-design",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill figma-implement-design",
       "tags": [
         "openai",
         "figma-implement-design",
@@ -1784,7 +1784,7 @@
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
-      "installCommand": "npx skills add https://github.com/openai/skills --skill openai-figma-use",
+      "installCommand": "npx skills add https://github.com/openai/skills --skill figma-use",
       "tags": [
         "openai",
         "figma-use",
@@ -1799,13 +1799,13 @@
       "author": "openai",
       "license": "See original repository",
       "sourceUrl": "https://github.com/openai/skills",
-      "installCommand": "npx skills add https://github.com/openai/skills --skill slides",
       "tags": [
         "openai",
         "slides",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "figma-code-connect-components",
@@ -1814,7 +1814,7 @@
       "author": "figma",
       "license": "See original repository",
       "sourceUrl": "https://github.com/figma/mcp-server-guide",
-      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-code-connect-components",
+      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-code-connect",
       "tags": [
         "figma",
         "figma-code-connect-components",
@@ -1829,13 +1829,13 @@
       "author": "figma",
       "license": "See original repository",
       "sourceUrl": "https://github.com/figma/mcp-server-guide",
-      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-create-design-system-rules",
       "tags": [
         "figma",
         "figma-create-design-system-rules",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "figma-create-new-file",
@@ -1889,13 +1889,13 @@
       "author": "figma",
       "license": "See original repository",
       "sourceUrl": "https://github.com/figma/mcp-server-guide",
-      "installCommand": "npx skills add https://github.com/figma/mcp-server-guide --skill figma-implement-design",
       "tags": [
         "figma",
         "figma-implement-design",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "figma-use",
@@ -1919,13 +1919,13 @@
       "author": "firebase",
       "license": "See original repository",
       "sourceUrl": "https://github.com/firebase/agent-skills",
-      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill developing-genkit-dart",
       "tags": [
         "firebase",
         "developing-genkit-dart",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "developing-genkit-go",
@@ -1934,13 +1934,13 @@
       "author": "firebase",
       "license": "See original repository",
       "sourceUrl": "https://github.com/firebase/agent-skills",
-      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill developing-genkit-go",
       "tags": [
         "firebase",
         "developing-genkit-go",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "developing-genkit-js",
@@ -1949,13 +1949,13 @@
       "author": "firebase",
       "license": "See original repository",
       "sourceUrl": "https://github.com/firebase/agent-skills",
-      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill developing-genkit-js",
       "tags": [
         "firebase",
         "developing-genkit-js",
         "agent-skill",
         "voltagent"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "firebase-ai-logic-basics",
@@ -2024,7 +2024,7 @@
       "author": "firebase",
       "license": "See original repository",
       "sourceUrl": "https://github.com/firebase/agent-skills",
-      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-firestore-standard",
+      "installCommand": "npx skills add https://github.com/firebase/agent-skills --skill firebase-firestore",
       "tags": [
         "firebase",
         "firebase-firestore-standard",
@@ -2221,7 +2221,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/using-agent-skills/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill using-agent-skills",
       "tags": [
         "addyosmani",
         "using-agent-skills",
@@ -2236,7 +2236,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/interview-me/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill interview-me",
       "tags": [
         "addyosmani",
         "interview-me",
@@ -2251,7 +2251,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/idea-refine/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill idea-refine",
       "tags": [
         "addyosmani",
         "idea-refine",
@@ -2266,7 +2266,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/constraint-driven-development/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill constraint-driven-development",
       "tags": [
         "addyosmani",
         "constraint-driven-development",
@@ -2281,7 +2281,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/planning-and-task-breakdown/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill planning-and-task-breakdown",
       "tags": [
         "addyosmani",
         "planning-and-task-breakdown",
@@ -2296,7 +2296,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/incremental-implementation/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill incremental-implementation",
       "tags": [
         "addyosmani",
         "incremental-implementation",
@@ -2311,7 +2311,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/context-engineering/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill context-engineering",
       "tags": [
         "addyosmani",
         "context-engineering",
@@ -2326,7 +2326,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/source-driven-development/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill source-driven-development",
       "tags": [
         "addyosmani",
         "source-driven-development",
@@ -2341,7 +2341,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/doubt-driven-development/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill doubt-driven-development",
       "tags": [
         "addyosmani",
         "doubt-driven-development",
@@ -2356,7 +2356,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/api-and-interface-design/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill api-and-interface-design",
       "tags": [
         "addyosmani",
         "api-and-interface-design",
@@ -2371,7 +2371,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/browser-testing-with-devtools/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill browser-testing-with-devtools",
       "tags": [
         "addyosmani",
         "browser-testing-with-devtools",
@@ -2386,7 +2386,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill code-simplification",
       "tags": [
         "addyosmani",
         "code-simplification",
@@ -2401,7 +2401,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/git-workflow-and-versioning/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill git-workflow-and-versioning",
       "tags": [
         "addyosmani",
         "git-workflow-and-versioning",
@@ -2416,7 +2416,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/ci-cd-and-automation/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill ci-cd-and-automation",
       "tags": [
         "addyosmani",
         "ci-cd-and-automation",
@@ -2431,7 +2431,7 @@
       "author": "addyosmani",
       "license": "MIT",
       "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/main/skills/deprecation-and-migration/SKILL.md",
-      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills",
+      "installCommand": "npx skills add https://github.com/addyosmani/agent-skills --skill deprecation-and-migration",
       "tags": [
         "addyosmani",
         "deprecation-and-migration",
@@ -2701,7 +2701,7 @@
       "author": "MengTo",
       "license": "MIT",
       "sourceUrl": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/video-to-superprompt/SKILL.md",
-      "installCommand": "npx skills add https://github.com/MengTo/Skills",
+      "installCommand": "npx skills add https://github.com/MengTo/Skills --skill video-to-superprompt",
       "tags": [
         "mengto",
         "video-to-superprompt",
@@ -2716,7 +2716,7 @@
       "author": "MengTo",
       "license": "MIT",
       "sourceUrl": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/html-to-interaction-prompts/SKILL.md",
-      "installCommand": "npx skills add https://github.com/MengTo/Skills",
+      "installCommand": "npx skills add https://github.com/MengTo/Skills --skill html-to-interaction-prompts",
       "tags": [
         "mengto",
         "html-to-interaction-prompts",
@@ -2817,12 +2817,12 @@
       "author": "Leonxlnx",
       "license": "See skill",
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill",
-      "installCommand": "npx skills add https://github.com/Leonxlnx/taste-skill --skill gpt-taste",
       "tags": [
         "layout-variance",
         "typography",
         "motion"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "bencium-innovative-ux-designer",
@@ -2890,12 +2890,12 @@
       "author": "raphaelsalaja",
       "license": "See skill",
       "sourceUrl": "https://github.com/raphaelsalaja/skill",
-      "installCommand": "npx skills add https://github.com/raphaelsalaja/skill --skill 12-principles-of-animation",
       "tags": [
         "motion",
         "animation",
         "principles"
-      ]
+      ],
+      "unavailableUpstream": true
     },
     {
       "name": "improve-animations",

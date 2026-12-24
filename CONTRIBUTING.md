@@ -46,7 +46,16 @@ The data lives in `src/data/resources.json`. Add a new entry:
 ```
 
 It automatically appears on the skill page, commands index, search, and
-collection pages. No other files need changing.
+collection pages.
+
+Then check that the skill exists upstream and regenerate the manifest and
+plugin marketplaces, and commit the result:
+
+```bash
+node scripts/resolve-skill-paths.mjs
+node scripts/sync.mjs
+node scripts/validate.mjs
+```
 
 ### Adding a video prompt
 

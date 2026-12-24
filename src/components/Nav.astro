@@ -47,7 +47,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
 
 <header class="sticky top-0 z-50 h-16 border-b border-line bg-bg/85 backdrop-blur-md">
   <div class="mx-auto flex h-full max-w-6xl items-center gap-3 px-4 sm:px-6">
-    <a href={BASE + "/"} data-home-url={BASE + "/"} class="flex shrink-0 items-center gap-3" aria-label="Agent Skillmark home">
+    <a href={BASE + "/"} data-home-url={BASE + "/"} class="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Agent Skillmark home">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.6" />
         <path d="M8 16V8l8 8M8 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -56,12 +56,12 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
     </a>
 
     <!-- Primary nav — desktop -->
-    <nav class="ml-2 hidden items-center gap-1 lg:flex" aria-label="Primary">
+    <nav class="ml-2 hidden shrink-0 items-center gap-1 lg:flex" aria-label="Primary">
       {primaryLinks.map((l) => (
         <a
           href={l.href}
           aria-current={isActive(l.href) ? "page" : undefined}
-          class={`rounded-lg border px-3 py-2 text-sm transition-colors ${
+          class={`rounded-lg border px-2.5 py-2 text-sm transition-colors ${
             isActive(l.href)
               ? "border border-line bg-surface text-text font-medium dark:bg-white/15 dark:text-white dark:border-white/20"
               : "border-transparent text-muted hover:bg-surface2 hover:text-text"
@@ -79,7 +79,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-expanded="false"
           aria-haspopup="true"
           data-dropdown-trigger="prompts"
-          class={`flex items-center gap-1 rounded-lg border px-3 py-2 text-sm transition-colors ${
+          class={`flex items-center gap-1 rounded-lg border px-2.5 py-2 text-sm transition-colors ${
             promptActive
               ? "border border-line bg-surface text-text font-medium dark:bg-white/15 dark:text-white dark:border-white/20"
               : "border-transparent text-muted hover:bg-surface2 hover:text-text"
@@ -122,7 +122,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
           aria-haspopup="true"
           aria-label="More navigation"
           data-dropdown-trigger="more"
-          class="flex items-center gap-1 rounded-lg border border-transparent px-3 py-2 text-sm text-muted transition-colors hover:bg-surface2 hover:text-text"
+          class="flex items-center gap-1 rounded-lg border border-transparent px-2.5 py-2 text-sm text-muted transition-colors hover:bg-surface2 hover:text-text"
           onclick="window.__toggleDropdown('more')"
         >
           More
@@ -150,27 +150,27 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
       </div>
     </nav>
 
-    <div class="ml-auto flex items-center gap-2">
-      <!-- Compact search — only on large screens, clearly a quick search -->
-      <div class="hidden w-48 xl:block">
+    <div class="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2">
+      <!-- Compact search — only on large screens, takes whatever room is left -->
+      <div class="hidden min-w-0 max-w-48 flex-1 xl:block">
         <SearchBar resources={resources} compact placeholder="Search..." />
       </div>
       <a
         href={BASE + "/bookmarks"}
-        class="flex h-9 items-center gap-2 rounded-lg border border-line px-3 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+        class="hidden h-9 shrink-0 items-center gap-2 rounded-lg border border-line px-3 text-xs text-muted transition-colors hover:border-accent hover:text-accent min-[360px]:flex"
         aria-label="Saved resources — view your bookmarks"
         title="Saved resources"
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
         </svg>
-        <span class="hidden sm:inline">Saved</span>
+        <span class="hidden sm:inline lg:hidden">Saved</span>
       </a>
       <a
         href="https://github.com/Pranav6862/ai-agents-skillmark"
         target="_blank"
         rel="noopener noreferrer"
-        class="group inline-flex h-9 items-center gap-2 rounded-lg border border-line px-3 text-xs text-muted transition-colors hover:border-accent hover:text-accent no-after"
+        class="group hidden h-9 shrink-0 items-center gap-2 rounded-lg border border-line px-3 text-xs text-muted transition-colors hover:border-accent hover:text-accent no-after sm:inline-flex"
         aria-label="Star this project on GitHub"
         title="Star on GitHub"
       >
@@ -192,13 +192,13 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0">
           <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
         </svg>
-        <span class="hidden sm:inline">Star</span>
+        <span class="hidden sm:inline lg:hidden">Star</span>
       </a>
       <ThemeToggle />
       <!-- Mobile hamburger — opens the collapsible drawer below -->
       <button
         type="button"
-        class="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:bg-surface2 hover:text-text md:hidden"
+        class="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:bg-surface2 hover:text-text lg:hidden shrink-0"
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
@@ -215,8 +215,8 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
   </div>
 
   <!-- Mobile: collapsible nav drawer (hidden by default, toggled by hamburger) -->
-  <div id="mobile-nav-drawer" class="hidden border-t border-line bg-bg/95 backdrop-blur-md md:hidden">
-    <div class="px-4 pt-3 sm:px-6">
+  <div id="mobile-nav-drawer" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg lg:hidden">
+    <div class="px-4 py-3 sm:px-6">
       <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
         {primaryLinks.map((l) => (
           <a
@@ -263,6 +263,13 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
             {l.label}
           </a>
         ))}
+
+        <div class="my-1 h-px bg-line" />
+
+        <!-- Header controls that do not fit on smaller screens -->
+        <a href={BASE + "/search"} class="block rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface2 hover:text-text">Search</a>
+        <a href={BASE + "/bookmarks"} class="block rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface2 hover:text-text">Saved</a>
+        <a href="https://github.com/Pranav6862/ai-agents-skillmark" target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface2 hover:text-text sm:hidden">Star on GitHub</a>
       </nav>
     </div>
   </div>
@@ -274,6 +281,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
 
     // Shared active-dropdown state: null | "prompts" | "more"
     var activeDropdown = null;
+    var openedByHover = false;
     var closeTimer = null;
 
     function clearTimer() {
@@ -302,6 +310,7 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
         triggers[j].setAttribute("aria-expanded", "false");
       }
       activeDropdown = null;
+      openedByHover = false;
     }
 
     function openDropdown(name) {
@@ -314,7 +323,8 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
     }
 
     function toggleDropdown(name) {
-      if (activeDropdown === name) {
+      // The first click on a menu that hover opened keeps it open.
+      if (activeDropdown === name && !openedByHover) {
         closeAll();
       } else {
         openDropdown(name);
@@ -395,14 +405,17 @@ const promptActive = promptLinks.some((l) => isActive(l.href));
     for (var i = 0; i < wrappers.length; i++) {
       (function (wrapper) {
         var name = wrapper.getAttribute("data-dropdown-wrapper");
-        wrapper.addEventListener("mouseenter", function () {
+        // Touch taps also fire enter events; they are handled by click alone.
+        wrapper.addEventListener("pointerenter", function (e) {
+          if (e.pointerType !== "mouse") return;
           clearTimer();
           if (activeDropdown !== name) {
             openDropdown(name);
+            openedByHover = true;
           }
         });
-        wrapper.addEventListener("mouseleave", function () {
-          scheduleClose();
+        wrapper.addEventListener("pointerleave", function (e) {
+          if (e.pointerType === "mouse") scheduleClose();
         });
       })(wrappers[i]);
     }

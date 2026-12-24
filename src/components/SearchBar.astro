@@ -72,11 +72,11 @@ const searchData = JSON.stringify({
   typeLabels,
   verificationLabels,
   formatStars: formatStars.toString(),
-  baseUrl: BASE,
+  baseUrl: ROUTE_BASE,
 }).replace(/</g, "\\u003c");
 ---
 
-<div class="relative w-full" data-searchbar>
+<div class="relative w-full" data-searchbar data-compact={compact ? "" : undefined}>
   <div
     class={`relative flex items-center rounded-full border border-line bg-surface transition-colors ${compact ? "px-4 py-2" : "px-5 py-4"}`}
     data-search-input-wrap

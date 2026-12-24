@@ -19,6 +19,8 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { githubRepo, skillName } from "./lib/skills.mjs";
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 
@@ -152,11 +154,16 @@ function main() {
   }
 
   // ── Install paths ────────────────────────────────────────────
+  const skillPaths = JSON.parse(
+    readFileSync(join(ROOT, "src", "data", "skill-paths.json"), "utf8")
+  ).repos;
   for (const r of resources) {
     if (!r.installPath) continue;
     let expected;
     if (r.type === "skill") {
-      expected = r.core ? `core/skills/${r.slug}` : `skills/${r.slug}`;
+      expected = r.core
+        ? `core/skills/${r.slug}`
+        : (skillPaths[githubRepo(r.sourceUrl)]?.[skillName(r)] ?? `skills/${r.slug}`);
     } else if (r.type === "repo") {
       expected = `.`;
     } else {
@@ -183,6 +190,8 @@ function main() {
   }
 
   // ── Plugin marketplaces ───────────────────────────────────────
+  // Shapes follow each client's schema; `claude plugin validate .` is the
+  // authoritative check for the Claude file.
   const claudePath = join(ROOT, ".claude-plugin", "marketplace.json");
   check(".claude-plugin/marketplace.json exists", existsSync(claudePath));
   if (existsSync(claudePath)) {
@@ -192,12 +201,26 @@ function main() {
     check("claude marketplace has owner", !!claude.owner);
     check("claude marketplace has plugins array", Array.isArray(claude.plugins));
     if (Array.isArray(claude.plugins)) {
+      const names = claude.plugins.map((p) => p.name);
+      check("claude plugin names are unique", new Set(names).size === names.length);
       for (const p of claude.plugins) {
-        check(`claude plugin ${p.name}: has source`, !!p.source);
-        check(`claude plugin ${p.name}: has skills array`, Array.isArray(p.skills));
-        if (Array.isArray(p.skills)) {
+        const local = typeof p.source === "string";
+        check(
+          `claude plugin ${p.name}: source is a ./ path or has a "source" type`,
+          local ? p.source.startsWith("./") : typeof p.source?.source === "string"
+        );
+        check(
+          `claude plugin ${p.name}: skills are ./ paths`,
+          Array.isArray(p.skills) &&
+            p.skills.length > 0 &&
+            p.skills.every((s) => typeof s === "string" && s.startsWith("./"))
+        );
+        if (local && Array.isArray(p.skills)) {
           for (const s of p.skills) {
-            check(`claude plugin ${p.name}: skill ${s.name} has source`, !!s.source);
+            check(
+              `claude plugin ${p.name}: ${s} has a SKILL.md`,
+              existsSync(join(ROOT, p.source, s, "SKILL.md"))
+            );
           }
         }
       }
@@ -212,6 +235,15 @@ function main() {
     check("cursor marketplace has name", !!cursor.name);
     check("cursor marketplace has owner", !!cursor.owner);
     check("cursor marketplace has plugins array", Array.isArray(cursor.plugins));
+    for (const p of cursor.plugins ?? []) {
+      const manifestFile = join(ROOT, String(p.source), ".cursor-plugin", "plugin.json");
+      check(
+        `cursor plugin ${p.name}: source is a folder with a matching plugin.json`,
+        typeof p.source === "string" &&
+          existsSync(manifestFile) &&
+          JSON.parse(readFileSync(manifestFile, "utf8")).name === p.name
+      );
+    }
   }
 
   // ── Summary ───────────────────────────────────────────────────

@@ -13,9 +13,9 @@ export function getStaticPaths() {
   });
 }
 
-const { slug, meta, matches } = Astro.props;
+const { meta, matches } = Astro.props;
 const count = matches.length;
-const allPlatforms = PLATFORMS.filter((p) => p.slug !== slug);
+const allPlatforms = PLATFORMS.filter((p) => p.slug !== meta.slug);
 ---
 
 <BaseLayout
