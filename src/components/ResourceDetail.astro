@@ -284,7 +284,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
       </section>
     )}
 
-    {r.workbench && r.workbench.body && (
+    {!isSkill && r.workbench && r.workbench.body && (
       <section class="mt-10 scroll-mt-24" data-static-body>
         <div class="mb-3">
           <span class="mono-label">
@@ -325,20 +325,35 @@ const licenseHref = licenseUrl(r.sourceUrl);
     )}
 
     <!-- For skills: Workbench (copy-first) appears right after metadata -->
-    {isSkill && r.workbench && (
-      <section class="mt-10 scroll-mt-24">
-        <Workbench
-          client:load
-          slug={r.slug}
-          body={r.workbench.body}
-          variables={r.workbench.variables}
-          skillName={r.title}
-          skillDescription={r.description}
-          installGuide={r.installGuide}
-          formats={["preview", "skillmd"]}
-        />
-      </section>
-    )}
+    {isSkill && (() => {
+      const fallbackBody = [
+        `# ${r.title}`,
+        ``,
+        r.description,
+        ``,
+        ...(r.whenToUse && r.whenToUse.length > 0
+          ? [`## When to use`, ...r.whenToUse.map((w) => `- ${w}`), ``]
+          : []),
+        ...(r.tags && r.tags.length > 0 ? [`## Focus areas`, r.tags.join(", "), ``] : []),
+        `## Source`,
+        r.sourceUrl,
+      ].join("\n");
+      const wbBody = r.workbench?.body?.trim() ? r.workbench.body : fallbackBody;
+      return (
+        <section class="mt-10 scroll-mt-24">
+          <Workbench
+            client:load
+            slug={r.slug}
+            body={wbBody}
+            variables={r.workbench?.variables}
+            skillName={r.title}
+            skillDescription={r.description}
+            installGuide={r.installGuide}
+            formats={["preview", "skillmd"]}
+          />
+        </section>
+      );
+    })()}
 
     <!-- File path matrix — exact project & global skill directories per agent,
          sourced from the official vercel-labs/skills agents documentation.

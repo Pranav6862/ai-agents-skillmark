@@ -257,6 +257,30 @@ const canonicalUrl = url.startsWith("http")
         }
         localStorage.setItem("skillmark:lastVisit", String(Date.now()));
       } catch (e) {}
+
+      // React Bits-inspired ClickSpark on interactive clicks
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.addEventListener("pointerdown", (e) => {
+          const target = e.target as HTMLElement | null;
+          if (!target || !target.closest("a, button, [role='button']")) return;
+          const spark = document.createElement("div");
+          spark.setAttribute("aria-hidden", "true");
+          spark.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:0;height:0;pointer-events:none;z-index:9999;`;
+          const rays = 8;
+          for (let i = 0; i < rays; i++) {
+            const angle = (i * 360) / rays;
+            const ray = document.createElement("span");
+            ray.style.cssText = `position:absolute;left:0;top:0;width:8px;height:2px;border-radius:999px;background:#f59e0b;transform-origin:0 50%;transform:rotate(${angle}deg) translateX(4px) scaleX(1);opacity:0.95;transition:transform 420ms cubic-bezier(0.22,1,0.36,1),opacity 420ms ease-out;`;
+            spark.appendChild(ray);
+            requestAnimationFrame(() => {
+              ray.style.transform = `rotate(${angle}deg) translateX(22px) scaleX(0.25)`;
+              ray.style.opacity = "0";
+            });
+          }
+          document.body.appendChild(spark);
+          window.setTimeout(() => spark.remove(), 450);
+        }, { passive: true });
+      }
     </script>
   </body>
 </html>
