@@ -12086,6 +12086,52 @@
         "templates",
         "registry"
       ]
+    },
+    {
+      "id": "repo-unclecode-crawl4ai",
+      "slug": "unclecode-crawl4ai",
+      "type": "repo",
+      "title": "Crawl4AI",
+      "category": "Developer",
+      "subcategory": "Web Scraping & Data",
+      "description": "Open-source LLM-friendly web crawler and scraper built for AI agents. Turns any webpage into clean Markdown, structured JSON, or extracted data with self-hostable Apache-2.0 core and MCP/agent integration.",
+      "sourceUrl": "https://github.com/unclecode/crawl4ai",
+      "author": "unclecode",
+      "authorUrl": "https://github.com/unclecode",
+      "platform": "Multi-platform",
+      "license": "Apache-2.0",
+      "compatibility": [
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "Gemini CLI",
+        "MCP"
+      ],
+      "pricing": "Free",
+      "verification": "verified",
+      "featured": true,
+      "trending": true,
+      "stars": 89374,
+      "tags": [
+        "crawler",
+        "web-scraping",
+        "ai-agents",
+        "markdown",
+        "data-extraction",
+        "llm"
+      ],
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "verificationDate": "2026-12-22",
+      "verificationMethod": "Repository reviewed on GitHub",
+      "status": "published",
+      "changelog": [
+        "Initial publication."
+      ],
+      "related": [
+        "mcp-fetch",
+        "mcp-playwright"
+      ]
     }
   ],
   "collections": [

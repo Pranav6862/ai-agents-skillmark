@@ -79,14 +79,38 @@ const canonicalUrl = url.startsWith("http")
           document.documentElement.dataset.theme = "paper";
         }
       })();
-      // Lightweight pointer tracking for .spotlight-card hover glow
-      document.addEventListener("pointermove", function (e) {
-        var card = e.target && e.target.closest ? e.target.closest(".spotlight-card") : null;
-        if (!card) return;
-        var rect = card.getBoundingClientRect();
-        card.style.setProperty("--mouse-x", (e.clientX - rect.left) + "px");
-        card.style.setProperty("--mouse-y", (e.clientY - rect.top) + "px");
-      }, { passive: true });
+      // Lightweight pointer tracking for .spotlight-card hover glow + 3D tilt + glare
+      (function () {
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var MAX_TILT = 10;
+
+        document.addEventListener("pointermove", function (e) {
+          var card = e.target && e.target.closest ? e.target.closest(".spotlight-card") : null;
+          if (!card) return;
+          var rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          var py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+          card.style.setProperty("--mouse-x", (e.clientX - rect.left) + "px");
+          card.style.setProperty("--mouse-y", (e.clientY - rect.top) + "px");
+          if (!reduceMotion) {
+            card.classList.add("is-hover", "is-tilting");
+            card.style.setProperty("--tilt-ry", ((px - 0.5) * MAX_TILT).toFixed(2) + "deg");
+            card.style.setProperty("--tilt-rx", ((0.5 - py) * MAX_TILT).toFixed(2) + "deg");
+            card.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+            card.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+          }
+        }, { passive: true });
+
+        document.addEventListener("pointerout", function (e) {
+          var card = e.target && e.target.closest ? e.target.closest(".spotlight-card") : null;
+          if (!card) return;
+          if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+          card.classList.remove("is-hover", "is-tilting");
+          card.style.setProperty("--tilt-rx", "0deg");
+          card.style.setProperty("--tilt-ry", "0deg");
+        });
+      })();
       // Bencho-inspired subtle Web Audio tactile tick on copy/theme actions
       (function () {
         var ctx = null;
