@@ -1,42 +1,64 @@
+```text
+   _____ __ __ __                __
+  / ___// //_// /___ ___  ____ _/ /__
+  \__ \/ ,<  / / __ `__ \/ __ `/ //_/
+ ___/ / /| |/ / / / / / / /_/ / ,<
+/____/_/ |_/_/_/ /_/ /_/\__,_/_/|_|
+```
+
 # Agent Skillmark
 
-A curated, verified library of AI agent skills, prompts, commands and video
-prompts — built to be fast, honest, and copy-paste ready. No account, no
-tracking, no noise.
+> A curated, verified index of AI agent skills, MCP servers, prompts, and web finds — built to be fast, honest, and copy-paste ready. No account, no tracking, no noise.
 
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Astro](https://img.shields.io/badge/Astro-5-2a2a2a?logo=astro&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?logo=tailwindcss&logoColor=white)
-![Types](https://img.shields.io/badge/TypeScript-ready-3178c6?logo=typescript&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Astro](https://img.shields.io/badge/Astro-5-2a2a2a?logo=astro&logoColor=white)](https://astro.build)
+[![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)](https://react.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-ready-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-**[Browse the library →](https://pranav6862.github.io/ai-agents-skillmark/)**
+**[Browse the library ->](https://pranav6862.github.io/ai-agents-skillmark/)**
 
-## What's in the library
+---
 
-- **Skills** — production-grade engineering skills for AI coding agents (TDD,
-  code review, debugging, performance, accessibility, and more)
-- **Prompts** — ready-to-use prompt templates with editable variables
-- **Commands** — unified install-command index across all resources
-- **Video prompts** — copy-paste prompts tuned for Higgsfield, Runway and
-  general video generation tools, with inline edit and copy
-- **Briefings** — short, fast news digest of the agent skills ecosystem
-- **Collections** — hand-picked sets with real selection criteria
-- **Blog** — practical list-style posts on skills, prompts and MCP servers
+## :: Index
 
-## Tech stack
+- **Core** (`/core`) — Skillmark's own first-party engineering & UI/UX skills
+- **Skills** (`/skills`) — Production-grade skills for Claude Code, Cursor, Codex, and Gemini CLI
+- **UI/UX** (`/ui-ux`) — Anti-slop design systems, motion, and frontend quality skills
+- **Repos** (`/repos`) — High-signal GitHub repositories for agent workflows
+- **MCP** (`/mcp`) — Verified Model Context Protocol servers
+- **Web Finds** (`/toolkit`) — Curated UI/UX libraries, shaders, inspiration, and stack tools
+- **Prompts & Video** (`/prompts`, `/video-prompts`) — Editable prompt templates
+- **Commands** (`/commands`) — Unified install-command index across all resources
+- **Briefings & Blog** (`/briefings`, `/blog`) — Ecosystem updates and practical guides
 
-- **Astro 5** — static site generator
-- **React 19** — interactive islands (search, bookmarks, workbench, intro)
-- **Three.js / React Three Fiber** — cinematic intro particle system
-- **Tailwind CSS 4** — utility-first styling with CSS custom properties
-- **FlexSearch** — client-side search, no server needed
+---
 
-## Getting started
+## :: Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | **Astro 5** (static, 340+ pre-rendered pages) |
+| Islands | **React 19** (search, workbench, bookmarks, metal pills) |
+| 3D / Shaders | **Three.js** / React Three Fiber / `metal-fx` |
+| Styling | **Tailwind CSS 4** + CSS custom properties |
+| Search | **FlexSearch** (100% client-side, zero backend) |
+
+---
+
+## :: Quickstart
+
+Requires **Node.js 20+**.
 
 ```bash
 # Install dependencies
 npm install
+
+# Sync manifest & public/skills.json
+node scripts/sync.mjs
+
+# Validate all resources & links
+node scripts/validate.mjs
 
 # Start dev server (http://localhost:4321)
 npm run dev
@@ -44,54 +66,44 @@ npm run dev
 # Build for production
 npm run build
 
-# Preview the production build
+# Preview production build
 npm run preview
-
-# Serve the built dist/ with a minimal static server
-npm start
 ```
 
-Requires Node.js 20+.
+---
 
-## Project structure
+## :: Architecture
 
-```
+```text
 src/
-├── components/        # Reusable components (Astro + React)
-│   ├── ParticleIntro.tsx   # Cinematic intro overlay
+├── components/         # Astro + React UI islands
+│   ├── Nav.astro           # Responsive header + search + theme toggle
+│   ├── MetalPill.tsx       # Theme-aware WebGL gold pill
+│   ├── LibraryBrowser.tsx  # Filterable resource grid
 │   ├── Workbench.tsx       # Interactive prompt workbench
-│   ├── SearchBar.astro     # Client-side search
-│   ├── LibraryBrowser.tsx  # Resource grid with filters
-│   ├── ResourceDetail.astro # Skill/resource detail page
 │   └── ...
-├── data/              # All content data (source of truth)
-│   ├── resources.json      # Resource library + collections + guides
-│   ├── resources.ts        # TypeScript re-export
-│   ├── briefings.json      # News digest items
-│   ├── blog.json           # Blog posts
-│   ├── platforms.ts        # Platform pages
-│   └── topics.ts           # Topic pages
-├── pages/             # Routes (file-based routing)
-│   ├── index.astro         # Home
-│   ├── skills/             # Skill listing + detail pages
-│   ├── commands/           # Unified install index
-│   ├── briefings/          # News digest
-│   ├── video-prompts/      # Video prompt library
-│   ├── collections/        # Curated collections
-│   ├── blog/               # Blog
+├── data/               # Source of truth
+│   ├── resources.json      # Skills, repos, MCPs, prompts, collections, guides
+│   ├── briefings.json      # Ecosystem news digest
+│   ├── blog.json           # Articles
+│   └── platforms.ts        # Platform-specific pages
+├── pages/              # File-based routes (340+ static pages)
+│   ├── toolkit/            # Web Finds (/toolkit)
+│   ├── skills/             # Skill index + detail pages
+│   ├── core/               # First-party Skillmark Core skills
+│   ├── mcp/                # MCP server directory
 │   └── ...
 ├── layouts/
-│   └── BaseLayout.astro    # Shared layout (head, nav, footer, scripts)
-├── lib/
-│   └── utils.ts            # Shared utilities
+│   └── BaseLayout.astro    # Head, SEO/JSON-LD, nav, footer, 3D tilt handler
 └── styles/
-    └── global.css          # Global styles, CSS variables, animations
+    └── global.css          # Design tokens, ink/paper themes, animations
 ```
 
-## Data model
+---
 
-`src/data/resources.json` is the **source of truth** for all resources.
-Each entry has:
+## :: Data Model
+
+`src/data/resources.json` is the **single source of truth**. Every entry follows:
 
 ```json
 {
@@ -112,105 +124,4 @@ Each entry has:
 }
 ```
 
-To add a new resource, add an entry to `resources.json` and it appears
-automatically across skills, commands, collections and the search index.
-
-## Adding new content
-
-### Adding a skill
-1. Add an entry to `src/data/resources.json`
-2. Set `type: "skill"`, `slug`, `title`, `sourceUrl`, `installCommand`
-3. The skill page, install command index, search, and collection pages
-   all update automatically
-
-### Adding a video prompt
-1. Add an entry to the `VIDEO_PROMPTS` array in
-   `src/pages/video-prompts/index.astro`
-2. Set `slug`, `title`, `description`, and `prompt`
-
-### Adding a briefing
-1. Add an entry to `src/data/briefings.json`
-2. Set `title`, `summary`, `date`, `tag`, `sourceUrl`
-
-## Skillmark Core
-
-Agent Skillmark ships an original collection of interconnected workflow
-skills — **Skillmark Core** — covering the full software development
-lifecycle: Discover → Scope → Design → Execute → Validate → Inspect →
-Deliver, plus standalone skills for debugging, testing, review, security,
-performance, documentation and technical debt.
-
-A separate **Anti-Slop Pack** collects the UI/UX and design-quality
-skills into one installable set.
-
-### Install the full Core Pack
-
-Installs all 24 skills in one command. Uses the universal
-`npx skills` installer — no plugin required.
-
-```
-npx skills add Pranav6862/ai-agents-skillmark --skill '*' -a claude-code
-```
-
-### Install the Anti-Slop Pack (10 UI/UX skills)
-
-```
-npx skills add Pranav6862/ai-agents-skillmark \
-  --skill skillmark-ui-review \
-  --skill skillmark-anti-slop \
-  --skill skillmark-design-system \
-  --skill skillmark-responsive \
-  --skill skillmark-accessibility \
-  --skill skillmark-motion \
-  --skill skillmark-frontend-quality \
-  --skill skillmark-ui-implementation \
-  --skill skillmark-interface-states \
-  --skill skillmark-state-management \
-  -a claude-code
-```
-
-### Install a single skill
-
-```
-npx skills add Pranav6862/ai-agents-skillmark --skill skillmark-discover
-```
-
-### Claude Code plugin
-
-```
-/plugin marketplace add Pranav6862/ai-agents-skillmark
-/plugin install skillmark-core@agent-skillmark
-```
-
-The skill source files live in `core/skills/<slug>/SKILL.md`. Each skill
-follows the Agent Skills format with `name` and `description` frontmatter.
-
-## Install as a plugin
-
-Agent Skillmark exposes a Claude Code plugin marketplace. Add it directly:
-
-```
-/plugin marketplace add Pranav6862/ai-agents-skillmark
-```
-
-The catalog in `.claude-plugin/marketplace.json` holds `skillmark-core` plus
-one plugin per source repository for the listed third-party skills, for example
-`skillmark-anthropics-skills`. Third-party content is fetched from the original
-repositories. See the [Claude Code guide](./adapters/claude/README.md).
-
-## Licensing & attribution
-
-Third-party skills and resources are hosted under their original MIT
-licenses. Copyright notices are preserved and attributed to their authors.
-Every resource page links to the source repository and its LICENSE file.
-
-This project's own code is released under the MIT License.
-
-## Contributing
-
-Contributions are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for
-guidelines.
-
-## Contributors
-
-- [Pranav](https://github.com/Pranav6862)
+After editing `resources.json`, run `node scripts/sync.mjs` and `node scripts/validate.mjs` before building.
