@@ -28,7 +28,7 @@
 - **UI/UX** (`/ui-ux`) — Anti-slop design systems, motion, and frontend quality skills
 - **Repos** (`/repos`) — High-signal GitHub repositories for agent workflows
 - **MCP** (`/mcp`) — Verified Model Context Protocol servers
-- **Web Tools** (`/toolkit`) — Curated UI/UX libraries, shaders, inspiration, and stack tools
+- **Web Tools** (`/web-tools`) — Curated UI/UX libraries, shaders, inspiration, and stack tools
 - **Prompts & Video** (`/prompts`, `/video-prompts`) — Editable prompt templates
 - **Commands** (`/commands`) — Unified install-command index across all resources
 - **Briefings & Blog** (`/briefings`, `/blog`) — Ecosystem updates and practical guides
@@ -89,7 +89,7 @@ src/
 │   ├── blog.json           # Articles
 │   └── platforms.ts        # Platform-specific pages
 ├── pages/              # File-based routes (340+ static pages)
-│   ├── toolkit/            # Web Tools (/toolkit)
+│   ├── web-tools/        # Web Tools (/web-tools)
 │   ├── skills/             # Skill index + detail pages
 │   ├── core/               # First-party Skillmark Core skills
 │   ├── mcp/                # MCP server directory
