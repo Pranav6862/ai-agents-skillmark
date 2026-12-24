@@ -1595,3 +1595,18 @@ a[target="_blank"]::after {
 }
 .cmd-row__copy:hover { border-color: var(--c-accent); }
 
+
+/* ══ ASCII wake ════════════════════════════════════════════ */
+.asc {
+  position: relative;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.asc-canvas {
+  display: block;
+  color: var(--ink);
+}
