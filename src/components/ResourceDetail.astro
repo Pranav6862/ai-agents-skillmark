@@ -284,46 +284,6 @@ const licenseHref = licenseUrl(r.sourceUrl);
       </section>
     )}
 
-    {!isSkill && r.workbench && r.workbench.body && (
-      <section class="mt-10 scroll-mt-24" data-static-body>
-        <div class="mb-3">
-          <span class="mono-label">
-            {isSkill ? "Skill definition" : r.type === "prompt" ? "Prompt template" : "Resource content"}
-          </span>
-        </div>
-        {(() => {
-      const rendered = marked.parse(r.workbench.body);
-      const codeBlocks = rendered.match(/<pre>[\s\S]*?<\/pre>/g) || [];
-      let html = rendered;
-      for (const block of codeBlocks) {
-        const code = block.replace(/^<pre>/, "").replace(/<\/pre>$/, "");
-        // A replacer function keeps "$" sequences in the code literal.
-        html = html.replace(
-          block,
-          () => `<div class="code-block-wrap"><button type="button" class="code-block-copy" data-copy-code aria-label="Copy code">Copy</button><pre class="code-block-pre">${code}</pre></div>`
-        );
-      }
-      return (
-        <div
-          class="mt-5 rounded-2xl border border-line bg-surface p-5 sm:p-6 skill-body-static prose-skillmark"
-        >
-          <div class="sticky top-20 z-20 -mb-8 flex justify-end pointer-events-none">
-            <button
-              type="button"
-              class="copy-all-btn pointer-events-auto backdrop-blur-md active:scale-[0.97]"
-              data-copy-all={r.workbench.body}
-              aria-label="Copy all content"
-            >
-              Copy all
-            </button>
-          </div>
-          <div set:html={html} />
-        </div>
-      );
-    })()}
-      </section>
-    )}
-
     <!-- For skills: Workbench (copy-first) appears right after metadata -->
     {isSkill && (() => {
       const fallbackBody = [
