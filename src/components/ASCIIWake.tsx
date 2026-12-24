@@ -60,34 +60,37 @@ export const RAMPS: Record<string, string[]> = {
 const REACTOR = 112;
 const TAU = Math.PI * 2;
 const RING_SEGS = 8; /* segments in the outer ring, and spokes between them */
-const TEETH = 16; /* teeth on the gear ring */
+const TEETH = 12; /* teeth on the gear ring */
+/* half the width of a spoke, px: wide enough that a dot grid still reads it as a line */
+const SPOKE_HALF = 7.5;
 function reactor(x: number, y: number, dark: boolean) {
   /* no band lighter than a third of a full dot: the faintest still
      reads as a band, and is still a field the wake can write on */
   const lit = (v: number) => 0.35 + 0.65 * clamp(dark ? v : 1.09 - v, 0, 1);
-  const r = Math.hypot(x, y) / REACTOR;
+  const dist = Math.hypot(x, y);
+  const r = dist / REACTOR;
   if (r > 1) return 0;
   const a = Math.atan2(y, x) + TAU;
-  /* the solid centre */
-  if (r < 0.19) return lit(0.96 - 0.2 * clamp(r / 0.19, 0, 1));
+  /* how far the angle is from the nearest spoke, as a fraction of a segment, 0 to 0.5 */
+  const seg = ((a / (TAU / RING_SEGS)) % 1 + 1) % 1;
+  const fromSpoke = Math.min(seg, 1 - seg);
+  /* the solid centre: large enough to read as the core */
+  if (r < 0.22) return lit(0.96 - 0.2 * clamp(r / 0.22, 0, 1));
   /* the gear ring: teeth around the centre, with gaps between them */
-  if (r < 0.3) {
+  if (r < 0.34) {
     const f = ((a / (TAU / TEETH)) % 1 + 1) % 1;
-    return f < 0.5 ? lit(0.8) : 0;
+    return f < 0.55 ? lit(0.8) : 0;
   }
-  /* the spokes: eight, running from the gear ring out to the outer ring */
-  if (r < 0.8) {
-    const f = ((a / (TAU / RING_SEGS)) % 1 + 1) % 1;
-    const toSpoke = Math.min(f, 1 - f);
-    return toSpoke < 0.045 ? lit(0.7) : 0;
+  /* the spokes: eight bands from the gear ring out to the outer ring */
+  if (r < 0.78) {
+    const across = Math.abs(dist * Math.sin(fromSpoke * TAU / RING_SEGS));
+    return across < SPOKE_HALF ? lit(0.7) : 0;
   }
   /* the outer ring, broken into eight segments, one gap at each spoke */
   if (r < 0.96) {
-    const f = ((a / (TAU / RING_SEGS)) % 1 + 1) % 1;
-    const toSpoke = Math.min(f, 1 - f);
-    if (toSpoke < 0.09) return 0;
+    if (fromSpoke < 0.08) return 0;
     /* the top of the ring is the brightest */
-    return lit(0.9 - 0.25 * (r - 0.8) / 0.16);
+    return lit(0.9 - 0.25 * (r - 0.78) / 0.18);
   }
   return 0;
 }
