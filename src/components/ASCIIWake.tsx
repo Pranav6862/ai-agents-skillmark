@@ -2,9 +2,9 @@
  * ASCII wake — from Bencho (bencho.dev), MIT licensed: https://bencho.dev/licence
  * Adapted to this project's tokens: the ink colour comes from --c-text through
  * the .asc-canvas rule in global.css. No new globals are defined.
- * Shape: the arc reactor, front view (bezel, twelve coil blocks, eight lamps,
- * solid core). The earlier Mark I round version is saved at
- * docs/reference/ASCIIWake-arc-reactor-mark1.tsx. The wake, shimmer,
+ * Shape: the arc reactor as it is commonly drawn for the web (segmented outer
+ * ring, eight spokes, toothed gear ring, solid centre). The Mark I version is
+ * saved at docs/reference/ASCIIWake-arc-reactor-mark1.tsx. The wake, shimmer,
  * lean and ring logic are unchanged.
  */
 import { useEffect, useRef } from "react";
@@ -45,21 +45,24 @@ export const RAMPS: Record<string, string[]> = {
   Binary: [" ", ".", ":", "0", "1"],
 };
 
-/* ── the shape: the arc reactor, front view ─────────────────
-   Taken from the front-on picture of the Mark I reactor, outside in:
-   a thick bezel ring; a dark recess; twelve copper coil blocks standing
-   round the edge of the housing with gaps between them; a dim housing
-   ring; a dark groove; eight bright lamps in a ring; and a solid core.
+/* ── the shape: the arc reactor as it is drawn for the web ──
+   The common form of the reactor in logos, icons and fan art: a thick
+   outer ring broken into eight segments, eight spokes running inward from
+   the gaps, a toothed gear ring, and a solid centre. Lit from above, so
+   the top of the outer ring is the brightest band.
    Returns the dot size directly, 0 to 1.
 
    The dots are the ink, so which band is dense depends on the page:
-   on dark the dots are light and the lamps are the dense part; on
-   light they are dark, so the lamps print sparse. `lit` is the dot size
-   for a band's light: the same value, read the right way round for the page. */
+   on dark the dots are light and the lit top is the dense one; on
+   light they are dark, so it is printed like a halftone — the lit top
+   sparse, the shaded side dense. `lit` is the dot size for a band's
+   light: the same value, read the right way round for the page. */
 const REACTOR = 112;
 const TAU = Math.PI * 2;
-const COILS = 12; /* copper coil blocks round the edge */
-const LAMPS = 8; /* bright lamps in the ring */
+const RING_SEGS = 8; /* segments in the outer ring, and spokes between them */
+const TEETH = 12; /* teeth on the gear ring */
+/* half the width of a spoke, px: wide enough that a dot grid still reads it as a line */
+const SPOKE_HALF = 7.5;
 function reactor(x: number, y: number, dark: boolean) {
   /* no band lighter than a third of a full dot: the faintest still
      reads as a band, and is still a field the wake can write on */
@@ -68,26 +71,28 @@ function reactor(x: number, y: number, dark: boolean) {
   const r = dist / REACTOR;
   if (r > 1) return 0;
   const a = Math.atan2(y, x) + TAU;
-  /* where the angle sits within one coil's pitch, 0 to 1 */
-  const coil = ((a / (TAU / COILS)) % 1 + 1) % 1;
-  const lamp = ((a / (TAU / LAMPS)) % 1 + 1) % 1;
-  /* the bezel: the solid bright outer ring */
-  if (r >= 0.86) return lit(0.9);
-  /* the dark recess between the bezel and the coils */
-  if (r >= 0.78) return 0;
-  /* the coil blocks: twelve copper blocks, each about three fifths of its pitch */
-  if (r >= 0.54) return Math.abs(coil - 0.5) < 0.3 ? lit(0.8) : 0;
-  /* the dim housing ring */
-  if (r >= 0.44) return lit(0.45);
-  /* the dark groove between the housing and the lamps */
-  if (r >= 0.4) return 0;
-  /* the lamps: eight bright blobs in a ring */
-  if (r >= 0.3) return Math.abs(lamp - 0.5) < 0.26 ? lit(1) : 0;
-  /* the dark groove round the core */
-  if (r >= 0.26) return 0;
-  /* the solid core, with a small dark centre */
-  if (r < 0.06) return 0;
-  return lit(0.96);
+  /* how far the angle is from the nearest spoke, as a fraction of a segment, 0 to 0.5 */
+  const seg = ((a / (TAU / RING_SEGS)) % 1 + 1) % 1;
+  const fromSpoke = Math.min(seg, 1 - seg);
+  /* the solid centre: large enough to read as the core */
+  if (r < 0.22) return lit(0.96 - 0.2 * clamp(r / 0.22, 0, 1));
+  /* the gear ring: teeth around the centre, with gaps between them */
+  if (r < 0.34) {
+    const f = ((a / (TAU / TEETH)) % 1 + 1) % 1;
+    return f < 0.55 ? lit(0.8) : 0;
+  }
+  /* the spokes: eight bands from the gear ring out to the outer ring */
+  if (r < 0.78) {
+    const across = Math.abs(dist * Math.sin(fromSpoke * TAU / RING_SEGS));
+    return across < SPOKE_HALF ? lit(0.7) : 0;
+  }
+  /* the outer ring, broken into eight segments, one gap at each spoke */
+  if (r < 0.96) {
+    if (fromSpoke < 0.08) return 0;
+    /* the top of the ring is the brightest */
+    return lit(0.9 - 0.25 * (r - 0.78) / 0.18);
+  }
+  return 0;
 }
 
 /* the face is the system's own monospace — nothing downloaded */
