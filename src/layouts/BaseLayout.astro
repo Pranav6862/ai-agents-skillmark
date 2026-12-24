@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import BackToTop from "../components/BackToTop.astro";
+import GrainientBg from "../components/GrainientBg.tsx";
 import type { Resource } from "../data/resources";
 
 interface Props {
@@ -86,6 +87,34 @@ const canonicalUrl = url.startsWith("http")
         card.style.setProperty("--mouse-x", (e.clientX - rect.left) + "px");
         card.style.setProperty("--mouse-y", (e.clientY - rect.top) + "px");
       }, { passive: true });
+      // Bencho-inspired subtle Web Audio tactile tick on copy/theme actions
+      (function () {
+        var ctx = null;
+        function tick() {
+          try {
+            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!ctx) ctx = new AudioCtx();
+            if (ctx.state === "suspended") ctx.resume();
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(680, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.025);
+            gain.gain.setValueAtTime(0.04, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.025);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.03);
+          } catch (e) {}
+        }
+        document.addEventListener("click", function (e) {
+          var el = e.target && e.target.closest ? e.target.closest("[data-copy-install],[data-copy-all],[data-copy-code],[data-theme-toggle]") : null;
+          if (el) tick();
+        }, { passive: true });
+      })();
     </script>
 
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -119,6 +148,9 @@ const canonicalUrl = url.startsWith("http")
     )}
   </head>
   <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <GrainientBg client:only="react" />
+    </div>
     <script is:inline>
       // Progressive enhancement marker: enables reveal animations only when JS runs.
       document.documentElement.classList.add("js");
