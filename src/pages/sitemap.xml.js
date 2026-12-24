@@ -37,7 +37,7 @@ export async function GET(context) {
     { loc: url("/commands") },
     { loc: url("/briefings") },
     { loc: url("/collections") },
-    { loc: url("/toolkit") },
+    { loc: url("/web-tools") },
     { loc: url("/about") },
   ];
 
