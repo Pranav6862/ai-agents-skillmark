@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import BackToTop from "../components/BackToTop.astro";
+import GrainientBg from "../components/GrainientBg.tsx";
 import type { Resource } from "../data/resources";
 
 interface Props {
@@ -86,6 +87,34 @@ const canonicalUrl = url.startsWith("http")
         card.style.setProperty("--mouse-x", (e.clientX - rect.left) + "px");
         card.style.setProperty("--mouse-y", (e.clientY - rect.top) + "px");
       }, { passive: true });
+      // Bencho-inspired subtle Web Audio tactile tick on copy/theme actions
+      (function () {
+        var ctx = null;
+        function tick() {
+          try {
+            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!ctx) ctx = new AudioCtx();
+            if (ctx.state === "suspended") ctx.resume();
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(680, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.025);
+            gain.gain.setValueAtTime(0.04, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.025);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.03);
+          } catch (e) {}
+        }
+        document.addEventListener("click", function (e) {
+          var el = e.target && e.target.closest ? e.target.closest("[data-copy-install],[data-copy-all],[data-copy-code],[data-theme-toggle]") : null;
+          if (el) tick();
+        }, { passive: true });
+      })();
     </script>
 
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -119,6 +148,9 @@ const canonicalUrl = url.startsWith("http")
     )}
   </head>
   <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <GrainientBg client:only="react" />
+    </div>
     <script is:inline>
       // Progressive enhancement marker: enables reveal animations only when JS runs.
       document.documentElement.classList.add("js");
@@ -225,6 +257,30 @@ const canonicalUrl = url.startsWith("http")
         }
         localStorage.setItem("skillmark:lastVisit", String(Date.now()));
       } catch (e) {}
+
+      // React Bits-inspired ClickSpark on interactive clicks
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.addEventListener("pointerdown", (e) => {
+          const target = e.target as HTMLElement | null;
+          if (!target || !target.closest("a, button, [role='button']")) return;
+          const spark = document.createElement("div");
+          spark.setAttribute("aria-hidden", "true");
+          spark.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:0;height:0;pointer-events:none;z-index:9999;`;
+          const rays = 8;
+          for (let i = 0; i < rays; i++) {
+            const angle = (i * 360) / rays;
+            const ray = document.createElement("span");
+            ray.style.cssText = `position:absolute;left:0;top:0;width:8px;height:2px;border-radius:999px;background:#f59e0b;transform-origin:0 50%;transform:rotate(${angle}deg) translateX(4px) scaleX(1);opacity:0.95;transition:transform 420ms cubic-bezier(0.22,1,0.36,1),opacity 420ms ease-out;`;
+            spark.appendChild(ray);
+            requestAnimationFrame(() => {
+              ray.style.transform = `rotate(${angle}deg) translateX(22px) scaleX(0.25)`;
+              ray.style.opacity = "0";
+            });
+          }
+          document.body.appendChild(spark);
+          window.setTimeout(() => spark.remove(), 450);
+        }, { passive: true });
+      }
     </script>
   </body>
 </html>

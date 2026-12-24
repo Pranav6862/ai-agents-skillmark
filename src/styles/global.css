@@ -23,7 +23,7 @@
   --color-accent: var(--c-accent);
   --color-accent2: var(--c-accent2);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
 }
 
@@ -50,40 +50,41 @@
   --page-max-width: 1280px;
   --navbar-height: 64px;
 
-  /* ---- Color tokens ---- */
-  --c-bg: #0c0a08;
-  --c-surface: #15120e;
-  --c-surface2: #1d1914;
-  --c-line: #2c261e;
-  --c-text: #f0ebe1;
-  --c-muted: #a49a8b;
-  --c-faint: #6b6154;
-  --c-accent: #e8a04e;
-  --c-accent2: #d87f3f;
-  --c-glow: rgba(232, 160, 78, 0.16);
+  /* ---- Color tokens (Deep Mineral & Architectural Teal) ---- */
+  --c-bg: #0a0d0c;
+  --c-surface: #111615;
+  --c-surface2: #181f1d;
+  --c-line: rgba(255, 255, 255, 0.09);
+  --c-text: #f2f5f4;
+  --c-muted: #9ca8a4;
+  --c-faint: #787064;
+  --c-accent: #f59e0b;
+  --c-accent2: #d97706;
+  --c-glow: rgba(245, 158, 11, 0.14);
 }
 
 html[data-theme="paper"] {
-  --c-bg: #f3efe7;
-  --c-surface: #fbf8f2;
-  --c-surface2: #f6f1e8;
-  --c-line: #e0d8c9;
-  --c-text: #191309;
-  --c-muted: #6d6355;
-  --c-faint: #a29786;
-  --c-accent: #b8823e;
-  --c-accent2: #9a6a2f;
-  --c-glow: rgba(184, 130, 62, 0.1);
+  --c-bg: #faf8f5;
+  --c-surface: #ffffff;
+  --c-surface2: #f3efe8;
+  --c-line: rgba(28, 25, 23, 0.1);
+  --c-text: #1c1917;
+  --c-muted: #57534e;
+  --c-faint: #78716c;
+  --c-accent: #d97706;
+  --c-accent2: #b45309;
+  --c-glow: rgba(217, 119, 6, 0.1);
 }
 
 html {
+  background-color: var(--c-bg);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
 }
 
 body {
-  background-color: var(--c-bg);
+  background-color: transparent;
   color: var(--c-text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -97,9 +98,64 @@ h1, h2, h3, .display {
   text-wrap: balance;
 }
 
+/* ---- Animated Technical Grid + Ambient Aurora Background ---- */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+body > header,
+body > main,
+body > footer {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--c-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--c-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 35%, transparent 100%);
+  opacity: 0.55;
+}
+
+.ambient-bg__aurora {
+  position: absolute;
+  top: -25%;
+  left: 5%;
+  width: 90%;
+  height: 65%;
+  border-radius: 9999px;
+  background:
+    radial-gradient(ellipse 55% 55% at 30% 40%, rgba(15, 118, 110, 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 70% 55%, rgba(45, 212, 191, 0.16) 0%, transparent 70%);
+  filter: blur(56px);
+  animation: aurora-drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-6%, 0%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.08);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body {
     transition: none;
+  }
+  .ambient-bg__aurora {
+    animation: none;
   }
 }
 
