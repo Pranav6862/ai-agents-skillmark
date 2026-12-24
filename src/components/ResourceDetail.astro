@@ -74,8 +74,8 @@ const licenseHref = licenseUrl(r.sourceUrl);
   canonical={r.type === "tool" ? undefined : routeMap[r.type]}
   resources={resources}
 >
-  <div class="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
-    <nav aria-label="Breadcrumb" class="mono-label mb-6 text-faint">
+  <div class="mx-auto max-w-4xl px-4 pt-6 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mono-label mb-4 text-faint">
       <a href={import.meta.env.BASE_URL + "/"} class="hover:text-text">Home</a>
       <span> / </span>
       <a href={listingRoute[r.type] ?? import.meta.env.BASE_URL + "/"} class="hover:text-text">
@@ -94,7 +94,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
     <h1 class="display mt-3 text-4xl sm:text-5xl">{r.title}</h1>
     <p class="mt-4 text-lg leading-relaxed text-muted">{r.description}</p>
 
-    <div class="mt-6 flex flex-wrap items-center gap-3">
+    <div class="mt-5 flex flex-wrap items-center gap-3">
       {r.sourceUrl && !r.sourceUrl.startsWith("/") && (
         <a
           href={r.sourceUrl}
@@ -122,7 +122,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
 
     <!-- Install section: CLI one-liner + manual setup, our own pattern -->
     {r.installCommand && (
-      <section class="mt-6 scroll-mt-24 sm-scale-up" id="install">
+      <section class="mt-5 scroll-mt-24 sm-scale-up" id="install">
         <div class="mono-label mb-3">Installation</div>
         <h2 class="display text-2xl sm:text-3xl">Get this skill</h2>
 
@@ -184,7 +184,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
     )}
 
     <!-- Meta grid -->
-    <dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-4 border-y border-line py-5 sm:grid-cols-3">
+    <dl class="mt-5 grid grid-cols-2 gap-x-8 gap-y-4 border-y border-line py-5 sm:grid-cols-3">
       <div>
         <dt class="mono-label">Verification</dt>
         <dd class="mt-1 text-sm text-text">{verificationLabel(r.verification)}</dd>
