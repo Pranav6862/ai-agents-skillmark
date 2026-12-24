@@ -9,7 +9,7 @@
 
 # Agent Skillmark
 
-> A curated, verified index of AI agent skills, MCP servers, prompts, and web finds — built to be fast, honest, and copy-paste ready. No account, no tracking, no noise.
+> A curated, verified index of AI agent skills, MCP servers, prompts, and web tools — built to be fast, honest, and copy-paste ready. No account, no tracking, no noise.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Astro](https://img.shields.io/badge/Astro-5-2a2a2a?logo=astro&logoColor=white)](https://astro.build)
@@ -28,7 +28,7 @@
 - **UI/UX** (`/ui-ux`) — Anti-slop design systems, motion, and frontend quality skills
 - **Repos** (`/repos`) — High-signal GitHub repositories for agent workflows
 - **MCP** (`/mcp`) — Verified Model Context Protocol servers
-- **Web Finds** (`/toolkit`) — Curated UI/UX libraries, shaders, inspiration, and stack tools
+- **Web Tools** (`/toolkit`) — Curated UI/UX libraries, shaders, inspiration, and stack tools
 - **Prompts & Video** (`/prompts`, `/video-prompts`) — Editable prompt templates
 - **Commands** (`/commands`) — Unified install-command index across all resources
 - **Briefings & Blog** (`/briefings`, `/blog`) — Ecosystem updates and practical guides
@@ -89,7 +89,7 @@ src/
 │   ├── blog.json           # Articles
 │   └── platforms.ts        # Platform-specific pages
 ├── pages/              # File-based routes (340+ static pages)
-│   ├── toolkit/            # Web Finds (/toolkit)
+│   ├── toolkit/            # Web Tools (/toolkit)
 │   ├── skills/             # Skill index + detail pages
 │   ├── core/               # First-party Skillmark Core skills
 │   ├── mcp/                # MCP server directory
