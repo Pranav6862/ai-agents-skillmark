@@ -23,6 +23,16 @@ Fast, honest, and copy-paste ready. No account, no tracking, no noise.
 
 [**Browse the library →**](https://pranav6862.github.io/ai-agents-skillmark/)
 
+<br>
+
+| **268** | **6** | **38** | **0** |
+|:--:|:--:|:--:|:--:|
+| resources verified | curated collections | interactive workbenches | accounts required |
+
+<br>
+
+[![Build a better website](https://img.shields.io/badge/%E2%86%92_Build_a_better_website-f59e0b?style=flat-square&labelColor=0c0a08)](https://pranav6862.github.io/ai-agents-skillmark/ui-ux) [![Apple Design](https://img.shields.io/badge/%E2%86%92_Apple_Design-f59e0b?style=flat-square&labelColor=0c0a08)](https://pranav6862.github.io/ai-agents-skillmark/skills/apple-design) [![Install a skill](https://img.shields.io/badge/%E2%86%92_Install_a_skill-f59e0b?style=flat-square&labelColor=0c0a08)](https://pranav6862.github.io/ai-agents-skillmark/skills) [![Set up MCP servers](https://img.shields.io/badge/%E2%86%92_Set_up_MCP_servers-f59e0b?style=flat-square&labelColor=0c0a08)](https://pranav6862.github.io/ai-agents-skillmark/mcp) [![Write better prompts](https://img.shields.io/badge/%E2%86%92_Write_better_prompts-f59e0b?style=flat-square&labelColor=0c0a08)](https://pranav6862.github.io/ai-agents-skillmark/prompts) [![Explore open source](https://img.shields.io/badge/%E2%86%92_Explore_open_source-f59e0b?style=flat-square&labelColor=0c0a08)](https://pranav6862.github.io/ai-agents-skillmark/repos)
+
 [Index](#-index) · [Stack](#-stack) · [Quick start](#-quick-start) · [Architecture](#-architecture) · [Data model](#-data-model)
 
 </div>
