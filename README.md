@@ -1,3 +1,7 @@
+<div align="center">
+
+<img src="public/og.png" alt="Agent Skillmark — curated AI skills, prompts and tools" width="100%" />
+
 ```text
 ███████╗██╗  ██╗██╗██╗     ██╗     ███╗   ███╗ █████╗ ██████╗ ██╗  ██╗
 ██╔════╝██║ ██╔╝██║██║     ██║     ████╗ ████║██╔══██╗██╔══██╗██║ ██╔╝
@@ -7,9 +11,9 @@
 ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝
 ```
 
-# Agent Skillmark
+### A curated, verified index of AI agent skills, MCP servers, prompts, and web tools.
 
-> A curated, verified index of AI agent skills, MCP servers, prompts, and web tools — built to be fast, honest, and copy-paste ready. No account, no tracking, no noise.
+Fast, honest, and copy-paste ready. No account, no tracking, no noise.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Astro](https://img.shields.io/badge/Astro-5-2a2a2a?logo=astro&logoColor=white)](https://astro.build)
@@ -17,25 +21,36 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-ready-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-**[Browse the library ->](https://pranav6862.github.io/ai-agents-skillmark/)**
+[**Browse the library →**](https://pranav6862.github.io/ai-agents-skillmark/)
+
+[Index](#-index) · [Stack](#-stack) · [Quick start](#-quick-start) · [Architecture](#-architecture) · [Data model](#-data-model)
+
+</div>
 
 ---
 
-## :: Index
+## ✨ Why Skillmark
 
-- **Core** (`/core`) — Skillmark's own first-party engineering & UI/UX skills
-- **Skills** (`/skills`) — Production-grade skills for Claude Code, Cursor, Codex, and Gemini CLI
-- **UI/UX** (`/ui-ux`) — Anti-slop design systems, motion, and frontend quality skills
-- **Repos** (`/repos`) — High-signal GitHub repositories for agent workflows
-- **MCP** (`/mcp`) — Verified Model Context Protocol servers
-- **Web Tools** (`/web-tools`) — Curated UI/UX libraries, shaders, inspiration, and stack tools
-- **Prompts & Video** (`/prompts`, `/video-prompts`) — Editable prompt templates
-- **Commands** (`/commands`) — Unified install-command index across all resources
-- **Briefings & Blog** (`/briefings`, `/blog`) — Ecosystem updates and practical guides
+- 🔍 **Verified** — each entry carries a verification status.
+- 📋 **Copy-paste ready** — install commands and prompts you can use straight away.
+- 🔒 **Private by default** — no accounts, no tracking, search runs in your browser.
+- ⚡ **Fast** — a static site with 340+ pre-rendered pages.
 
----
+## 🗂️ Index
 
-## :: Stack
+| Section | Route | What's inside |
+|---|---|---|
+| **Core** | `/core` | Skillmark's own first-party engineering & UI/UX skills |
+| **Skills** | `/skills` | Production-grade skills for Claude Code, Cursor, Codex, and Gemini CLI |
+| **UI/UX** | `/ui-ux` | Anti-slop design systems, motion, and frontend quality skills |
+| **Repos** | `/repos` | High-signal GitHub repositories for agent workflows |
+| **MCP** | `/mcp` | Verified Model Context Protocol servers |
+| **Web Tools** | `/web-tools` | Curated UI/UX libraries, shaders, inspiration, and stack tools |
+| **Prompts & Video** | `/prompts`, `/video-prompts` | Editable prompt templates |
+| **Commands** | `/commands` | Unified install-command index across all resources |
+| **Briefings & Blog** | `/briefings`, `/blog` | Ecosystem updates and practical guides |
+
+## 🧰 Stack
 
 | Layer | Technology |
 |---|---|
@@ -45,9 +60,7 @@
 | Styling | **Tailwind CSS 4** + CSS custom properties |
 | Search | **FlexSearch** (100% client-side, zero backend) |
 
----
-
-## :: Quickstart
+## 🚀 Quick start
 
 Requires **Node.js 20+**.
 
@@ -71,9 +84,7 @@ npm run build
 npm run preview
 ```
 
----
-
-## :: Architecture
+## 🏗️ Architecture
 
 ```text
 src/
@@ -89,7 +100,7 @@ src/
 │   ├── blog.json           # Articles
 │   └── platforms.ts        # Platform-specific pages
 ├── pages/              # File-based routes (340+ static pages)
-│   ├── web-tools/        # Web Tools (/web-tools)
+│   ├── web-tools/          # Web Tools (/web-tools)
 │   ├── skills/             # Skill index + detail pages
 │   ├── core/               # First-party Skillmark Core skills
 │   ├── mcp/                # MCP server directory
@@ -100,9 +111,7 @@ src/
     └── global.css          # Design tokens, ink/paper themes, animations
 ```
 
----
-
-## :: Data Model
+## 🧾 Data model
 
 `src/data/resources.json` is the **single source of truth**. Every entry follows:
 
@@ -125,4 +134,12 @@ src/
 }
 ```
 
-After editing `resources.json`, run `node scripts/sync.mjs` and `node scripts/validate.mjs` before building.
+> 💡 After editing `resources.json`, run `node scripts/sync.mjs` and `node scripts/validate.mjs` before building.
+
+---
+
+<div align="center">
+
+Built with Astro · [Browse the library →](https://pranav6862.github.io/ai-agents-skillmark/)
+
+</div>
