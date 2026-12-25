@@ -2,14 +2,7 @@
 
 <img src="assets/readme/banner.svg" alt="Agent Skillmark — AI agent skills, MCP servers, prompts and web tools" width="100%" />
 
-```text
-███████╗██╗  ██╗██╗██╗     ██╗     ███╗   ███╗ █████╗ ██████╗ ██╗  ██╗
-██╔════╝██║ ██╔╝██║██║     ██║     ████╗ ████║██╔══██╗██╔══██╗██║ ██╔╝
-███████╗█████╔╝ ██║██║     ██║     ██╔████╔██║███████║██████╔╝█████╔╝ 
-╚════██║██╔═██╗ ██║██║     ██║     ██║╚██╔╝██║██╔══██║██╔══██╗██╔═██╗ 
-███████║██║  ██╗██║███████╗███████╗██║ ╚═╝ ██║██║  ██║██║  ██║██║  ██╗
-╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝
-```
+<img src="assets/readme/wordmark.svg" alt="SKILLMARK" width="560" />
 
 ### A curated, verified index of AI agent skills, MCP servers, prompts, and web tools.
 
