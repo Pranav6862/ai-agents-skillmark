@@ -118,6 +118,14 @@ body > footer {
   z-index: 1;
 }
 
+/* While the intro overlay is on the page, main must not form its own stacking
+   layer: the overlay sits inside main, and the sticky header (z 40) would
+   otherwise paint over it. */
+body > main:has(#intro-overlay),
+body > main:has(#intro-static-overlay) {
+  z-index: auto;
+}
+
 .ambient-bg__grid {
   position: absolute;
   inset: 0;
