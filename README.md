@@ -72,7 +72,7 @@ Fast, honest, and copy-paste ready. No account, no tracking, no noise.
 
 ## 🚀 Quick start
 
-Requires **Node.js 20+**.
+Requires **Node.js 22+** (the version CI uses).
 
 ```bash
 # Install dependencies

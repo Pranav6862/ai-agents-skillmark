@@ -6315,7 +6315,7 @@
       "description": "Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.",
       "author": "mattpocock",
       "authorUrl": "https://github.com/mattpocock",
-      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/engineering/writing-for-agents/SKILL.md",
+      "sourceUrl": "https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents/SKILL.md",
       "license": "MIT",
       "pricing": "Free",
       "compatibility": [
@@ -7171,7 +7171,7 @@
       "description": "Official reference MCP server that structures an agent's reasoning as a step-by-step thought trail — useful for complex problems where the process matters.",
       "author": "Model Context Protocol",
       "authorUrl": "https://github.com/modelcontextprotocol",
-      "sourceUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequential-thinking",
+      "sourceUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
       "license": "See repo",
       "pricing": "Free",
       "compatibility": [
