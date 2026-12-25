@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/og.png" alt="Agent Skillmark — curated AI skills, prompts and tools" width="100%" />
+<img src="assets/readme/banner.svg" alt="Agent Skillmark — AI agent skills, MCP servers, prompts and web tools" width="100%" />
 
 ```text
 ███████╗██╗  ██╗██╗██╗     ██╗     ███╗   ███╗ █████╗ ██████╗ ██╗  ██╗
