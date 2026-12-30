@@ -295,6 +295,7 @@ const licenseHref = licenseUrl(r.sourceUrl);
           ? [`## When to use`, ...r.whenToUse.map((w) => `- ${w}`), ``]
           : []),
         ...(r.tags && r.tags.length > 0 ? [`## Focus areas`, r.tags.join(", "), ``] : []),
+        ...(r.installCommand ? [`## Install`, "```bash", r.installCommand, "```", ``] : []),
         `## Source`,
         r.sourceUrl,
       ].join("\n");

@@ -43,32 +43,9 @@ const formatStars = (n) => {
   return String(n);
 };
 
-function routeFor(r: { type: string; sourceUrl: string; slug: string }): string {
-  switch (r.type) {
-    case "skill": return `${ROUTE_BASE}skills/${r.slug}`;
-    case "prompt": return `${ROUTE_BASE}prompts/${r.slug}`;
-    case "repo": return `${ROUTE_BASE}repos/${r.slug}`;
-    case "mcp": return `${ROUTE_BASE}mcp/${r.slug}`;
-    case "guide": return `${ROUTE_BASE}guides/${r.slug}`;
-    default: return r.sourceUrl;
-  }
-}
-
 // Serialize search data for the client script. Escape < to prevent
 // breaking out of the JSON script tag.
 const searchData = JSON.stringify({
-  data: resources.map((r) => ({
-    id: r.id,
-    title: r.title,
-    description: r.description,
-    tags: r.tags.join(" "),
-    category: r.category,
-    author: r.author,
-    type: r.type,
-    url: routeFor(r),
-    stars: r.stars,
-    verification: r.verification,
-  })),
   typeLabels,
   verificationLabels,
   formatStars: formatStars.toString(),

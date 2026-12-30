@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import LibraryBrowser from "../../components/LibraryBrowser.tsx";
+import { browserRecords } from "../../lib/browser-records";
 import { resources } from "../../data/resources";
 import { PLATFORMS } from "../../data/platforms";
 
@@ -47,7 +48,7 @@ const allPlatforms = PLATFORMS.filter((p) => p.slug !== meta.slug);
   </section>
   <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
     {count > 0 ? (
-      <LibraryBrowser client:visible resources={matches} />
+      <LibraryBrowser client:visible resources={browserRecords(matches)} />
     ) : (
       <div class="empty">No resources verified for {meta.name} yet. Check back soon, or browse all resources.</div>
     )}

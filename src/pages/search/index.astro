@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import LibraryBrowser from "../../components/LibraryBrowser.tsx";
+import { browserRecords } from "../../lib/browser-records";
 import { resources } from "../../data/resources";
 ---
 
@@ -21,6 +22,6 @@ import { resources } from "../../data/resources";
     </div>
   </section>
   <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-    <LibraryBrowser client:visible resources={resources} />
+    <LibraryBrowser client:visible resources={browserRecords(resources)} />
   </section>
 </BaseLayout>

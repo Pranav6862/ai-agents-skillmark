@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import LibraryBrowser from "../../components/LibraryBrowser.tsx";
+import { browserRecords } from "../../lib/browser-records";
 import { resources } from "../../data/resources";
 
 const skills = resources.filter((r) => r.type === "skill");
@@ -32,6 +33,6 @@ const skills = resources.filter((r) => r.type === "skill");
     </div>
   </section>
   <section class="mx-auto max-w-6xl scroll-mt-28 px-4 pb-24 sm:px-6">
-    <LibraryBrowser client:visible resources={skills} showTypes={["skill"]} />
+    <LibraryBrowser client:visible resources={browserRecords(skills)} showTypes={["skill"]} />
   </section>
 </BaseLayout>
