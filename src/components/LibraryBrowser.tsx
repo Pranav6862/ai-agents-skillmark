@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { formatStars, typeLabel, verificationLabel } from "../lib/utils";
-import type { Resource } from "../data/resources";
+import type { BrowserResource } from "../lib/browser-records";
 
 interface LibraryBrowserProps {
-  resources: Resource[];
+  resources: BrowserResource[];
   showTypes?: string[];
   searchPlaceholder?: string;
 }

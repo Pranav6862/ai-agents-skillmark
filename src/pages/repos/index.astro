@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import LibraryBrowser from "../../components/LibraryBrowser.tsx";
+import { browserRecords } from "../../lib/browser-records";
 import { resources } from "../../data/resources";
 
 const repos = resources.filter((r) => r.type === "repo");
@@ -31,6 +32,6 @@ const repos = resources.filter((r) => r.type === "repo");
     </div>
   </section>
   <section class="mx-auto max-w-6xl scroll-mt-28 px-4 pb-24 sm:px-6">
-    <LibraryBrowser client:visible resources={repos} showTypes={["repo"]} />
+    <LibraryBrowser client:visible resources={browserRecords(repos)} showTypes={["repo"]} />
   </section>
 </BaseLayout>

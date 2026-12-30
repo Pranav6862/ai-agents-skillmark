@@ -74,11 +74,28 @@ export function initSearchBar(root: HTMLElement): void {
   } catch {
     return;
   }
-  const data: any[] = parsed.data || [];
   const typeLabels: Record<string, string> = parsed.typeLabels || {};
   const verificationLabels: Record<string, string> = parsed.verificationLabels || {};
   const baseUrl: string = parsed.baseUrl || "";
-  const byId = new Map(data.map((r) => [r.id, r]));
+  // The records come from /search-index.json on first use, not from the
+  // page, so every page stays light. The browser caches the file after that.
+  let data: any[] = [];
+  let byId = new Map<string, any>();
+  let dataReady: Promise<void> | null = null;
+  function loadData(): Promise<void> {
+    if (!dataReady) {
+      dataReady = fetch(`${baseUrl}search-index.json`)
+        .then((r) => {
+          if (!r.ok) throw new Error("search index unavailable");
+          return r.json();
+        })
+        .then((j) => {
+          data = j.data || [];
+          byId = new Map(data.map((r) => [r.id, r]));
+        });
+    }
+    return dataReady;
+  }
 
   let index: FlexSearch.Document | null = null;
   let debounceTimer = 0;
@@ -175,8 +192,9 @@ export function initSearchBar(root: HTMLElement): void {
 
   function onFocus() {
     wrap.classList.add("border-accent");
-    const q = input.value.trim();
-    if (q) render();
+    ensureIndex().then(() => {
+      if (input.value.trim()) render();
+    });
   }
 
   function onBlur() {
@@ -187,7 +205,7 @@ export function initSearchBar(root: HTMLElement): void {
     if (!input.value.trim()) return;
     if (e.key === "ArrowDown") {
       if (resultsEl.classList.contains("hidden")) {
-        render();
+        ensureIndex().then(render);
         return;
       }
       e.preventDefault();
@@ -246,13 +264,18 @@ export function initSearchBar(root: HTMLElement): void {
     }
   }
 
-  // Lazy-build the FlexSearch index on first input/focus, not on page load.
-  function ensureIndex() {
-    if (!index) index = buildIndex(data);
+  // Load the records and build the FlexSearch index on first input/focus,
+  // not on page load. If the file cannot load, search shows no matches.
+  function ensureIndex(): Promise<void> {
+    return loadData()
+      .then(() => {
+        if (!index) index = buildIndex(data);
+      })
+      .catch(() => {});
   }
 
-  input.addEventListener("input", () => { ensureIndex(); onInput(); });
-  input.addEventListener("focus", () => { ensureIndex(); onFocus(); });
+  input.addEventListener("input", () => { ensureIndex().then(onInput); });
+  input.addEventListener("focus", onFocus);
   input.addEventListener("blur", onBlur);
   input.addEventListener("keydown", onKeydown);
   clearBtn.addEventListener("click", () => {
