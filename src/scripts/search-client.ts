@@ -20,12 +20,12 @@ function formatStars(n?: number): string {
 }
 
 // Module-level FlexSearch index cache. Rebuilt only when data changes.
-let _indexCache: { key: string; doc: FlexSearch.Document } | null = null;
+let _indexCache: { key: string; doc: FlexSearch.Document<any, any> } | null = null;
 
-function buildIndex(data: any[]): FlexSearch.Document {
+function buildIndex(data: any[]): FlexSearch.Document<any, any> {
   const key = `${data.length}:${data[0]?.id ?? ""}:${data[data.length - 1]?.id ?? ""}`;
   if (_indexCache && _indexCache.key === key) return _indexCache.doc;
-  const doc = new FlexSearch.Document({
+  const doc = new FlexSearch.Document<any, any>({
     tokenize: "forward",
     cache: 64,
     document: {
@@ -97,7 +97,7 @@ export function initSearchBar(root: HTMLElement): void {
     return dataReady;
   }
 
-  let index: FlexSearch.Document | null = null;
+  let index: FlexSearch.Document<any, any> | null = null;
   let debounceTimer = 0;
   let active = 0;
   let hits: any[] = [];
