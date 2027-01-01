@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { formatStars, typeLabel, verificationLabel } from "../lib/utils";
+import { formatStars, typeLabel, verificationDefinitions, verificationLabel } from "../lib/utils";
 import type { BrowserResource } from "../lib/browser-records";
 
 interface LibraryBrowserProps {
@@ -64,12 +64,33 @@ export default function LibraryBrowser({
   // Sort preference
   const [sort, setSort] = useState<"trending" | "stars" | "new" | "name">("trending");
 
-  // Initialize from URL query (?q=) so /search works — runs once on mount
+  // Restore search, category and sort from the URL on mount, so filters
+  // survive a reload and can be shared as links.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const initial = params.get("q") ?? "";
-    setQ(initial);
+    setQ(params.get("q") ?? "");
+    const cat = params.get("cat");
+    if (cat) setActiveCat(cat);
+    const s = params.get("sort");
+    if (s === "trending" || s === "stars" || s === "new" || s === "name") setSort(s);
   }, []);
+
+  // Write non-default filters back to the URL with replaceState, so the
+  // history is not filled with one entry per keystroke.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const put = (key: string, value: string, fallback: string) =>
+      value && value !== fallback ? params.set(key, value) : params.delete(key);
+    put("q", q, "");
+    put("cat", activeCat, "all");
+    put("sort", sort, "trending");
+    const qs = params.toString();
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + (qs ? `?${qs}` : "") + window.location.hash,
+    );
+  }, [q, activeCat, sort]);
 
   // Derive category list from the resource data
   const categories = useMemo(
@@ -235,6 +256,18 @@ export default function LibraryBrowser({
           </button>
         </div>
       ) : (
+        <>
+        <details className="mb-4 text-sm text-muted">
+          <summary className="cursor-pointer text-faint hover:text-text">What do the badges mean?</summary>
+          <dl className="mt-3 grid gap-2 sm:grid-cols-[max-content_1fr] sm:gap-x-4">
+            {verificationDefinitions.map((d) => (
+              <div key={d.label} className="contents">
+                <dt className="mono-label text-text">{d.label}</dt>
+                <dd>{d.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
         <div className="grid scroll-mt-28 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-3 sm-cascade" id="library-grid">
           {list.map((r, i) => (
             <a
@@ -248,7 +281,14 @@ export default function LibraryBrowser({
               {/* A. Top — Repository identity */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="mono-label">{typeLabel(r.type)}</span>
-                <span className="mono-label text-faint">
+                <span
+                  className="mono-label text-faint"
+                  title={
+                    r.verificationDate
+                      ? `${verificationLabel(r.verification)} · checked ${r.verificationDate}`
+                      : verificationLabel(r.verification)
+                  }
+                >
                   {verificationLabel(r.verification)}
                 </span>
               </div>
@@ -292,6 +332,7 @@ export default function LibraryBrowser({
             </a>
           ))}
         </div>
+        </>
       )}
     </div>
   );

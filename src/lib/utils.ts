@@ -34,6 +34,15 @@ export function verificationLabel(v: string): string {
   return map[v] ?? v;
 }
 
+/** What each verification badge means. Shown in the library legend. */
+export const verificationDefinitions: { label: string; meaning: string }[] = [
+  { label: "Official", meaning: "Published by the tool's own maintainers or vendor." },
+  { label: "Source verified", meaning: "Checked against the original repository: the link works and the author and licence match." },
+  { label: "Tested", meaning: "Run at least once in the tool it is written for." },
+  { label: "Reviewed", meaning: "Read and checked by a maintainer. Not run." },
+  { label: "Community recommended", meaning: "Suggested by the community. Not independently checked." },
+];
+
 /** Escape a string for safe inclusion in rendered HTML. */
 export function escapeHtml(s: string): string {
   return s
