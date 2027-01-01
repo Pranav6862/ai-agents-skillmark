@@ -26,7 +26,7 @@ const BASE = import.meta.env.BASE_URL;
 // BASE=/ai-agents-skillmark → /ai-agents-skillmark/repos/slug (not /ai-agents-skillmarkrepos/slug)
 const ROUTE_BASE = BASE.endsWith("/") ? BASE : BASE + "/";
 
-function routeFor(r: Resource): string {
+function routeFor(r: BrowserResource): string {
   switch (r.type) {
     case "skill":
       return `${ROUTE_BASE}skills/${r.slug}`;
@@ -43,7 +43,7 @@ function routeFor(r: Resource): string {
   }
 }
 
-function sortRank(r: Resource): number {
+function sortRank(r: BrowserResource): number {
   return (r.trending ? 4 : 0) + (r.featured ? 2 : 0);
 }
 
